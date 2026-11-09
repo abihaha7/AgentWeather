@@ -1,0 +1,1 @@
+"""AgentWeather application entry point."""
