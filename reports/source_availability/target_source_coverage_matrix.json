@@ -1,0 +1,407 @@
+{
+  "report": "AgentWeather Step 3B.5 - Target/source coverage matrix",
+  "generated_at_utc": "2026-11-09T13:03:29Z",
+  "current_amendment": {
+    "step": "3B.7",
+    "date": "2026-11-10",
+    "description": "Reconciles the primary forecast objective to exact t+24h targets while preserving the separately approved additional next-24-hour rainfall targets."
+  },
+  "location": {
+    "name": "London, United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "storage_timezone": "UTC",
+    "presentation_timezone": "Europe/London"
+  },
+  "period": {
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "expected_hourly_rows": 26304
+  },
+  "forecast_horizon": {
+    "objective_amendment": "Step 3B.7 (2026-11-10): the primary supervised objective is features at UTC origin t -> observation exactly at t+24h. Do not treat t+1..t+24 as 24 mandatory primary outputs.",
+    "primary_alignment": "For a source timeline with one row per UTC hour, origin row i maps to target row i+24. The final 24 rows have no target within the file and remain forecast-only origins.",
+    "additional_precipitation_outputs": [
+      "accumulated_amount_next_24h",
+      "probability_any_wet_hour_next_24h"
+    ],
+    "rain_probability": "The primary exact-lead event precipitation(t+24h) >=0.1 mm is distinct from the approved additional event of any hourly precipitation >=0.1 mm in t+1..t+24."
+  },
+  "targets": {
+    "AQI": {
+      "target_id": "aqi",
+      "target_name": "US EPA Air Quality Index",
+      "exact_target_definition": "CAMS-derived hourly US EPA AQI estimate at exactly t+24h.",
+      "units": "US AQI estimate, standard 0-500 scale",
+      "temporal_resolution": "Hourly",
+      "primary_historical_source": "CAMS Europe official grid cell (215,248), 2023-2024.",
+      "independent_validation_source": "CAMS-AURN matched outputs are validation evidence only and are not training observations.",
+      "full_period_availability": "CAMS coverage ends in 2024; 2025 pollutant values and AQI targets are unavailable.",
+      "missingness": "Missing pollutant concentrations and incomplete averaging windows produce unavailable sub-indices, never zero.",
+      "known_limitations": [
+        "CAMS-derived reanalysis estimate, not measured or official station AQI.",
+        "Hourly NowCast and rolling-window rules are project adaptations, not a daily regulatory AQI product.",
+        "UV remains unavailable; CLL2 and MY1 are not used."
+      ],
+      "recommended_evaluation_metrics": [
+        "MAE",
+        "RMSE",
+        "R2",
+        "Driving-pollutant agreement",
+        "Sub-index availability coverage"
+      ],
+      "current_approval_status": "User approval required for official measured AQI; CAMS-derived US EPA AQI estimate implementation is approved for Phase 1.",
+      "definition": "CAMS-derived hourly US EPA AQI estimate using pollutant-specific project hourly adaptations, EPA breakpoint tables, concentration truncation, index interpolation and rounding. This is not measured, official-station, certified or daily regulatory AQI.",
+      "scale": "Standard US AQI, 0-500",
+      "categories": {
+        "Good": "0-50",
+        "Moderate": "51-100",
+        "Unhealthy for Sensitive Groups": "101-150",
+        "Unhealthy": "151-200",
+        "Very Unhealthy": "201-300",
+        "Hazardous": "301-500"
+      },
+      "overall_index_rule": "The highest valid pollutant-specific AQI sub-index.",
+      "required_pollutants": [
+        "PM2.5",
+        "PM10",
+        "O3",
+        "CO",
+        "SO2",
+        "NO2"
+      ],
+      "currently_available_project_pollutants": [
+        "PM2.5",
+        "PM10",
+        "O3",
+        "SO2",
+        "NO2"
+      ],
+      "currently_missing_project_pollutant": [
+        "CO"
+      ],
+      "methodology_requirements": {
+        "PM2.5": "EPA-prescribed 24-hour concentration method",
+        "PM10": "EPA-prescribed 24-hour concentration method",
+        "O3": "EPA 8-hour method, with 1-hour method for applicable higher AQI ranges",
+        "CO": "EPA-prescribed 8-hour concentration method",
+        "SO2": "EPA 1-hour method, with 24-hour concentration for applicable higher AQI ranges",
+        "NO2": "EPA-prescribed 1-hour concentration method"
+      },
+      "target_timestamp_alignment": "No hourly exact-t+24h target is established as an official measured target. The CAMS-derived project estimate is implemented at exactly t+24h.",
+      "temporal_resolution": "Hourly target at exact t+24h",
+      "task_type": "Regression on the standard numerical AQI scale",
+      "forecast_horizon": "Exactly 24 hours ahead",
+      "missing_data_rule": "Do not replace missing pollutant concentrations with zero. Do not silently omit required pollutant inputs. The valid-composite and input-window rules must be documented and verified against EPA guidance.",
+      "coverage_status": "Pending. Five project pollutants have historical processing completed for 2023 and 2024. CO availability, EPA-compliant averaging windows, hourly target alignment and complete composite support remain to be audited.",
+      "approval_status": "User approved the standard US EPA AQI definition and 0-500 scale on 2026-12-16. Historical label coverage and implementation are not yet approved or verified.",
+      "historical_uk_daqi_reference": {
+        "target_id": "aqi",
+        "target_timestamp_alignment": "No hourly exact-t+24h target is approved or established. The available candidate is one Greater London regional DAQI value per calendar day; do not repeat it over hourly timestamps.",
+        "exact_target_definition": "Recommended available historical target: official Greater London daily DAQI value (maximum of five pollutant sub-indices), stored as one regional daily index and never expanded to hourly rows. A station-derived hourly DAQI-style series would require pollutant-specific averaging windows and explicit handling of missing inputs; it is not approved.",
+        "units": "Official DAQI level 1-10; bands Low 1-3, Moderate 4-6, High 7-9, Very High 10",
+        "task_type": "Ordinal classification for the daily candidate; exact-lead hourly target unresolved.",
+        "temporal_resolution": "Daily, regional (Greater London region ID 15)",
+        "forecast_horizon": "Daily target only unless an officially defined reporting window is separately approved; not a 24-row repeated value.",
+        "primary_historical_source": {
+          "name": "UK-AIR legacy Greater London daily DAQI export",
+          "url": "https://uk-air.defra.gov.uk/data/DAQI-regional-data",
+          "classification": "Official regional daily index",
+          "coverage": "2023-01-01 through 2025-12-31, all 1,096 dates returned"
+        },
+        "independent_validation_source": "AURN station-specific pollutant measurements at CLL2 and KC1; not directly comparable to regional DAQI without the official averaging windows and regional reporting rules.",
+        "full_period_availability": "Confirmed daily date coverage: 365, 366, 365 rows by year; zero missing or duplicate dates in the queried export.",
+        "missingness": "No missing dates in the export. No ratification/measurement quality field was supplied. Class distribution: Low 927, Moderate 156, High 11, Very High 2.",
+        "known_limitations": [
+          "Regional daily index is not an hourly station AQI.",
+          "The legacy UK-AIR service is being replaced and its successor currently describes a limited, growing data offering.",
+          "A derived hourly index that omits an unavailable pollutant can understate the maximum index."
+        ],
+        "recommended_evaluation_metrics": [
+          "Ordinal MAE",
+          "Quadratic weighted kappa",
+          "Per-band confusion matrix",
+          "Macro-F1 or balanced accuracy for health bands"
+        ],
+        "current_approval_status": "Suitable with limitations as a separate daily regional target; user approval required before treating it as the project's AQI forecast output."
+      }
+    },
+    "Temperature": {
+      "target_id": "temperature_at_t_plus_24h",
+      "exact_target_definition": "ERA5 2 m air temperature at the single target timestamp exactly t+24h, where t is the UTC forecast origin.",
+      "units": "degrees Celsius",
+      "task_type": "Regression",
+      "temporal_resolution": "Hourly",
+      "forecast_horizon": "Exactly t+24h; one primary target per origin",
+      "primary_historical_source": {
+        "name": "Open-Meteo Historical Weather API, ERA5",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "classification": "Gridded reanalysis, not direct station observation",
+        "coverage": "26,304 consecutive UTC hours; 26,280 labeled origins map row i to i+24 with no missing/non-finite target values"
+      },
+      "independent_validation_source": "Met Office MIDAS Open hourly weather, candidate St James's Park (0.34 km) or Kew Gardens (11.8 km); annual 2023-2025 files are indexed but row coverage, values, fields, QC and station continuity are unverified. CEDA token access is required.",
+      "full_period_availability": "Confirmed complete in the approved ERA5 historical file. Independent observation validation is not yet demonstrated.",
+      "missingness": "ERA5 target rows have no missing hours/values. MIDAS observation missingness is unknown.",
+      "target_coverage_evidence": {
+        "valid_origins": 26280,
+        "source_rows": 26304,
+        "target_row_offset": 24,
+        "target_missing": 0,
+        "target_min": -4.7,
+        "target_max": 32.3,
+        "target_mean": 12.0076598,
+        "target_median": 11.8
+      },
+      "known_limitations": [
+        "ERA5 is a grid-cell reanalysis, not a London station observation.",
+        "The request location can be snapped to a grid point; MIDAS observations may also be assimilated into ERA5, so statistical independence is not guaranteed.",
+        "St James's Park's older active-date metadata conflicts with the current archive index."
+      ],
+      "recommended_evaluation_metrics": [
+        "MAE",
+        "RMSE",
+        "R2",
+        "Bias",
+        "Metrics by season"
+      ],
+      "current_approval_status": "Approved as an ERA5 historical training target under Step 3B.2; independent observational validation remains pending."
+    },
+    "Precipitation amount": {
+      "primary_target_id": "precipitation_amount_at_t_plus_24h",
+      "additional_target_id": "accumulated_amount_next_24h",
+      "exact_target_definition": "Primary: ERA5 hourly precipitation amount P(t+24h), in mm, at the exact 24-hour lead. Additional approved target: sum of P(t+h), h=1..24 inclusive, in mm. These are separate regressions.",
+      "units": "millimetres",
+      "task_type": "Regression for both the exact-lead and accumulated amount targets.",
+      "temporal_resolution": "Hourly",
+      "forecast_horizon": "Primary exactly t+24h; additional accumulation window t+1h..t+24h",
+      "primary_historical_source": {
+        "name": "Open-Meteo Historical Weather API, ERA5",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "classification": "Gridded reanalysis",
+        "coverage": "26,304 consecutive UTC hours; 26,280 valid exact-lead origins and 26,280 complete additional 24-hour windows"
+      },
+      "independent_validation_source": "Met Office MIDAS Open hourly-rain product at St James's Park/Kew as candidate; years are indexed but actual fields, gauge/message intervals, completeness and QC are unverified. MIDAS rain has message-specific accumulation conventions.",
+      "full_period_availability": "Confirmed complete in ERA5. Independent rain-gauge validation not yet demonstrated.",
+      "missingness": "ERA5 precipitation has no missing/non-finite/negative values in the canonical file; values are reported to 0.1 mm. MIDAS missingness is unknown.",
+      "target_coverage_evidence": {
+        "primary_exact_t_plus_24h": {
+          "valid_origins": 26280,
+          "target_missing": 0,
+          "zero_targets": 21240,
+          "positive_targets": 5040,
+          "sum_mm": 2197.6,
+          "mean_mm": 0.0836225266,
+          "median_mm": 0.0,
+          "minimum_mm": 0.0,
+          "maximum_mm": 6.9
+        },
+        "additional_accumulated_next_24h": {
+          "valid_origins": 26280,
+          "zero_targets": 10160,
+          "positive_targets": 16120,
+          "sum_mm": 52815.8,
+          "mean_mm": 2.0097336377,
+          "median_mm": 0.3,
+          "maximum_mm": 27.9
+        }
+      },
+      "known_limitations": [
+        "A gridded reanalysis amount is not a point rain-gauge measurement.",
+        "Reported zero does not prove no trace rainfall at a point.",
+        "MIDAS hourly rain accumulation windows and trace codes require message-specific interpretation."
+      ],
+      "recommended_evaluation_metrics": [
+        "MAE and RMSE",
+        "R2",
+        "Bias",
+        "Wet-hour threshold skill scores as secondary measures"
+      ],
+      "current_approval_status": "The exact-t+24h precipitation regression is the primary target under the unchanged Step 3B.2 ERA5 source approval. The separate accumulated-next-24h target definition was approved by the user on 2026-11-10. Independent observational validation remains pending."
+    },
+    "Rain probability": {
+      "primary_target_id": "rain_probability_at_t_plus_24h",
+      "additional_target_id": "probability_any_wet_hour_next_24h",
+      "exact_target_definition": "Primary event label z(t)=1[P(t+24h)>=0.1 mm], otherwise 0; the model predicts this event probability. Additional approved event label z24(t)=1[any P(t+h)>=0.1 mm for h=1..24], otherwise 0; predict its probability separately.",
+      "units": "Probability from 0 to 1 (or percent)",
+      "task_type": "Binary classification with predicted probability; exact-lead and next-24-hour events are distinct.",
+      "temporal_resolution": "One primary exact-lead probability per UTC origin; one distinct additional probability for the next-24-hour event window.",
+      "forecast_horizon": "Primary exactly t+24h; additional event window t+1h..t+24h inclusive",
+      "primary_historical_source": {
+        "name": "Derived labels from approved ERA5 precipitation",
+        "path": "data/historical/weather/london_era5_hourly_2023_2025.csv",
+        "classification": "Derived event label from gridded reanalysis, not observed rain-gauge truth",
+        "coverage": "26,280 valid forecast origins for each definition after reserving the final 24 source timestamps"
+      },
+      "independent_validation_source": "MIDAS hourly-rain observations are a candidate only; annual files exist in public indexes, but values and coverage have not been audited.",
+      "full_period_availability": "Historical ERA5 event calculations cover 26,280 valid origins. No event labels were created as persistent production data.",
+      "missingness": "No missing, invalid or non-finite ERA5 precipitation values. Exact t+24h event: 5,040 positive / 21,240 negative (19.1781%). Additional any-wet-next-24h event: 16,120 positive / 10,160 negative (61.3394%).",
+      "known_limitations": [
+        "The one-decimal reporting precision makes >0 mm and >=0.1 mm identical in this extract.",
+        "The approved >=0.1 mm event threshold reflects one-decimal source precision.",
+        "The additional next-24-hour windows overlap; chronological evaluation requires a 24-hour purge/embargo at partition boundaries.",
+        "Archived forecast precipitation probabilities are not event truth."
+      ],
+      "recommended_evaluation_metrics": [
+        "Brier score",
+        "Log loss",
+        "Reliability/calibration curve",
+        "Climatological baseline",
+        "ROC and precision-recall summaries as secondary metrics"
+      ],
+      "current_approval_status": "The exact-t+24h event is the primary rain-probability target. The threshold >=0.1 mm and separate any-wet-hour next-24h additional target were approved by the user on 2026-11-10. Labels are derived from ERA5 reanalysis, not gauge truth."
+    },
+    "Relative humidity": {
+      "target_id": "relative_humidity_at_t_plus_24h",
+      "exact_target_definition": "ERA5 2 m relative humidity at the single target timestamp exactly t+24h.",
+      "units": "percent relative humidity",
+      "task_type": "Regression",
+      "temporal_resolution": "Hourly",
+      "forecast_horizon": "Exactly t+24h; one primary target per origin",
+      "primary_historical_source": {
+        "name": "Open-Meteo Historical Weather API, ERA5",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "classification": "Gridded reanalysis",
+        "coverage": "26,304 consecutive UTC hours; 26,280 labeled origins map row i to i+24 with no missing/non-finite target values"
+      },
+      "independent_validation_source": "MIDAS station observations are unconfirmed as direct hourly RH; inspect station capability and fields. RH derived from temperature/dew point must be explicitly classified as derived.",
+      "full_period_availability": "Confirmed complete in ERA5; no independent station series yet confirmed.",
+      "missingness": "ERA5 has no missing hourly values. MIDAS direct-RH availability and missingness are unknown.",
+      "target_coverage_evidence": {
+        "valid_origins": 26280,
+        "target_missing": 0,
+        "target_min_percent": 30.0,
+        "target_max_percent": 100.0,
+        "target_mean_percent": 79.8815449,
+        "target_median_percent": 84.0
+      },
+      "known_limitations": [
+        "ERA5 grid value is not a direct sensor reading.",
+        "MIDAS hourly-weather catalogue does not guarantee an RH column."
+      ],
+      "recommended_evaluation_metrics": [
+        "MAE",
+        "RMSE",
+        "R2",
+        "Bias",
+        "Compare with persistence using the observation at forecast origin t."
+      ],
+      "current_approval_status": "Approved as an ERA5 historical training target under Step 3B.2; independent observed validation pending."
+    },
+    "UV Index": {
+      "target_id": "uv_index_at_t_plus_24h",
+      "target_timestamp_alignment": "Would require the directly observed hourly London UV Index value exactly at t+24h. No verified 2023-2025 series or approved aggregation/alignment is available, so no labeled origins are established.",
+      "exact_target_definition": "Preferred candidate pending access: directly observed erythemal UV Index at UKA00583 St Thomas's Hospital, aggregated to explicitly defined hourly values; daily maximum is a separate possible target. No target aggregation was performed.",
+      "units": "Dimensionless UV Index",
+      "task_type": "Regression if an hourly UVI target is verified and approved; currently unresolved.",
+      "temporal_resolution": "Native London monitor is described as five-minute; accessible Reading sample is half-hourly. Hourly/daily aggregation rules are not yet approved.",
+      "forecast_horizon": "Desired hourly exact t+24h target, only if continuous London-local observations and the hourly definition are verified; daily maximum is a separate cadence.",
+      "primary_historical_source": {
+        "name": "UKHSA/Defra St Thomas's Hospital UV monitor",
+        "url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00583",
+        "classification": "Direct London observation",
+        "documented_coverage": "Site metadata begins 2013-06-27; end date and 2023-2025 rows not verified."
+      },
+      "independent_validation_source": "Reading University spectral UV (UKA00578), 56.6 km away, with 30-minute ratified samples on 2023-06-15, 2024-06-15 and 2025-07-15; not a London observation. NASA Aura OMI OMUVBd provides a candidate daily 1-degree local-noon UVI satellite retrieval, with metadata granules found for one date in each year, but no pixel values/quality were checked. CAMS UVI is a model reference, not ground truth.",
+      "full_period_availability": "Not confirmed. The London station is absent from the current public graph configuration and the self-service form is Reading-only. The Reading sample has one tested date without returned rows (2025-06-15). NASA metadata lists daily granules on sampled dates, but not verified point-value continuity.",
+      "missingness": "Unknown for St Thomas's and for full-period Reading. Sampled Open-Meteo Best Match and UKMO values were complete on 12 dates each; ECMWF IFS HRES had 288/288 sample hourly values null. CAMS time-series missingness was not tested.",
+      "known_limitations": [
+        "London UK-AIR station metadata and public graph/download configuration disagree.",
+        "Reading's observed UV cannot be relabelled as London.",
+        "Open-Meteo Historical Forecast is archived forecast data; model identity is not returned on samples and docs/API cadence differ.",
+        "CAMS has a coarse 0.4 degree grid and is a forecast product.",
+        "ERA5 UV-related radiation is not UVI; the approved ERA5 dataset contains no UVI."
+      ],
+      "recommended_evaluation_metrics": [
+        "MAE",
+        "RMSE",
+        "R2",
+        "Bias",
+        "Metrics by daylight period and season"
+      ],
+      "current_approval_status": "Insufficient evidence for a full-period London training target. Request UKHSA data before approval; use Reading and model products only as separately labelled references."
+    },
+    "Wind speed": {
+      "target_id": "wind_speed_at_t_plus_24h",
+      "exact_target_definition": "ERA5 10 m wind speed at the single target timestamp exactly t+24h.",
+      "units": "kilometres per hour",
+      "task_type": "Regression",
+      "temporal_resolution": "Hourly",
+      "forecast_horizon": "Exactly t+24h; one primary target per origin",
+      "primary_historical_source": {
+        "name": "Open-Meteo Historical Weather API, ERA5",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "classification": "Gridded reanalysis",
+        "coverage": "26,304 consecutive UTC hours; 26,280 labeled origins map row i to i+24 with no missing/non-finite target values"
+      },
+      "independent_validation_source": "MIDAS hourly wind-speed candidate at St James's Park/Kew; indexed annual files but actual values, units, coverage and QC are unverified. NOAA ISD is unverified and may include the same source observations.",
+      "full_period_availability": "Confirmed complete in ERA5; independent observed coverage not yet demonstrated.",
+      "missingness": "ERA5 has no missing hourly values; MIDAS observation missingness is unknown.",
+      "target_coverage_evidence": {
+        "valid_origins": 26280,
+        "target_missing": 0,
+        "target_min_kmh": 0.2,
+        "target_max_kmh": 48.8,
+        "target_mean_kmh": 14.5332801,
+        "target_median_kmh": 13.6
+      },
+      "known_limitations": [
+        "ERA5 is reanalysis, not direct station measurement.",
+        "Station exposure and report types differ; airport sites are not interchangeable with central London."
+      ],
+      "recommended_evaluation_metrics": [
+        "MAE",
+        "RMSE",
+        "R2",
+        "Bias",
+        "Compare with persistence using the observation at forecast origin t."
+      ],
+      "current_approval_status": "Approved as an ERA5 historical training target under Step 3B.2; independent observational validation pending."
+    },
+    "Wind direction": {
+      "target_id": "wind_direction_at_t_plus_24h",
+      "exact_target_definition": "ERA5 10 m wind direction at the single target timestamp exactly t+24h, represented and evaluated circularly rather than as an ordinary linear degree value.",
+      "units": "degrees clockwise from north, 0-360",
+      "task_type": "Circular regression / directional prediction",
+      "temporal_resolution": "Hourly",
+      "forecast_horizon": "Exactly t+24h; one primary target per origin",
+      "primary_historical_source": {
+        "name": "Open-Meteo Historical Weather API, ERA5",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "classification": "Gridded reanalysis",
+        "coverage": "26,304 consecutive UTC hours; 26,280 labeled origins map row i to i+24 with no missing/non-finite target values"
+      },
+      "independent_validation_source": "MIDAS hourly wind-direction candidate at St James's Park/Kew; indexed annual files but actual values, units, coverage and QC are unverified. NOAA ISD is unverified and may include the same source observations.",
+      "full_period_availability": "Confirmed complete in ERA5; independent observed coverage not yet demonstrated.",
+      "missingness": "ERA5 has no missing hourly values; MIDAS observation missingness is unknown.",
+      "target_coverage_evidence": {
+        "valid_origins": 26280,
+        "target_missing": 0,
+        "target_min_degrees": 1.0,
+        "target_max_degrees": 360.0
+      },
+      "known_limitations": [
+        "Wind direction is circular; 359 degrees and 1 degree are only 2 degrees apart.",
+        "Calm-wind records may have undefined or special direction semantics requiring source-specific handling.",
+        "ERA5 is not a direct station observation."
+      ],
+      "recommended_evaluation_metrics": [
+        "Circular MAE",
+        "Mean absolute angular error",
+        "Circular correlation",
+        "Metrics by lead hour and wind-speed regime"
+      ],
+      "current_approval_status": "Approved as an ERA5 historical training target under Step 3B.2; independent observational validation pending."
+    }
+  },
+  "cross_cutting_decisions": [
+    "Step 3B.7 sets the primary supervised horizon to the exact observation at t+24h; t+1..t+24 is not 24 mandatory primary output leads.",
+    "The final 24 timestamps in the historical ERA5 series lack t+24 labels and are forecast-only origins.",
+    "For exact t+24 primary targets, compare with persistence using the observed value at t; do not use observations after t as features.",
+    "Use chronological splits. Purge/embargo 24 hours at partition boundaries for overlapping next-24-hour rainfall outcomes.",
+    "No target is silently removed; the AQI and UV rows remain present with explicit unresolved data strategy.",
+    "Archived forecasts are never described as ground-truth observations.",
+    "Reanalysis is never described as a direct station measurement.",
+    "No source values are merged or imputed in this audit.",
+    "The canonical ERA5 and raw Bloomsbury AURN datasets remain unchanged."
+  ]
+}

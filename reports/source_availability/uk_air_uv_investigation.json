@@ -1,0 +1,444 @@
+{
+  "report": "AgentWeather Step 3A.3 - UK-AIR and historical UV investigation",
+  "generated_at_utc": "2026-11-09T09:49:18Z",
+  "project": {
+    "city": "London, United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "historical_period": {
+      "start": "2023-01-01",
+      "end": "2025-12-31"
+    },
+    "internal_timezone": "UTC",
+    "display_timezone": "Europe/London"
+  },
+  "scope": {
+    "investigation_only": true,
+    "full_period_downloaded": false,
+    "backfill_started": false,
+    "pipeline_or_datasets_modified": false,
+    "credentials_requested_or_recorded": false
+  },
+  "uk_air_access": {
+    "official_historical_access": {
+      "service": "UK-AIR Data Selector and the successor Get air pollution data service",
+      "urls": [
+        "https://uk-air.defra.gov.uk/data/tools",
+        "https://uk-air.defra.gov.uk/data/data_selector",
+        "https://uk-air.defra.gov.uk/data/data-availability",
+        "https://get-air-pollution-data.service.gov.uk/"
+      ],
+      "network": "Automatic Urban and Rural Monitoring Network (AURN)",
+      "resolution": "AURN automatic network provides hourly pollutant concentrations.",
+      "available_period_network_level": "UK-AIR describes AURN data going back to 1972 at some sites; this is not a guarantee of complete coverage at every site.",
+      "download_methods": [
+        "Interactive web Data Selector with date, pollutant, site, and output choices",
+        "The new Get air pollution data service supports searching by location or creating a custom dataset"
+      ],
+      "provisional_and_ratified": {
+        "official_notice": "UK-AIR warns that unverified (provisional) data should be treated with caution, particularly SO2.",
+        "per_record_status_checked": false,
+        "status_tool": "https://uk-air.defra.gov.uk/data/data-availability",
+        "status_tool_description": "UK-AIR says the Data Availability tool reports accessibility, status, and data capture. Status for the specific dates and station exports below was not queried."
+      },
+      "units": {
+        "expected_for_gaseous_and_particulate_concentrations": "ug/m3",
+        "verified_from_downloaded_sample": false,
+        "note": "The data selector/export for a particular site and pollutant must be inspected to confirm the export unit and measurement basis."
+      },
+      "historical_hourly_sample": {
+        "retrieved": false,
+        "reason": "Station metadata and the official access routes were inspected, but a station/date export was not retrieved. Therefore actual timestamp completeness, export units, and per-period provisional/ratified status remain unverified.",
+        "consequence": "Station coverage start dates establish that monitoring is listed from those dates; they do not prove an uninterrupted complete hourly series or successful retrieval for 2023-2025."
+      }
+    },
+    "aurn_station_candidates": [
+      {
+        "name": "London Bloomsbury",
+        "uk_air_id": "UKA00211",
+        "site_id": "CLL2",
+        "coordinates": {
+          "latitude": 51.52229,
+          "longitude": -0.125889
+        },
+        "distance_from_project_coordinate_km": 1.68,
+        "environment": "Urban Background",
+        "pollutants_in_official_site_metadata": [
+          "NO2",
+          "O3",
+          "SO2",
+          "PM10",
+          "PM2.5"
+        ],
+        "site_page_pollutant_start_dates": {
+          "NO2": "1992-01-23",
+          "O3": "1992-01-23",
+          "SO2": "1992-01-23",
+          "PM10_hourly": "1992-01-23",
+          "PM2.5_hourly": "1998-03-26"
+        },
+        "resolution": "Hourly AURN measurements",
+        "date_range_evidence": "Official site page lists the start dates above and a dash (no recorded end date) for those listed measurements.",
+        "data_status": "The station page does not establish ratified/provisional status for every 2023-2025 value; check the UK-AIR Data Availability tool for the chosen export.",
+        "historical_hourly_records_retrieved": false,
+        "official_site_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00211"
+      },
+      {
+        "name": "London Marylebone Road",
+        "uk_air_id": "UKA00315",
+        "site_id": "MY1",
+        "coordinates": {
+          "latitude": 51.52253,
+          "longitude": -0.154611
+        },
+        "distance_from_project_coordinate_km": 2.53,
+        "environment": "Urban Traffic",
+        "pollutants_in_official_site_metadata": [
+          "NO2",
+          "O3",
+          "SO2",
+          "PM10",
+          "PM2.5"
+        ],
+        "site_page_pollutant_start_dates": {
+          "NO2": "1997-07-17",
+          "O3": "1997-07-17",
+          "SO2": "1997-07-17",
+          "PM10_hourly": "1997-07-17",
+          "PM2.5_hourly": "1998-04-01"
+        },
+        "resolution": "Hourly AURN measurements",
+        "date_range_evidence": "Official site page lists the start dates above and a dash (no recorded end date) for those listed measurements.",
+        "data_status": "The station page does not establish ratified/provisional status for every 2023-2025 value; check the UK-AIR Data Availability tool for the chosen export.",
+        "historical_hourly_records_retrieved": false,
+        "official_site_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00315"
+      },
+      {
+        "name": "London North Kensington",
+        "uk_air_id": "UKA00253",
+        "site_id": "KC1",
+        "coordinates": {
+          "latitude": 51.52105,
+          "longitude": -0.213419
+        },
+        "distance_from_project_coordinate_km": 6.14,
+        "environment": "Urban Background",
+        "pollutants_in_official_site_metadata": [
+          "NO2",
+          "O3",
+          "SO2",
+          "PM10",
+          "PM2.5"
+        ],
+        "site_page_pollutant_start_dates": {
+          "NO2": "1996-04-01",
+          "O3": "1996-04-01",
+          "SO2": "1996-04-01",
+          "PM10_hourly": "1996-04-01",
+          "PM2.5_hourly": "2008-12-17"
+        },
+        "resolution": "Hourly AURN measurements",
+        "date_range_evidence": "Official site page lists the start dates above and a dash (no recorded end date) for those listed measurements.",
+        "data_status": "The station page does not establish ratified/provisional status for every 2023-2025 value; check the UK-AIR Data Availability tool for the chosen export.",
+        "historical_hourly_records_retrieved": false,
+        "official_site_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00253"
+      },
+      {
+        "name": "London Westminster",
+        "uk_air_id": "UKA00435",
+        "site_id": "HORS",
+        "coordinates": {
+          "latitude": 51.49467,
+          "longitude": -0.131931
+        },
+        "distance_from_project_coordinate_km": 1.43,
+        "environment": "Urban Background",
+        "pollutants_in_official_site_metadata": [
+          "NO2",
+          "O3",
+          "PM2.5"
+        ],
+        "site_page_pollutant_start_dates": {
+          "NO2": "2001-07-17",
+          "O3": "2001-07-17",
+          "SO2_historical_end": "2012-07-19",
+          "PM2.5_hourly": "2018-04-01"
+        },
+        "resolution": "Hourly AURN measurements",
+        "date_range_evidence": "Official station page lists pollutant-specific dates. SO2 ended in 2012 and is not suitable for the requested period at this site.",
+        "data_status": "The station page does not establish ratified/provisional status for every 2023-2025 value; check the UK-AIR Data Availability tool for the chosen export.",
+        "historical_hourly_records_retrieved": false,
+        "official_site_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00435"
+      },
+      {
+        "name": "London Farringdon Street",
+        "uk_air_id": "UKA01104",
+        "site_id": "LOFS",
+        "coordinates": {
+          "latitude": 51.514741,
+          "longitude": -0.104522
+        },
+        "distance_from_project_coordinate_km": 1.8,
+        "environment": "Urban Traffic",
+        "pollutants_in_official_site_metadata": [
+          "NO2",
+          "PM2.5"
+        ],
+        "site_page_pollutant_start_dates": {
+          "NO2": "2025-05-02",
+          "PM2.5_hourly": "2025-05-02"
+        },
+        "resolution": "Hourly AURN measurements",
+        "date_range_evidence": "Official site page lists both measurements as starting on 2025-05-02; it cannot cover the full requested period.",
+        "data_status": "The station page does not establish ratified/provisional status for every value; check the UK-AIR Data Availability tool.",
+        "historical_hourly_records_retrieved": false,
+        "official_site_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA01104"
+      }
+    ],
+    "station_selection_note": "Bloomsbury is the closest listed candidate with the five requested pollutant types and long listed measurement histories. Marylebone Road and North Kensington are useful independent urban/traffic or urban-background comparisons. A station remains a local point measurement and must not be presented as representing all of London."
+  },
+  "uk_daqi": {
+    "official_source": "https://uk-air.defra.gov.uk/air-pollution/daqi?view=more-info",
+    "index": "UK Daily Air Quality Index (DAQI), integer scale 1-10, four public advice bands",
+    "overall_index_rule": "The official page says the overall site or regional index is determined by the highest concentration/sub-index among NO2, SO2, O3, PM2.5, and PM10.",
+    "pollutant_breakpoints_ug_per_m3": {
+      "NO2": {
+        "averaging_period": "Hourly mean",
+        "index_1_to_10_upper_bounds": [67, 134, 200, 267, 334, 400, 467, 534, 600, "601 or more"]
+      },
+      "SO2": {
+        "averaging_period": "15-minute mean",
+        "index_1_to_10_upper_bounds": [88, 177, 266, 354, 443, 532, 710, 887, 1064, "1065 or more"]
+      },
+      "O3": {
+        "averaging_period": "Running 8-hour mean",
+        "index_1_to_10_upper_bounds": [33, 66, 100, 120, 140, 160, 187, 213, 240, "241 or more"]
+      },
+      "PM2.5": {
+        "averaging_period": "Daily mean for historical data; latest 24-hour running mean for the current day",
+        "index_1_to_10_upper_bounds": [11, 23, 35, 41, 47, 53, 58, 64, 70, "71 or more"]
+      },
+      "PM10": {
+        "averaging_period": "Daily mean for historical data; latest 24-hour running mean for the current day",
+        "index_1_to_10_upper_bounds": [16, 33, 50, 58, 66, 75, 83, 91, 100, "101 or more"]
+      }
+    },
+    "hourly_index_validity": {
+      "validity": "Hourly concentration records alone cannot produce a complete, methodologically valid hourly UK DAQI.",
+      "reason": "The official calculation uses distinct averaging windows: 1 hour for NO2, 15 minutes for SO2, running 8 hours for O3, and daily means for historical PM2.5/PM10. Hourly values cannot reconstruct the 15-minute SO2 statistic, and historical particulate DAQI is daily rather than hourly.",
+      "recommended_method": "Predict pollutant concentrations and derive a clearly labelled UK DAQI only at the official pollutant-specific averaging and reporting cadence, using source data that supports all required windows. Otherwise do not emit a UK DAQI target.",
+      "historical_hourly_official_daqi_target_found": false,
+      "european_aqi_equivalence": "UK DAQI and European AQI are distinct metrics and must not be merged or relabelled as equivalent."
+    }
+  },
+  "historical_uv": {
+    "observational_candidate": {
+      "source": "UK-AIR UV Radiation Data, Defra monitoring programme",
+      "urls": [
+        "https://uk-air.defra.gov.uk/data/uv-data",
+        "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00578",
+        "https://uk-air.defra.gov.uk/data/uv-index-graphs",
+        "https://uk-air.defra.gov.uk/research/ozone-uv/"
+      ],
+      "site": "Reading University Atmospheric Observatory",
+      "uk_air_id": "UKA00578",
+      "coordinates": {
+        "latitude": 51.441509,
+        "longitude": -0.937416
+      },
+      "distance_from_project_coordinate_km": 56.3,
+      "measurement": "Total ultraviolet radiation; the site page lists this measurement from 1993-01-01 with no end date shown.",
+      "archive_ui_options": "The official UV page offers measured UV data downloads and a UV Index Data form with 'Single Day UV Index Data' and 'Daily Maximum UV data'. The form's year options include 2023, 2024, and 2025.",
+      "single_day_test": {
+        "requested_date": "2024-06-15",
+        "request": "Submitted the official UV Index form for a custom single day, measurement type 1, using f_date_started=15/06/2024 and f_date_ended=15/06/2024.",
+        "http_status": 200,
+        "result": "Preview confirmed the requested date range and selected site Reading; the response was a preview/options page, not measurement values.",
+        "values_retrieved": false,
+        "unit_and_timestamp_completeness_verified": false
+      },
+      "assessment": "This is an official measured UV source, but it is at Reading rather than London and the tested preview did not establish hourly values, complete 2023-2025 records, or missingness. It is not approved as a complete London hourly target."
+    },
+    "uk_and_london_representativeness": {
+      "official_uv_index_graphs_page": "https://uk-air.defra.gov.uk/data/uv-index-graphs",
+      "documented_sites": "The page says UKHSA operates ten broadband UV monitoring stations in the UK, plus two overseas sites, and describes Reading spectral UV data.",
+      "london_station_confirmed": false,
+      "historical_hourly_coverage_confirmed": false
+    },
+    "archived_forecast_evidence": {
+      "prior_report": "reports/source_availability/provenance_investigation.json",
+      "source_kind": "Archived numerical weather model forecast, not station observation or reanalysis",
+      "dates_tested": ["2023-01-01", "2023-06-15", "2024-06-15", "2025-06-15"],
+      "models": [
+        {
+          "label": "Best Match default",
+          "selector": "default",
+          "per_date_http_status": 200,
+          "per_date_timestamps": 24,
+          "per_date_missing_values": 0
+        },
+        {
+          "label": "UKMO seamless",
+          "selector": "ukmo_seamless",
+          "per_date_http_status": 200,
+          "per_date_timestamps": 24,
+          "per_date_missing_values": 0
+        },
+        {
+          "label": "ECMWF IFS HRES 9 km",
+          "selector": "ecmwf_ifs",
+          "per_date_http_status": 200,
+          "per_date_timestamps": 24,
+          "per_date_missing_values": 24
+        },
+        {
+          "label": "ECMWF IFS 0.25 degree",
+          "selector": "ecmwf_ifs025",
+          "tested_dates": ["2024-06-15", "2025-06-15"],
+          "per_date_http_status": 200,
+          "per_date_timestamps": 24,
+          "per_date_missing_values": 24
+        }
+      ],
+      "model_metadata": "Historical Forecast responses did not establish a selected model identity in response metadata. Blank/undefined unit metadata was observed for null ECMWF UV results in the prior report.",
+      "decision": "Successful responses for selected archived forecast models are not evidence of observed UV and do not establish complete coverage outside the sampled dates."
+    }
+  },
+  "eight_target_source_decisions": [
+    {
+      "target": "AQI",
+      "selected_candidate": "UK DAQI derived from pollutant concentrations only if all required pollutants and averaging windows are available; closest five-pollutant station candidate is London Bloomsbury (UKA00211).",
+      "data_type": "Station observation-derived, daily UK DAQI; not European AQI",
+      "units": "Index 1-10",
+      "target_definition": "Highest pollutant sub-index across NO2, SO2, O3, PM2.5, and PM10 using the official pollutant-specific averaging periods.",
+      "confirmed_coverage": "Bloomsbury's official page lists all five pollutant types with start dates between 1992-01-23 and 1998-03-26; actual 2023-2025 records were not downloaded.",
+      "missingness_concerns": "Hourly data do not establish 15-minute SO2 values; provisional status and value-level missingness not checked.",
+      "remaining_uncertainty": "No hourly official DAQI target found; actual export status and daily completeness not validated.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "Temperature",
+      "selected_candidate": "Open-Meteo Historical Weather API, ERA5, temperature_2m",
+      "data_type": "Reanalysis",
+      "units": "degrees C",
+      "target_definition": "Hourly ERA5 2 m air temperature at the requested London grid point.",
+      "confirmed_coverage": "ERA5 documentation covers the requested dates; Step 3A.2 checked boundary-day samples only.",
+      "missingness_concerns": "No missing values in the tested boundary samples; complete hourly period not checked.",
+      "remaining_uncertainty": "Grid-cell location and full-period timestamp/value completeness require backfill-stage QA.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "Precipitation amount",
+      "selected_candidate": "Open-Meteo Historical Weather API, ERA5, precipitation",
+      "data_type": "Reanalysis",
+      "units": "mm per hour",
+      "target_definition": "Hourly preceding-hour precipitation accumulation, preserved as amount and not substituted with probability.",
+      "confirmed_coverage": "ERA5 documentation covers the requested dates; Step 3A.2 checked boundary-day samples only.",
+      "missingness_concerns": "No missing values in the tested boundary samples; gridded reanalysis is not a rain-gauge observation.",
+      "remaining_uncertainty": "Complete period QA and observation-versus-reanalysis target choice.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "Rain probability",
+      "selected_candidate": "A probabilistic classifier trained on an explicitly defined event derived from historical precipitation amount; candidate label source is ERA5 precipitation.",
+      "data_type": "Probability model target derived from a binary reanalysis event label",
+      "units": "Probability 0-1 or 0-100%; event label is binary",
+      "target_definition": "Rain occurrence within a defined hourly interval; threshold and interval semantics have not been approved.",
+      "confirmed_coverage": "ERA5 precipitation has documented temporal coverage; sampled archived forecast probabilities were all null for tested 2023 dates across tested selectors.",
+      "missingness_concerns": "Do not fill missing probabilities with zero or treat precipitation amount as an observed probability.",
+      "remaining_uncertainty": "Event threshold, hour alignment, and independent gauge-label option remain undecided.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "Humidity",
+      "selected_candidate": "Open-Meteo Historical Weather API, ERA5, relative_humidity_2m",
+      "data_type": "Reanalysis",
+      "units": "percent",
+      "target_definition": "Hourly 2 m relative humidity at the requested London grid point.",
+      "confirmed_coverage": "ERA5 documentation covers the requested dates; Step 3A.2 checked boundary-day samples only.",
+      "missingness_concerns": "No missing values in tested boundary samples; complete period not checked.",
+      "remaining_uncertainty": "Grid-cell location and full-period timestamp/value completeness require backfill-stage QA.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "UV Index",
+      "selected_candidate": "UK-AIR measured UV at Reading as a possible observed comparator; no selected London hourly source. Archived forecasts remain a distinct forecast-only alternative.",
+      "data_type": "Observed spectral UV at Reading; archive also exposes UV index products; Open-Meteo values are archived forecasts",
+      "units": "UV Index is dimensionless; actual archive export unit/time basis was not verified",
+      "target_definition": "Hourly UV index at London is not currently supported by a confirmed local observation source.",
+      "confirmed_coverage": "Reading site's total UV radiation starts 1993-01-01; the archive UI accepted a 2024-06-15 preview. Full hourly 2023-2025 values were not retrieved.",
+      "missingness_concerns": "Reading is about 56 km from the project coordinate; complete dates, timestamps, units, and missingness are unverified.",
+      "remaining_uncertainty": "Need actual small export, full-year completeness evidence, and a defensible decision on spatial representativeness or forecast target type.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "Wind speed",
+      "selected_candidate": "Open-Meteo Historical Weather API, ERA5, wind_speed_10m",
+      "data_type": "Reanalysis",
+      "units": "km/h",
+      "target_definition": "Hourly 10 m wind speed at the requested London grid point.",
+      "confirmed_coverage": "ERA5 documentation covers the requested dates; Step 3A.2 checked boundary-day samples only.",
+      "missingness_concerns": "No missing values in tested boundary samples; complete period not checked.",
+      "remaining_uncertainty": "Grid-cell location and full-period timestamp/value completeness require backfill-stage QA.",
+      "approved_for_historical_backfill": false
+    },
+    {
+      "target": "Wind direction",
+      "selected_candidate": "Open-Meteo Historical Weather API, ERA5, wind_direction_10m",
+      "data_type": "Reanalysis",
+      "units": "degrees, 0-360",
+      "target_definition": "Hourly 10 m wind direction at the requested London grid point.",
+      "confirmed_coverage": "ERA5 documentation covers the requested dates; Step 3A.2 checked boundary-day samples only.",
+      "missingness_concerns": "No missing values in tested boundary samples; complete period not checked.",
+      "remaining_uncertainty": "Full-period completeness; later evaluation must use circular direction error.",
+      "approved_for_historical_backfill": false
+    }
+  ],
+  "documentation": [
+    {
+      "title": "UK-AIR data tools",
+      "url": "https://uk-air.defra.gov.uk/data/tools"
+    },
+    {
+      "title": "UK-AIR Data Selector",
+      "url": "https://uk-air.defra.gov.uk/data/data_selector"
+    },
+    {
+      "title": "UK-AIR AURN network",
+      "url": "https://uk-air.defra.gov.uk/networks/network-info?view=aurn"
+    },
+    {
+      "title": "UK-AIR Find Monitoring Sites and official map data",
+      "url": "https://uk-air.defra.gov.uk/networks/find-sites"
+    },
+    {
+      "title": "UK-AIR Data Availability",
+      "url": "https://uk-air.defra.gov.uk/data/data-availability"
+    },
+    {
+      "title": "UK Daily Air Quality Index and pollutant breakpoints",
+      "url": "https://uk-air.defra.gov.uk/air-pollution/daqi?view=more-info"
+    },
+    {
+      "title": "UK-AIR UV Radiation Data",
+      "url": "https://uk-air.defra.gov.uk/data/uv-data"
+    },
+    {
+      "title": "UK-AIR UV Index Graphs",
+      "url": "https://uk-air.defra.gov.uk/data/uv-index-graphs"
+    },
+    {
+      "title": "UK Stratospheric Ozone and UV Measurements",
+      "url": "https://uk-air.defra.gov.uk/research/ozone-uv/"
+    },
+    {
+      "title": "Open-Meteo Historical Weather API",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api"
+    },
+    {
+      "title": "Open-Meteo Historical Forecast API",
+      "url": "https://open-meteo.com/en/docs/historical-forecast-api"
+    }
+  ],
+  "recommendation": "Do not start the historical backfill yet. ERA5 remains the consistent gridded candidate for the five weather targets, but the complete period must be quality-checked during an authorized backfill. UK-AIR provides plausible official pollutant histories at named London stations, especially Bloomsbury, but an actual 2023-2025 hourly export and per-record validation status are still needed. Do not construct an hourly UK DAQI from hourly pollutant means. UV remains unapproved as a London hourly target until the official Reading export is sampled and coverage/spatial representativeness is resolved."
+}

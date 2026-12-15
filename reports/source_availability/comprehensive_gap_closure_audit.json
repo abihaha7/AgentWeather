@@ -1,0 +1,1116 @@
+{
+  "report": "AgentWeather Step 3B.5 - Comprehensive historical data gap closure audit",
+  "generated_at_utc": "2026-11-09T13:03:29Z",
+  "access_date": "2026-11-09",
+  "project": {
+    "location": "London, United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "stored_timezone": "UTC",
+    "presentation_timezone": "Europe/London",
+    "period_start": "2023-01-01",
+    "period_end": "2025-12-31",
+    "expected_hourly_rows": 26304
+  },
+  "evidence_policy": {
+    "confirmed_evidence": "Directly checked source metadata, bounded requests, preserved project evidence, or independently recalculated local values.",
+    "unresolved": "Metadata/index presence or successful samples do not establish complete temporal coverage.",
+    "classification_rule": "Observations, reanalysis, archived forecasts, regional indices, and derived labels remain separately identified.",
+    "no_imputation_or_source_merging": true
+  },
+  "aqi_and_air_quality": {
+    "greater_london_daily_daqi": {
+      "source": "UK-AIR legacy Greater London daily DAQI export, region ID 15",
+      "classification": "Official regional daily index; not a station measurement, pollutant concentration, or hourly AQI",
+      "query_page": "https://uk-air.defra.gov.uk/data/DAQI-regional-data",
+      "download_url": "https://uk-air.defra.gov.uk/assets/downloads/index202611091321.csv",
+      "access_date_utc": "2026-11-09T12:14:04Z",
+      "http_status": 200,
+      "bytes": 15485,
+      "sha256": "511663f81cd85a1b8f6a162eee3796b98d694b9585be264d456cf32911d68f29",
+      "record_count": 1096,
+      "first_date": "2023-01-01",
+      "last_date": "2025-12-31",
+      "year_counts": {
+        "2023": 365,
+        "2024": 366,
+        "2025": 365
+      },
+      "missing_dates": 0,
+      "duplicate_dates": 0,
+      "value_range": [
+        1,
+        10
+      ],
+      "band_counts": {
+        "low_levels_1_to_3": 927,
+        "moderate_levels_4_to_6": 156,
+        "high_levels_7_to_9": 11,
+        "very_high_level_10": 2
+      },
+      "quality_status": "No ratification or measurement-quality flag was present in the regional CSV.",
+      "limitations": [
+        "The export is a regional daily index and cannot be expanded to 24 hourly values or interpreted as a station observation.",
+        "The legacy UK-AIR service is being replaced; the current replacement service describes its data offering as limited and growing.",
+        "A three-year daily series is class-imbalanced and does not provide an hourly station AQI target."
+      ],
+      "decision": "Suitable with limitations as a distinct daily Greater London DAQI target; not approved as hourly AQI."
+    },
+    "official_method": {
+      "source": "UK Government DAQI guidance",
+      "urls": [
+        "https://www.gov.uk/government/publications/health-effects-of-air-pollution/using-the-daily-air-quality-index-daqi",
+        "https://www.gov.uk/government/publications/health-effects-of-air-pollution/pollutant-concentrations-for-the-daily-air-quality-index-daqi"
+      ],
+      "combination_rule": "The index is the maximum pollutant sub-index across PM2.5, PM10, NO2, O3, and SO2.",
+      "averaging_windows": {
+        "PM2.5": "Historical daily mean; current-day reporting uses a running 24-hour mean.",
+        "PM10": "Historical daily mean; current-day reporting uses a running 24-hour mean.",
+        "NO2": "Hourly mean.",
+        "O3": "Running 8-hour mean.",
+        "SO2": "15-minute mean."
+      },
+      "hourly_assessment": "A derived hourly-aligned DAQI-style series must apply each pollutant's own averaging window and breakpoint, then take the maximum. Missing windows must not be silently ignored because that can understate the index. Raw hourly readings alone are not a valid common-period DAQI calculation."
+    },
+    "station_audits": [
+      {
+        "name": "London Bloomsbury",
+        "site_code": "CLL2",
+        "uk_air_site_id": "UKA00211",
+        "environment": "Urban Background",
+        "station_profile": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00211",
+        "measurement_start_dates": {
+          "PM2.5": "1998-03-26",
+          "PM10": "1992-01-23",
+          "NO2": "1992-01-23",
+          "O3": "1992-01-23",
+          "SO2": "1992-01-23"
+        },
+        "coverage": {
+          "PM2.5": {
+            "numeric": 25511,
+            "expected": 26304,
+            "percent": 96.99,
+            "longest_gap_hours": 483
+          },
+          "PM10": {
+            "numeric": 25511,
+            "expected": 26304,
+            "percent": 96.99,
+            "longest_gap_hours": 483
+          },
+          "NO2": {
+            "numeric": 25560,
+            "expected": 26304,
+            "percent": 97.17,
+            "longest_gap_hours": 484
+          },
+          "O3": {
+            "numeric": 24827,
+            "expected": 26304,
+            "percent": 94.38,
+            "longest_gap_hours": 589
+          },
+          "SO2": {
+            "numeric": 22436,
+            "expected": 26304,
+            "percent": 85.3,
+            "longest_gap_hours": 1553
+          }
+        },
+        "annual_coverage": {
+          "2023": {
+            "expected": 8760,
+            "PM2.5": {
+              "numeric": 8508,
+              "percent": 97.12,
+              "longest_gap_hours": 214
+            },
+            "PM10": {
+              "numeric": 8508,
+              "percent": 97.12,
+              "longest_gap_hours": 214
+            },
+            "NO2": {
+              "numeric": 8678,
+              "percent": 99.06,
+              "longest_gap_hours": 27
+            },
+            "O3": {
+              "numeric": 7942,
+              "percent": 90.66,
+              "longest_gap_hours": 589,
+              "negative_values": 2
+            },
+            "SO2": {
+              "numeric": 8017,
+              "percent": 91.52,
+              "longest_gap_hours": 600
+            }
+          },
+          "2024": {
+            "expected": 8784,
+            "PM2.5": {
+              "numeric": 8255,
+              "percent": 93.98,
+              "longest_gap_hours": 483
+            },
+            "PM10": {
+              "numeric": 8255,
+              "percent": 93.98,
+              "longest_gap_hours": 483
+            },
+            "NO2": {
+              "numeric": 8220,
+              "percent": 93.58,
+              "longest_gap_hours": 484
+            },
+            "O3": {
+              "numeric": 8208,
+              "percent": 93.44,
+              "longest_gap_hours": 485,
+              "negative_values": 1
+            },
+            "SO2": {
+              "numeric": 7382,
+              "percent": 84.04,
+              "longest_gap_hours": 1189
+            }
+          },
+          "2025": {
+            "expected": 8760,
+            "PM2.5": {
+              "numeric": 8748,
+              "percent": 99.86,
+              "longest_gap_hours": 3
+            },
+            "PM10": {
+              "numeric": 8748,
+              "percent": 99.86,
+              "longest_gap_hours": 3
+            },
+            "NO2": {
+              "numeric": 8662,
+              "percent": 98.88,
+              "longest_gap_hours": 27
+            },
+            "O3": {
+              "numeric": 8677,
+              "percent": 99.05,
+              "longest_gap_hours": 27
+            },
+            "SO2": {
+              "numeric": 7037,
+              "percent": 80.33,
+              "longest_gap_hours": 1553
+            }
+          }
+        },
+        "negative_hourly_values_by_pollutant": {
+          "PM2.5": 0,
+          "PM10": 0,
+          "NO2": 0,
+          "O3": 3,
+          "SO2": 0
+        },
+        "quality": "All numeric hourly values in the preserved 2023-2025 files carried R (ratified) flags. Ratified data can still be revised after QA/QC.",
+        "method_and_caveats": [
+          "FIDAS is listed for hourly PM10 and PM2.5; the PM2.5 flat-file unit label is Ref.eq.",
+          "No site-specific method was listed for NO2, O3, or SO2 in the inspected profile.",
+          "UK-AIR documents an approximately 1.24% O3 method-related increase from 2025-01-01.",
+          "The 2025 SO2 hourly gap spans 2025-05-25 to 2025-07-29; the published series does not establish the cause."
+        ],
+        "decision": "Suitable with limitations for station-specific pollutant pilots; not a complete five-pollutant AQI source."
+      },
+      {
+        "name": "London North Kensington",
+        "site_code": "KC1",
+        "uk_air_site_id": "UKA00253",
+        "coordinates": {
+          "latitude": 51.52105,
+          "longitude": -0.213419
+        },
+        "environment": "Urban Background",
+        "station_profile": "https://uk-air.defra.gov.uk/networks/site-info?site_id=KC1",
+        "flat_file_index": "https://uk-air.defra.gov.uk/data/flat_files?site_id=KC1",
+        "measurement_start_dates": {
+          "PM2.5": "2008-12-17",
+          "PM10": "1996-04-01",
+          "NO2": "1996-04-01",
+          "O3": "1996-04-01",
+          "SO2": "1996-04-01"
+        },
+        "audited_hourly_file_urls": [
+          "https://uk-air.defra.gov.uk/datastore/data_files/site_data/KC1_2023.csv?v=1",
+          "https://uk-air.defra.gov.uk/datastore/data_files/site_data/KC1_2024.csv?v=1",
+          "https://uk-air.defra.gov.uk/datastore/data_files/site_data/KC1_2025.csv?v=1"
+        ],
+        "audited_SO2_15_minute_file_urls": [
+          "https://uk-air.defra.gov.uk/datastore/data_files/15min_site_pol_data/KC1_SO2_2023.csv",
+          "https://uk-air.defra.gov.uk/datastore/data_files/15min_site_pol_data/KC1_SO2_2024.csv",
+          "https://uk-air.defra.gov.uk/datastore/data_files/15min_site_pol_data/KC1_SO2_2025.csv"
+        ],
+        "hourly_coverage": {
+          "PM2.5": {
+            "numeric": 26220,
+            "expected": 26304,
+            "percent": 99.68,
+            "longest_gap_hours": 25
+          },
+          "PM10": {
+            "numeric": 26220,
+            "expected": 26304,
+            "percent": 99.68,
+            "longest_gap_hours": 25
+          },
+          "NO2": {
+            "numeric": 26058,
+            "expected": 26304,
+            "percent": 99.06,
+            "longest_gap_hours": 28
+          },
+          "O3": {
+            "numeric": 25524,
+            "expected": 26304,
+            "percent": 97.03,
+            "longest_gap_hours": 284
+          },
+          "SO2": {
+            "numeric": 20935,
+            "expected": 26304,
+            "percent": 79.59,
+            "longest_gap_hours": 1495
+          }
+        },
+        "annual_hourly_coverage": {
+          "2023": {
+            "expected": 8760,
+            "PM2.5": {
+              "numeric": 8725,
+              "percent": 99.6,
+              "longest_gap_hours": 25
+            },
+            "PM10": {
+              "numeric": 8725,
+              "percent": 99.6,
+              "longest_gap_hours": 25
+            },
+            "NO2": {
+              "numeric": 8690,
+              "percent": 99.2,
+              "longest_gap_hours": 25
+            },
+            "O3": {
+              "numeric": 8258,
+              "percent": 94.27,
+              "longest_gap_hours": 284,
+              "negative_values": 1
+            },
+            "SO2": {
+              "numeric": 7001,
+              "percent": 79.92,
+              "longest_gap_hours": 1094,
+              "negative_values": 31
+            }
+          },
+          "2024": {
+            "expected": 8784,
+            "PM2.5": {
+              "numeric": 8751,
+              "percent": 99.62,
+              "longest_gap_hours": 22
+            },
+            "PM10": {
+              "numeric": 8751,
+              "percent": 99.62,
+              "longest_gap_hours": 22
+            },
+            "NO2": {
+              "numeric": 8702,
+              "percent": 99.07,
+              "longest_gap_hours": 28
+            },
+            "O3": {
+              "numeric": 8705,
+              "percent": 99.1,
+              "longest_gap_hours": 26
+            },
+            "SO2": {
+              "numeric": 7134,
+              "percent": 81.22,
+              "longest_gap_hours": 744,
+              "negative_values": 69
+            }
+          },
+          "2025": {
+            "expected": 8760,
+            "PM2.5": {
+              "numeric": 8744,
+              "percent": 99.82,
+              "longest_gap_hours": 7
+            },
+            "PM10": {
+              "numeric": 8744,
+              "percent": 99.82,
+              "longest_gap_hours": 7
+            },
+            "NO2": {
+              "numeric": 8666,
+              "percent": 98.93,
+              "longest_gap_hours": 26
+            },
+            "O3": {
+              "numeric": 8561,
+              "percent": 97.73,
+              "longest_gap_hours": 122
+            },
+            "SO2": {
+              "numeric": 6800,
+              "percent": 77.63,
+              "longest_gap_hours": 1495,
+              "negative_values": 10
+            }
+          }
+        },
+        "SO2_15_minute_coverage": {
+          "2023": {
+            "numeric": 27576,
+            "expected": 35040,
+            "percent": 78.7,
+            "longest_gap_slots": 4375
+          },
+          "2024": {
+            "numeric": 28121,
+            "expected": 35136,
+            "percent": 80.04,
+            "longest_gap_slots": 2978
+          },
+          "2025": {
+            "numeric": 26833,
+            "expected": 35040,
+            "percent": 76.58,
+            "longest_gap_slots": 5979
+          }
+        },
+        "quality_and_methods": [
+          "All numeric hourly values counted for these pollutants carried R flags.",
+          "FIDAS is listed for hourly PM10 and PM2.5.",
+          "File unit strings are PM2.5 ugm-3 (Ref.eq), PM10 ugm-3 (FIDAS), and ugm-3 for NO2, O3, and SO2.",
+          "SO2 15-minute files use a ## provisional-row marker; no such rows were observed, but this is not proof every value is ratified.",
+          "The largest SO2 15-minute gap was about 62 days in 2025.",
+          "No full historical instrument/reference-method change timeline was established from the reviewed station profile."
+        ],
+        "negative_hourly_values_by_pollutant": {
+          "PM2.5": 0,
+          "PM10": 0,
+          "NO2": 0,
+          "O3": 1,
+          "SO2": 110
+        },
+        "decision": "Best tested urban-background supplement to Bloomsbury, but the SO2 record prevents assuming continuous five-pollutant DAQI coverage."
+      },
+      {
+        "name": "London Marylebone Road",
+        "site_code": "MY1",
+        "uk_air_site_id": "UKA00315",
+        "coordinates": {
+          "latitude": 51.52253,
+          "longitude": -0.154611
+        },
+        "environment": "Urban Traffic",
+        "station_profile": "https://uk-air.defra.gov.uk/networks/site-info?site_id=MY1",
+        "flat_file_index": "https://uk-air.defra.gov.uk/data/flat_files?site_id=MY1",
+        "measurement_start_dates": {
+          "PM2.5": "1998-04-01",
+          "PM10": "1997-07-17",
+          "NO2": "1997-07-17",
+          "O3": "1997-07-17",
+          "SO2": "1997-07-17"
+        },
+        "audited_hourly_file_urls": [
+          "https://uk-air.defra.gov.uk/datastore/data_files/site_data/MY1_2023.csv?v=1",
+          "https://uk-air.defra.gov.uk/datastore/data_files/site_data/MY1_2024.csv?v=1",
+          "https://uk-air.defra.gov.uk/datastore/data_files/site_data/MY1_2025.csv?v=1"
+        ],
+        "audited_SO2_15_minute_file_urls": [
+          "https://uk-air.defra.gov.uk/datastore/data_files/15min_site_pol_data/MY1_SO2_2023.csv",
+          "https://uk-air.defra.gov.uk/datastore/data_files/15min_site_pol_data/MY1_SO2_2024.csv",
+          "https://uk-air.defra.gov.uk/datastore/data_files/15min_site_pol_data/MY1_SO2_2025.csv"
+        ],
+        "coverage": {
+          "PM10": {
+            "numeric": 24718,
+            "expected": 26304,
+            "percent": 93.97,
+            "longest_gap_hours": 120
+          },
+          "PM2.5": {
+            "numeric": 25050,
+            "expected": 26304,
+            "percent": 95.23,
+            "longest_gap_hours": 81
+          },
+          "NO2": {
+            "numeric": 25230,
+            "expected": 26304,
+            "percent": 95.92,
+            "longest_gap_hours": 314
+          },
+          "O3": {
+            "numeric": 25151,
+            "expected": 26304,
+            "percent": 95.62,
+            "longest_gap_hours": 219
+          },
+          "SO2": {
+            "numeric": 25374,
+            "expected": 26304,
+            "percent": 96.46,
+            "longest_gap_hours": 206
+          }
+        },
+        "annual_coverage": {
+          "2023": {
+            "expected": 8760,
+            "PM2.5": {
+              "numeric": 8240,
+              "percent": 94.06,
+              "longest_gap_hours": 81,
+              "negative_values": 7
+            },
+            "PM10": {
+              "numeric": 8253,
+              "percent": 94.21,
+              "longest_gap_hours": 81,
+              "negative_values": 9
+            },
+            "NO2": {
+              "numeric": 8353,
+              "percent": 95.35,
+              "longest_gap_hours": 219
+            },
+            "O3": {
+              "numeric": 8310,
+              "percent": 94.86,
+              "longest_gap_hours": 219,
+              "negative_values": 5
+            },
+            "SO2": {
+              "numeric": 8295,
+              "percent": 94.69,
+              "longest_gap_hours": 171,
+              "negative_values": 71
+            }
+          },
+          "2024": {
+            "expected": 8784,
+            "PM2.5": {
+              "numeric": 8311,
+              "percent": 94.62,
+              "longest_gap_hours": 79,
+              "negative_values": 19
+            },
+            "PM10": {
+              "numeric": 8071,
+              "percent": 91.88,
+              "longest_gap_hours": 120,
+              "negative_values": 5
+            },
+            "NO2": {
+              "numeric": 8354,
+              "percent": 95.1,
+              "longest_gap_hours": 314
+            },
+            "O3": {
+              "numeric": 8605,
+              "percent": 97.96,
+              "longest_gap_hours": 30,
+              "negative_values": 2
+            },
+            "SO2": {
+              "numeric": 8664,
+              "percent": 98.63,
+              "longest_gap_hours": 30,
+              "negative_values": 23
+            }
+          },
+          "2025": {
+            "expected": 8760,
+            "PM2.5": {
+              "numeric": 8499,
+              "percent": 97.02,
+              "longest_gap_hours": 80,
+              "negative_values": 70
+            },
+            "PM10": {
+              "numeric": 8394,
+              "percent": 95.82,
+              "longest_gap_hours": 80,
+              "negative_values": 3
+            },
+            "NO2": {
+              "numeric": 8523,
+              "percent": 97.29,
+              "longest_gap_hours": 39
+            },
+            "O3": {
+              "numeric": 8236,
+              "percent": 94.02,
+              "longest_gap_hours": 143
+            },
+            "SO2": {
+              "numeric": 8415,
+              "percent": 96.06,
+              "longest_gap_hours": 206,
+              "negative_values": 8
+            }
+          }
+        },
+        "SO2_15_minute": {
+          "numeric": 99653,
+          "expected": 105216,
+          "percent": 94.71,
+          "longest_gap_slots": 823,
+          "negative_values": 611
+        },
+        "SO2_15_minute_annual_coverage": {
+          "2023": {
+            "numeric": 32521,
+            "expected": 35040,
+            "percent": 92.81,
+            "missing_slots": 2519,
+            "longest_gap_slots": 682,
+            "negative_values": 360,
+            "provisional_rows": 0
+          },
+          "2024": {
+            "numeric": 34084,
+            "expected": 35136,
+            "percent": 97.01,
+            "missing_slots": 1052,
+            "longest_gap_slots": 118,
+            "negative_values": 129,
+            "provisional_rows": 0
+          },
+          "2025": {
+            "numeric": 33048,
+            "expected": 35040,
+            "percent": 94.32,
+            "missing_slots": 1992,
+            "longest_gap_slots": 823,
+            "negative_values": 122,
+            "provisional_rows": 0
+          }
+        },
+        "quality_and_methods": [
+          "The hourly numeric readings in the in-memory audit carried R flags.",
+          "PM10 and PM2.5 are listed as BAM at a 5 m inlet.",
+          "File unit labels were PM2.5 ugm-3 (BAM), PM10 ugm-3 (Ref.eq), and ugm-3 for NO2, O3, and hourly SO2.",
+          "The station is beside the congested A501 in a street canyon; this is a roadside exposure, not interchangeable with urban-background Bloomsbury or North Kensington.",
+          "Negative values occur in several hourly pollutant series and in the native SO2 quarter-hour data; none were clipped or changed.",
+          "No historical reference-method change timeline was established from the reviewed site profile."
+        ],
+        "negative_hourly_values_by_pollutant": {
+          "PM2.5": 96,
+          "PM10": 17,
+          "NO2": 0,
+          "O3": 7,
+          "SO2": 102
+        },
+        "decision": "Suitable with limitations for a separately identified urban-traffic pollutant pilot; not a citywide background substitute."
+      },
+      {
+        "name": "London Haringey Priory Park South",
+        "site_code": "HG4",
+        "uk_air_site_id": "UKA00568",
+        "station_profile": "https://uk-air.defra.gov.uk/networks/site-info?site_id=HG4",
+        "assessment": "Metadata-only profile review: hourly PM starts 2025-03-04 and no SO2 row is listed. It cannot provide all five pollutants for the full requested period.",
+        "decision": "Not suitable as a full-period five-pollutant replacement; other pollutant coverage was not fully audited."
+      },
+      {
+        "name": "London Bexley",
+        "site_code": "BEX",
+        "uk_air_site_id": "UKA00238",
+        "station_profile": "https://uk-air.defra.gov.uk/networks/site-info?site_id=BEX",
+        "assessment": "Metadata-only profile review: listed O3 ended 2007-09-30 and SO2 ended 2014-12-31.",
+        "decision": "Not suitable as a five-pollutant source for 2023-2025."
+      },
+      {
+        "name": "London Harlington",
+        "site_code": "HRL",
+        "uk_air_site_id": "UKA00472",
+        "station_profile": "https://uk-air.defra.gov.uk/networks/site-info?site_id=HRL",
+        "assessment": "Metadata-only profile review: PM10, PM2.5, NO2, and O3 are listed; SO2 is not listed.",
+        "decision": "Not confirmed as a five-pollutant source; no full annual audit was performed."
+      }
+    ],
+    "multi_station_conclusion": "Do not average or concatenate stations as one London series. KC1 and CLL2 are urban background; MY1 is urban traffic. Retain station, method, unit, quality, and time-window provenance. Multiple stations can support separately labelled spatial predictions or a future model only after a station-aware design and quality rules are approved."
+  },
+  "uv_index": {
+    "best_local_candidate": {
+      "provider": "UKHSA/Defra UK-AIR UV monitoring network",
+      "site": "St Thomas' Hospital, London",
+      "site_id": "UKA00583",
+      "coordinates": {
+        "latitude": 51.499423,
+        "longitude": -0.119112
+      },
+      "approximate_distance_km": 1.0,
+      "classification": "Direct ground observation; urban background; 10 m",
+      "site_record": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00583",
+      "network_description": "https://uk-air.defra.gov.uk/research/ozone-uv/uv-uk-monitoring",
+      "documented_coverage_start": "2013-06-27",
+      "documented_coverage_end": "Not stated",
+      "documented_native_resolution": "Five-minute broadband observations; erythemally effective UV can be converted to UV Index.",
+      "availability_conflict": "The London site appears in station metadata but not in current public UV graph configuration; the self-service UK-AIR UV data form is Reading-only. No London time series, completeness, quality distribution, or current end date was retrieved. UK-AIR directs requests for other locations to solar@ukhsa.gov.uk.",
+      "graph_configuration": "https://uk-air.defra.gov.uk/uv-data/uv-graph-data/data/UVsettings.json",
+      "download_page": "https://uk-air.defra.gov.uk/data/uv-data",
+      "decision": "Best target candidate pending direct UKHSA data access and a full-period quality/completeness audit; currently insufficient evidence for training."
+    },
+    "reading_observation": {
+      "provider": "UKHSA/Defra UK-AIR, Reading University Atmospheric Observatory",
+      "site_id": "UKA00578",
+      "coordinates": {
+        "latitude": 51.441509,
+        "longitude": -0.937416
+      },
+      "approximate_distance_km": 56.6,
+      "classification": "Direct spectral UV observation converted using the CIE erythemal action spectrum",
+      "site_record": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00578",
+      "research_page": "https://uk-air.defra.gov.uk/research/ozone-uv/uv-uk-monitoring",
+      "native_resolution": "Half-hourly since 2000; observed samples include 30-minute records.",
+      "tested_dates": [
+        {
+          "date": "2020-06-01",
+          "records": 30,
+          "maximum_sampled_uvi": 6.5,
+          "status": "Ratified",
+          "quality": "Good"
+        },
+        {
+          "date": "2023-06-15",
+          "records": 31,
+          "maximum_sampled_uvi": 5.9,
+          "status": "Ratified",
+          "quality_flags": [
+            "Good",
+            "Moderate",
+            "Poor"
+          ]
+        },
+        {
+          "date": "2024-06-15",
+          "records": 31,
+          "maximum_sampled_uvi": 6.0,
+          "status": "Ratified",
+          "quality_flags": [
+            "Good",
+            "Moderate",
+            "Poor"
+          ]
+        },
+        {
+          "date": "2025-06-15",
+          "records": 0,
+          "assessment": "No table rows returned for this date."
+        },
+        {
+          "date": "2025-07-15",
+          "records": 30,
+          "maximum_sampled_uvi": 5.9,
+          "status": "Ratified",
+          "quality_flags": [
+            "Good",
+            "Moderate",
+            "Poor"
+          ]
+        }
+      ],
+      "quality_controls": "UK-AIR describes manual review and SHICRIVM quality flags; raw spectra are downloadable only when ratified. Sample statuses and quality flags varied.",
+      "licensing": "A clear site-specific reuse license was not established; confirm UKHSA/Manchester terms before redistribution.",
+      "limitations": [
+        "Reading is not London and is approximately 56.6 km away.",
+        "The sample dates do not establish full-period completeness or missingness.",
+        "Do not relabel Reading observations as London observations."
+      ],
+      "decision": "Useful observed regional validation reference if geographically accepted; not primary London training truth."
+    },
+    "satellite_retrieval_candidate": {
+      "provider": "NASA Aura OMI / Goddard Earth Sciences Data and Information Services Center",
+      "product": "OMI/Aura Surface UVB Irradiance and Erythemal Dose Daily L3 Global Gridded 1.0 degree x 1.0 degree V3 (OMUVBd, version 003)",
+      "classification": "Satellite retrieval, Level 3 daily gridded product; not a ground station measurement or forecast",
+      "collection_metadata": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=OMUVBd&provider=GES_DISC&version=003",
+      "product_documentation": "https://disc.gsfc.nasa.gov/datacollection/OMUVBd_003.html",
+      "doi": "10.5067/Aura/OMI/DATA3009",
+      "documented_coverage": "2004-10-01 to present in NASA CMR metadata",
+      "spatial_resolution": "1.0 x 1.0 degree grid, approximately 111 km north-south and 69 km east-west at London latitude",
+      "temporal_resolution": "Daily, local solar noon UV Index and erythemal daily dose; daily granules cover the daylight portion of the globe. Not an hourly time series or daily-maximum product.",
+      "variable": {
+        "name": "HDFEOS/GRIDS/OMI_UVB_Product/Data_Fields/UVindex",
+        "long_name": "UV Index (Local Noon)",
+        "units": "unitless",
+        "definition": "Local Noon Time UV Index"
+      },
+      "granule_metadata_probes": [
+        {
+          "date": "2023-06-15",
+          "http_status": 200,
+          "granule": "OMI-Aura_L3-OMUVBd_2023m0615_v003-2023m1013t133201.he5"
+        },
+        {
+          "date": "2024-06-15",
+          "http_status": 200,
+          "granule": "OMI-Aura_L3-OMUVBd_2024m0615_v003-2024m0619t090001.he5"
+        },
+        {
+          "date": "2025-06-15",
+          "http_status": 200,
+          "granule": "OMI-Aura_L3-OMUVBd_2025m0615_v003-2025m0619t090001.he5"
+        }
+      ],
+      "access_and_quality": "NASA CMR metadata and granule records are publicly queryable. Data files are served through NASA Earthdata/GES DISC protected data links; no product file was downloaded. No London grid-cell values, pixel-level missingness, or quality flags were audited.",
+      "licensing": "Product-specific reuse terms were not confirmed in this review; check the GES DISC/NASA terms before redistribution.",
+      "decision": "Candidate daily satellite UVI supplement/reference after pixel-level value and quality audit. Its coarse grid and local-noon cadence do not support the project's hourly London target or daily maximum target as-is."
+    },
+    "open_meteo_historical_forecast": {
+      "classification": "Archived numerical weather forecast, not an observation or reanalysis",
+      "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+      "documentation": "https://open-meteo.com/en/docs/historical-forecast-api",
+      "documented_archive_start": "General archive described from 2022; exact UVI-variable coverage start is not established.",
+      "reported_units": "UV Index is dimensionless; API unit metadata was blank on successful samples.",
+      "resolution_issue": "Documentation lists UVI as a daily variable, while hourly requests returned data; this discrepancy remains unresolved.",
+      "sampled_dates": 12,
+      "sampled_dates_by_year": {
+        "2023": 4,
+        "2024": 4,
+        "2025": 4
+      },
+      "sampled_models": {
+        "Best Match default": {
+          "requests": 12,
+          "http_200": 12,
+          "hourly_values_per_request": 24,
+          "missing_sample_values": 0,
+          "model_identity_returned": false
+        },
+        "UKMO Seamless": {
+          "requests": 12,
+          "http_200": 12,
+          "hourly_values_per_request": 24,
+          "missing_sample_values": 0,
+          "model_identity_returned": false
+        },
+        "ECMWF IFS HRES": {
+          "requests": 12,
+          "http_200": 12,
+          "hourly_values_per_request": 24,
+          "missing_sample_values": 288
+        }
+      },
+      "timezone_caveat": "Some responses requested for Europe/London reported GMT and offset 0 in June. Verify timestamp/DST semantics; store/join in UTC.",
+      "terms": "Free API use is non-commercial; CC BY 4.0 attribution applies to data. Commercial use requires a commercial service/license.",
+      "decision": "Suitable only as a separately labelled archived forecast reference on sampled requests; samples do not establish full-period coverage or observation truth."
+    },
+    "open_meteo_previous_runs": {
+      "classification": "Archived run-offset forecasts",
+      "documentation": "https://open-meteo.com/en/docs/previous-runs-api",
+      "probe": "A three-day request returned current UVI but uv_index_previous_day1 was null for all 72 hours.",
+      "decision": "Insufficient evidence for lead-time UVI training or evaluation."
+    },
+    "cams_forecast": {
+      "classification": "Archived numerical forecast",
+      "product": "CAMS global atmospheric-composition forecasts",
+      "url": "https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts?tab=overview",
+      "documented_coverage": "2015-01-01 through access date 2026-11-09",
+      "resolution": "0.4 degree grid, 1-hourly single-level fields, two initializations daily, up to five forecast days.",
+      "variables": [
+        "uv_biologically_effective_dose",
+        "uv_biologically_effective_dose_clear_sky"
+      ],
+      "variable_units": "W/m2",
+      "conversion": "Erythemally weighted dose rate to UV Index: multiply W/m2 by 40 (divide by 0.025 W/m2).",
+      "model_inputs": "Spectral UV, albedo, aerosols, clouds, and ozone are represented in the model calculation.",
+      "license_and_access": "Catalogue lists CC BY 4.0; retrieval uses the Atmosphere Data Store and account/API access.",
+      "missingness_test": "No London time-series request or missingness audit was performed.",
+      "decision": "Defensible modelled UVI reference/baseline after a full extraction audit; not observation truth and spatially coarse for London."
+    },
+    "reanalysis_and_other_candidates": [
+      {
+        "source": "CAMS EAC4 global reanalysis",
+        "url": "https://ads.atmosphere.copernicus.eu/datasets/cams-global-reanalysis-eac4?tab=overview",
+        "coverage": "2003-01-01 through 2025-12-31",
+        "resolution": "0.75 degree, 3-hourly",
+        "finding": "The inspected variable list contains UV-visible albedo fields but no biologically effective UV dose or direct UVI.",
+        "decision": "Not a direct UVI target source."
+      },
+      {
+        "source": "ERA5",
+        "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+        "finding": "Downward UV radiation at the surface is accumulated, unweighted 200-440 nm energy in J/m2, not erythemally weighted UV Index. A unit conversion alone cannot make it UVI. Open-Meteo ERA5 UVI and Previous Runs UVI probes returned null values.",
+        "decision": "Do not use as direct UVI truth or assume that approved ERA5 weather includes UVI."
+      },
+      {
+        "source": "Met Office historical observations",
+        "finding": "No public historical UV observation archive was established; Met Office DataPoint is decommissioned.",
+        "decision": "Not confirmed as a historical UV target source."
+      }
+    ],
+    "overall_decision": "Insufficient evidence to approve a full-period London UV training target. Request UKHSA St Thomas' data first; use Reading only as a labelled distant observation reference, and CAMS/Open-Meteo only as model/archived-forecast references."
+  },
+  "independent_weather_observations": {
+    "primary_candidate": "Met Office MIDAS Open v202607",
+    "weather_catalogue": "https://catalogue.ceda.ac.uk/uuid/d04207b551674c07801b7d4e6d883e50",
+    "rain_catalogue": "https://catalogue.ceda.ac.uk/uuid/40577fca24d1483eb1fc9d6d6648e465",
+    "licence": "UK Open Government Licence",
+    "access": "CEDA directory indexes are public, but archive downloads and station-metadata files require a CEDA access token; the station-metadata request redirected to login.",
+    "release": "v202607, published 2026-07-23; catalogue spans through 2025.",
+    "stations": [
+      {
+        "name": "London St James's Park",
+        "midas_id": "00697",
+        "distance_km": 0.34,
+        "weather_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-weather-obs/dataset-version-202607/greater-london/00697_london-st-jamess-park/qc-version-1/",
+        "rain_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-rain-obs/dataset-version-202607/greater-london/00697_london-st-jamess-park/qc-version-1/",
+        "years_listed": [
+          2023,
+          2024,
+          2025
+        ],
+        "conflict": "A 2019 station marker says active only through 2018, conflicting with 2026 archive indexes listing 2023-2025 files.",
+        "decision": "Best geographic candidate, but current station continuity and actual rows are unverified."
+      },
+      {
+        "name": "Kew Gardens",
+        "midas_id": "00723",
+        "distance_km": 11.8,
+        "years_listed": [
+          2023,
+          2024,
+          2025
+        ],
+        "weather_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-weather-obs/dataset-version-202607/greater-london/00723_kew-gardens/qc-version-1/",
+        "rain_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-rain-obs/dataset-version-202607/greater-london/00723_kew-gardens/qc-version-1/"
+      },
+      {
+        "name": "Northolt",
+        "midas_id": "00709",
+        "distance_km": 20.4,
+        "years_listed": [
+          2023,
+          2024,
+          2025
+        ],
+        "weather_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-weather-obs/dataset-version-202607/greater-london/00709_northolt/qc-version-1/",
+        "rain_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-rain-obs/dataset-version-202607/greater-london/00709_northolt/qc-version-1/"
+      },
+      {
+        "name": "Heathrow",
+        "midas_id": "00708",
+        "distance_km": 22.7,
+        "years_listed": [
+          2023,
+          2024,
+          2025
+        ],
+        "weather_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-weather-obs/dataset-version-202607/greater-london/00708_heathrow/qc-version-1/",
+        "rain_index": "https://data.ceda.ac.uk/badc/ukmo-midas-open/data/uk-hourly-rain-obs/dataset-version-202607/greater-london/00708_heathrow/qc-version-1/"
+      },
+      {
+        "name": "Hampstead",
+        "midas_id": "00695",
+        "finding": "Weather and rain indexes end in 2016; no 2023-2025 files listed."
+      },
+      {
+        "name": "London Weather Centre",
+        "midas_id": "19144",
+        "finding": "Weather and rain indexes end in 2010; no 2023-2025 files listed."
+      }
+    ],
+    "variable_assessment": {
+      "temperature": "Hourly field candidate. For SYNOP reports, guide documents 0.1 C resolution; message-specific metadata must be checked.",
+      "precipitation": "Separate hourly-rain product. Message/gauge accumulation intervals and trace coding vary; do not assume every row is a simple preceding clock hour.",
+      "relative_humidity": "Not guaranteed as a direct hourly field. Check station capability and actual columns; deriving from temperature/dew point would be a separate derived product.",
+      "wind_speed": "Hourly-weather candidate. SYNOP guide specifies 1-knot resolution for 10-minute averages; other message types differ.",
+      "wind_direction": "Hourly-weather candidate. SYNOP guide specifies 10-degree increments; other message types differ."
+    },
+    "quality_and_independence": [
+      "MIDAS files carry per-column metadata and quality columns. qc-version-1 is the latest data state, not a blanket guarantee of complete post-QC records; a zero flag can mean QC had not run.",
+      "Annual filenames were checked, but no actual station rows, timestamps, coverage, missingness, fields, QC distribution, or moves were audited.",
+      "MIDAS point measurements are not spatially interchangeable; airport and western sites are not central London substitutes.",
+      "Station observations may also be assimilated into ERA5; use as observation comparisons while disclosing that statistical independence from the reanalysis is not guaranteed."
+    ],
+    "alternatives": [
+      {
+        "source": "HadUK-Grid",
+        "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/data/haduk-grid/datasets",
+        "coverage_and_resolution": "1 km gridded climate product; daily temperature and rainfall, monthly mean wind speed and relative humidity; no wind direction.",
+        "classification": "Interpolated gridded observational analysis, not a point station observation.",
+        "licence": "Open Government Licence",
+        "decision": "Useful spatial/climate supplement, not an independent hourly station target."
+      },
+      {
+        "source": "NOAA/NCEI Integrated Surface Database",
+        "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+        "finding": "Potential corroborating archive with QC, but no London station 2023-2025 provenance, source overlap, completeness, or reuse terms were verified.",
+        "decision": "Follow-up candidate only; not confirmed independent ground truth."
+      },
+      {
+        "source": "Met Office historic station data",
+        "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data",
+        "finding": "Limited monthly historic station selections; not an established hourly full-period validation source."
+      }
+    ],
+    "decision": "MIDAS is the strongest official observation candidate, but independent validation coverage is not yet demonstrated. Obtain CEDA token access, resolve St James's Park metadata conflict, and audit actual files before approval."
+  },
+  "rain_probability": {
+    "historical_source": {
+      "dataset": "Approved canonical Open-Meteo Historical Weather API ERA5 dataset",
+      "path": "data/historical/weather/london_era5_hourly_2023_2025.csv",
+      "classification": "Hourly gridded reanalysis, not a rain-gauge observation",
+      "row_count": 26304,
+      "first_timestamp_utc": "2023-01-01T00:00:00+00:00",
+      "last_timestamp_utc": "2025-12-31T23:00:00+00:00",
+      "precipitation_unit": "mm",
+      "reporting_precision": "0.1 mm",
+      "smallest_positive_value_mm": 0.1,
+      "positive_hour_count": 5049,
+      "zero_hour_count": 21255,
+      "sha256": "e6c1fff9ba7c0e3eda678987513fffcb36ae60ee333d43dfab34c8876caddd3f"
+    },
+    "hourly_event_thresholds": {
+      ">0_mm": {
+        "events": 5049,
+        "hours": 26304,
+        "frequency_percent": 19.1948
+      },
+      ">=0.1_mm": {
+        "events": 5049,
+        "hours": 26304,
+        "frequency_percent": 19.1948
+      },
+      "comparison": "No positive amount below 0.1 mm exists in the stored one-decimal extract, so the two thresholds produce identical labels; this does not establish physical absence of trace rainfall."
+    },
+    "hourly_by_year": {
+      "2023": {
+        "events": 1813,
+        "hours": 8760,
+        "frequency_percent": 20.6963
+      },
+      "2024": {
+        "events": 1886,
+        "hours": 8784,
+        "frequency_percent": 21.4709
+      },
+      "2025": {
+        "events": 1350,
+        "hours": 8760,
+        "frequency_percent": 15.411
+      }
+    },
+    "candidate_forecast_labels": {
+      "exact_24_hour_lead": {
+        "threshold": "precipitation at t+24 >= 0.1 mm",
+        "origins": 26280,
+        "positive": 5040,
+        "frequency_percent": 19.1781,
+        "interpretation": "Probability of a wet event in the one hour exactly 24 hours after forecast origin t."
+      },
+      "any_wet_hour_next_24h": {
+        "threshold": "any precipitation in t+1 through t+24 >= 0.1 mm",
+        "origins": 26280,
+        "positive": 16120,
+        "frequency_percent": 61.3394,
+        "interpretation": "Probability that at least one of the next 24 hourly periods is wet."
+      },
+      "accumulated_precipitation_next_24h_ge_1mm": {
+        "threshold": "sum of precipitation in t+1 through t+24 >= 1.0 mm",
+        "origins": 26280,
+        "positive": 9771,
+        "frequency_percent": 37.1804,
+        "interpretation": "Probability that the next 24 hours accumulate at least 1 mm, a different and more amount-oriented event."
+      }
+    },
+    "forecast_origin_year_counts": {
+      "2023": {
+        "valid_origins": 8760,
+        "exact_24_hour_lead_positive": 1813,
+        "any_wet_hour_next_24h_positive": 5630,
+        "accumulated_next_24h_ge_1mm_positive": 3484
+      },
+      "2024": {
+        "valid_origins": 8784,
+        "exact_24_hour_lead_positive": 1889,
+        "any_wet_hour_next_24h_positive": 5755,
+        "accumulated_next_24h_ge_1mm_positive": 3588
+      },
+      "2025": {
+        "valid_origins": 8736,
+        "exact_24_hour_lead_positive": 1338,
+        "any_wet_hour_next_24h_positive": 4735,
+        "accumulated_next_24h_ge_1mm_positive": 2699
+      }
+    },
+    "seasonal_frequency_percent_by_forecast_origin": {
+      "DJF": {
+        "exact_24_hour_lead": 17.2222,
+        "any_wet_hour_next_24h": 55.1235,
+        "accumulated_next_24h_ge_1mm": 35.9414
+      },
+      "MAM": {
+        "exact_24_hour_lead": 21.6184,
+        "any_wet_hour_next_24h": 64.8702,
+        "accumulated_next_24h_ge_1mm": 40.2778
+      },
+      "JJA": {
+        "exact_24_hour_lead": 17.3762,
+        "any_wet_hour_next_24h": 62.2132,
+        "accumulated_next_24h_ge_1mm": 30.9179
+      },
+      "SON": {
+        "exact_24_hour_lead": 20.467,
+        "any_wet_hour_next_24h": 63.0342,
+        "accumulated_next_24h_ge_1mm": 41.6056
+      }
+    },
+    "recommendation": {
+      "public_facing_probability": "Use at least one wet hour in t+1..t+24 at >=0.1 mm as the leading candidate because it answers whether rain occurs at any point in the coming day.",
+      "separate_exact_lead_output": "Keep the exact t+24 hourly event as a separate probability if per-lead hourly forecasts are required.",
+      "amount_output": "Keep precipitation amount in mm distinct; optionally evaluate >=1 mm accumulated over 24 hours as another event definition.",
+      "status": "Threshold and target horizon remain pending approval; this audit creates no production labels.",
+      "evaluation": [
+        "Brier score",
+        "Log loss",
+        "Reliability/calibration curve",
+        "Climatological probability baseline",
+        "Precision-recall and ROC summaries as secondary metrics"
+      ],
+      "split_caveat": "Use time-forward validation and account for strongly overlapping 24-hour target windows."
+    }
+  },
+  "overall_recommendations": [
+    "Keep Greater London daily DAQI distinct and consider it as the historical index target only at daily cadence.",
+    "Do not claim an hourly official DAQI from raw hourly pollutant readings; follow pollutant-specific windows and missing-window rules.",
+    "Keep AURN pollutants station-specific; do not combine urban-background and roadside measurements as one London average.",
+    "Request UKHSA St Thomas' UV observations and audit full-period completeness before training. Reading is a distant, separately labelled observation reference; CAMS and Open-Meteo are model references.",
+    "Use ERA5 for already approved weather history; MIDAS is a strong but not yet row-validated independent-observation candidate.",
+    "For rain, carry >=0.1 mm forward provisionally and separate exact-lead probability from any-rain-in-next-24-hours probability."
+  ],
+  "unresolved_approval_decisions": [
+    "Accept Greater London daily DAQI as the AQI category, or require a clearly named pollutant-derived hourly index with explicit missing-data behavior.",
+    "Authorize/request UKHSA St Thomas' UV data; decide whether UVI output is daily maximum, hourly, or both. Do not substitute Reading as London.",
+    "Approve the rain wet-hour threshold and choose the primary public probability window; retain exact t+24 as a separate metric if required.",
+    "Authorize CEDA MIDAS token access and choose the observation-validation station(s), subject to reconciling St James's Park status.",
+    "Decide whether the air-quality forecasting target should remain a regional DAQI, station-specific pollutants, or both as separate outputs."
+  ],
+  "safety_and_scope": {
+    "canonical_era5_modified": false,
+    "raw_bloomsbury_aurn_modified": false,
+    "new_full_period_uv_data_downloaded": false,
+    "additional_aurn_files_saved": false,
+    "features_engineered": false,
+    "models_trained": false,
+    "hopsworks_started": false,
+    "dashboard_started": false,
+    "final_training_dataset_assembled": false
+  }
+}

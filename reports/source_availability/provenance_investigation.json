@@ -1,0 +1,2283 @@
+{
+  "generated_at_utc": "2026-11-09T09:36:49.098431+00:00",
+  "project": {
+    "city": "London",
+    "country": "United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "internal_timezone": "UTC",
+    "display_timezone": "Europe/London",
+    "requested_period": {
+      "start": "2023-01-01",
+      "end": "2025-12-31"
+    }
+  },
+  "era5_historical_weather": {
+    "documentation_url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "documented_model": "ERA5",
+    "documented_coverage": "1940 to present",
+    "requested_model_parameter": "era5",
+    "requested_variables": [
+      "temperature_2m",
+      "precipitation",
+      "relative_humidity_2m",
+      "wind_speed_10m",
+      "wind_direction_10m"
+    ],
+    "units_requested": {
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm",
+      "wind_speed_unit": "kmh",
+      "timezone": "UTC"
+    },
+    "uv_index_requested": false,
+    "coverage_assessment": "The requested 2023-2025 period falls within documented ERA5 coverage. Only first and last date samples were queried; no full-period download or timestamp-by-timestamp audit was performed.",
+    "boundary_samples": [
+      {
+        "date": "2023-01-01",
+        "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=temperature_2m%2Cprecipitation%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=kmh&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m,wind_direction_10m",
+          "models": "era5",
+          "temperature_unit": "celsius",
+          "precipitation_unit": "mm",
+          "wind_speed_unit": "kmh",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model": "era5",
+        "requested_variables": [
+          "temperature_2m",
+          "precipitation",
+          "relative_humidity_2m",
+          "wind_speed_10m",
+          "wind_direction_10m"
+        ],
+        "documented_units": {
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "relative_humidity_2m": "%",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "°"
+        },
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "temperature_2m",
+          "precipitation",
+          "relative_humidity_2m",
+          "wind_speed_10m",
+          "wind_direction_10m"
+        ],
+        "returned_variables": [
+          "temperature_2m",
+          "precipitation",
+          "relative_humidity_2m",
+          "wind_speed_10m",
+          "wind_direction_10m"
+        ],
+        "units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "relative_humidity_2m": "%",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "°"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "temperature_2m": 0,
+          "precipitation": 0,
+          "relative_humidity_2m": 0,
+          "wind_speed_10m": 0,
+          "wind_direction_10m": 0
+        },
+        "first_values": {
+          "temperature_2m": 11.6,
+          "precipitation": 0.2,
+          "relative_humidity_2m": 88,
+          "wind_speed_10m": 29.1,
+          "wind_direction_10m": 220
+        },
+        "last_values": {
+          "temperature_2m": 7.6,
+          "precipitation": 0.4,
+          "relative_humidity_2m": 94,
+          "wind_speed_10m": 6.6,
+          "wind_direction_10m": 248
+        },
+        "response_metadata": {
+          "latitude": 51.5,
+          "longitude": -0.25,
+          "generationtime_ms": 0.0902414321899414,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "all_requested_variables_returned": true,
+        "all_variables_complete": true
+      },
+      {
+        "date": "2025-12-31",
+        "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.5072&longitude=-0.1276&start_date=2025-12-31&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=kmh&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-12-31",
+          "end_date": "2025-12-31",
+          "hourly": "temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m,wind_direction_10m",
+          "models": "era5",
+          "temperature_unit": "celsius",
+          "precipitation_unit": "mm",
+          "wind_speed_unit": "kmh",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model": "era5",
+        "requested_variables": [
+          "temperature_2m",
+          "precipitation",
+          "relative_humidity_2m",
+          "wind_speed_10m",
+          "wind_direction_10m"
+        ],
+        "documented_units": {
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "relative_humidity_2m": "%",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "°"
+        },
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "temperature_2m",
+          "precipitation",
+          "relative_humidity_2m",
+          "wind_speed_10m",
+          "wind_direction_10m"
+        ],
+        "returned_variables": [
+          "temperature_2m",
+          "precipitation",
+          "relative_humidity_2m",
+          "wind_speed_10m",
+          "wind_direction_10m"
+        ],
+        "units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "relative_humidity_2m": "%",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "°"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-12-31T00:00",
+        "last_timestamp": "2025-12-31T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "temperature_2m": 0,
+          "precipitation": 0,
+          "relative_humidity_2m": 0,
+          "wind_speed_10m": 0,
+          "wind_direction_10m": 0
+        },
+        "first_values": {
+          "temperature_2m": 0.7,
+          "precipitation": 0.0,
+          "relative_humidity_2m": 96,
+          "wind_speed_10m": 9.5,
+          "wind_direction_10m": 358
+        },
+        "last_values": {
+          "temperature_2m": -0.3,
+          "precipitation": 0.0,
+          "relative_humidity_2m": 91,
+          "wind_speed_10m": 15.9,
+          "wind_direction_10m": 250
+        },
+        "response_metadata": {
+          "latitude": 51.5,
+          "longitude": -0.25,
+          "generationtime_ms": 0.0795125961303711,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "all_requested_variables_returned": true,
+        "all_variables_complete": true
+      }
+    ]
+  },
+  "historical_forecast": {
+    "documentation_url": "https://open-meteo.com/en/docs/historical-forecast-api",
+    "samples": [
+      {
+        "date": "2023-01-01",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=uv_index&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "uv_index",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.027894973754882812,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-01-01",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=uv_index&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": "undefined"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 24
+        },
+        "first_values": {
+          "uv_index": null
+        },
+        "last_values": {
+          "uv_index": null
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.01823902130126953,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-01-01",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=uv_index&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.03266334533691406,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-01-01",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=precipitation_probability&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.026106834411621094,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-01-01",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=precipitation_probability&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.05650520324707031,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-01-01",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-01-01&end_date=2023-01-01&hourly=precipitation_probability&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-01-01",
+          "end_date": "2023-01-01",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-01-01T00:00",
+        "last_timestamp": "2023-01-01T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.0591278076171875,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-06-15&end_date=2023-06-15&hourly=uv_index&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-06-15",
+          "end_date": "2023-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-06-15T00:00",
+        "last_timestamp": "2023-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.028133392333984375,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-06-15&end_date=2023-06-15&hourly=uv_index&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-06-15",
+          "end_date": "2023-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": "undefined"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-06-15T00:00",
+        "last_timestamp": "2023-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 24
+        },
+        "first_values": {
+          "uv_index": null
+        },
+        "last_values": {
+          "uv_index": null
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.010848045349121094,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-06-15&end_date=2023-06-15&hourly=uv_index&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-06-15",
+          "end_date": "2023-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-06-15T00:00",
+        "last_timestamp": "2023-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.051021575927734375,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-06-15&end_date=2023-06-15&hourly=precipitation_probability&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-06-15",
+          "end_date": "2023-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-06-15T00:00",
+        "last_timestamp": "2023-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.0286102294921875,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-06-15&end_date=2023-06-15&hourly=precipitation_probability&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-06-15",
+          "end_date": "2023-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-06-15T00:00",
+        "last_timestamp": "2023-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.018596649169921875,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2023-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2023-06-15&end_date=2023-06-15&hourly=precipitation_probability&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2023-06-15",
+          "end_date": "2023-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2023-06-15T00:00",
+        "last_timestamp": "2023-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.08165836334228516,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=uv_index&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.038623809814453125,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=uv_index&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": "undefined"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 24
+        },
+        "first_values": {
+          "uv_index": null
+        },
+        "last_values": {
+          "uv_index": null
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.01633167266845703,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=uv_index&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.04851818084716797,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=uv_index&timezone=UTC&models=ecmwf_ifs025",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs025"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS 0.25 degree",
+        "model_parameter": "ecmwf_ifs025",
+        "documented_coverage_start": "2024-02-03",
+        "coverage_note": "Documented IFS 0.25-degree archive starts 2024-02-03.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": "undefined"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 24
+        },
+        "first_values": {
+          "uv_index": null
+        },
+        "last_values": {
+          "uv_index": null
+        },
+        "response_metadata": {
+          "latitude": 51.5,
+          "longitude": -0.25,
+          "generationtime_ms": 0.020503997802734375,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=precipitation_probability&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 0
+        },
+        "first_values": {
+          "precipitation_probability": 71
+        },
+        "last_values": {
+          "precipitation_probability": 25
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.06496906280517578,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=precipitation_probability&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 0
+        },
+        "first_values": {
+          "precipitation_probability": 71
+        },
+        "last_values": {
+          "precipitation_probability": 25
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.03933906555175781,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=precipitation_probability&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.025391578674316406,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2024-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2024-06-15&end_date=2024-06-15&hourly=precipitation_probability&timezone=UTC&models=ecmwf_ifs025",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2024-06-15",
+          "end_date": "2024-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs025"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS 0.25 degree",
+        "model_parameter": "ecmwf_ifs025",
+        "documented_coverage_start": "2024-02-03",
+        "coverage_note": "Documented IFS 0.25-degree archive starts 2024-02-03.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2024-06-15T00:00",
+        "last_timestamp": "2024-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 0
+        },
+        "first_values": {
+          "precipitation_probability": 71
+        },
+        "last_values": {
+          "precipitation_probability": 25
+        },
+        "response_metadata": {
+          "latitude": 51.5,
+          "longitude": -0.25,
+          "generationtime_ms": 0.05626678466796875,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=uv_index&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.04470348358154297,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=uv_index&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": "undefined"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 24
+        },
+        "first_values": {
+          "uv_index": null
+        },
+        "last_values": {
+          "uv_index": null
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.03266334533691406,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=uv_index&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": ""
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 0
+        },
+        "first_values": {
+          "uv_index": 0.0
+        },
+        "last_values": {
+          "uv_index": 0.0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.04076957702636719,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "uv_index",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=uv_index&timezone=UTC&models=ecmwf_ifs025",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "uv_index",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs025"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS 0.25 degree",
+        "model_parameter": "ecmwf_ifs025",
+        "documented_coverage_start": "2024-02-03",
+        "coverage_note": "Documented IFS 0.25-degree archive starts 2024-02-03.",
+        "requested_variables": [
+          "uv_index"
+        ],
+        "documented_unit": "index",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "uv_index"
+        ],
+        "returned_variables": [
+          "uv_index"
+        ],
+        "units": {
+          "time": "iso8601",
+          "uv_index": "undefined"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "uv_index": 24
+        },
+        "first_values": {
+          "uv_index": null
+        },
+        "last_values": {
+          "uv_index": null
+        },
+        "response_metadata": {
+          "latitude": 51.5,
+          "longitude": -0.25,
+          "generationtime_ms": 0.03540515899658203,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=precipitation_probability&timezone=UTC",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "Best Match default",
+        "model_parameter": null,
+        "documented_coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 0
+        },
+        "first_values": {
+          "precipitation_probability": 0
+        },
+        "last_values": {
+          "precipitation_probability": 0
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.10704994201660156,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=precipitation_probability&timezone=UTC&models=ecmwf_ifs",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS HRES 9 km",
+        "model_parameter": "ecmwf_ifs",
+        "documented_coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280).",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 0
+        },
+        "first_values": {
+          "precipitation_probability": 0
+        },
+        "last_values": {
+          "precipitation_probability": 0
+        },
+        "response_metadata": {
+          "latitude": 51.493847,
+          "longitude": -0.1630249,
+          "generationtime_ms": 0.045299530029296875,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=precipitation_probability&timezone=UTC&models=ukmo_seamless",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ukmo_seamless"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "UKMO seamless (UKMO Global/UKV)",
+        "model_parameter": "ukmo_seamless",
+        "documented_coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 24
+        },
+        "first_values": {
+          "precipitation_probability": null
+        },
+        "last_values": {
+          "precipitation_probability": null
+        },
+        "response_metadata": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "generationtime_ms": 0.03063678741455078,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": false,
+        "model_identity_returned": false
+      },
+      {
+        "date": "2025-06-15",
+        "variable": "precipitation_probability",
+        "source_kind": "archived forecast",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&start_date=2025-06-15&end_date=2025-06-15&hourly=precipitation_probability&timezone=UTC&models=ecmwf_ifs025",
+        "request_parameters": {
+          "latitude": 51.5072,
+          "longitude": -0.1276,
+          "start_date": "2025-06-15",
+          "end_date": "2025-06-15",
+          "hourly": "precipitation_probability",
+          "timezone": "UTC",
+          "models": "ecmwf_ifs025"
+        },
+        "http_status": 200,
+        "request_error": null,
+        "model_label": "ECMWF IFS 0.25 degree",
+        "model_parameter": "ecmwf_ifs025",
+        "documented_coverage_start": "2024-02-03",
+        "coverage_note": "Documented IFS 0.25-degree archive starts 2024-02-03.",
+        "requested_variables": [
+          "precipitation_probability"
+        ],
+        "documented_unit": "%",
+        "api_error": null,
+        "hourly_keys": [
+          "time",
+          "precipitation_probability"
+        ],
+        "returned_variables": [
+          "precipitation_probability"
+        ],
+        "units": {
+          "time": "iso8601",
+          "precipitation_probability": "%"
+        },
+        "timestamp_count": 24,
+        "first_timestamp": "2025-06-15T00:00",
+        "last_timestamp": "2025-06-15T23:00",
+        "requested_date_returned": true,
+        "missing_values_by_variable": {
+          "precipitation_probability": 0
+        },
+        "first_values": {
+          "precipitation_probability": 0
+        },
+        "last_values": {
+          "precipitation_probability": 0
+        },
+        "response_metadata": {
+          "latitude": 51.5,
+          "longitude": -0.25,
+          "generationtime_ms": 0.05602836608886719,
+          "utc_offset_seconds": 0,
+          "timezone": "GMT",
+          "timezone_abbreviation": "GMT",
+          "elevation": 16.0
+        },
+        "success": true,
+        "model_identity_returned": false
+      }
+    ],
+    "model_coverage_documentation": [
+      {
+        "label": "Best Match default",
+        "parameter": null,
+        "coverage_start": null,
+        "coverage_note": "The API selects a location-specific Best Match. Response metadata does not identify the selected model."
+      },
+      {
+        "label": "ECMWF IFS HRES 9 km",
+        "parameter": "ecmwf_ifs",
+        "coverage_start": "2017-01-01",
+        "coverage_note": "Documented as hourly IFS HRES, 9 km (O1280)."
+      },
+      {
+        "label": "UKMO seamless (UKMO Global/UKV)",
+        "parameter": "ukmo_seamless",
+        "coverage_start": "2022-03-01",
+        "coverage_note": "UKMO model coverage is documented from 2022-03-01. The seamless selector does not identify which UKMO component supplied a particular response."
+      },
+      {
+        "label": "ECMWF IFS 0.25 degree",
+        "parameter": "ecmwf_ifs025",
+        "coverage_start": "2024-02-03",
+        "coverage_note": "Documented IFS 0.25-degree archive starts 2024-02-03."
+      }
+    ],
+    "model_identity_limitation": "The response metadata did not expose a selected model identifier; requested model parameter is recorded but does not independently prove returned model provenance.",
+    "rain_probability_recommendation": "Do not use archived precipitation_probability as observed rainfall or as the ground-truth label. Train a probability model against a defined binary precipitation event label derived from historical precipitation, e.g. matching-hour amount >0.1 mm after threshold approval. This remains a reanalysis-derived label unless independent gauge observations are used."
+  },
+  "cams_direct_access": {
+    "dataset_url": "https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-reanalyses",
+    "catalogue": {
+      "catalogue_endpoint": "https://ads.atmosphere.copernicus.eu/api/catalogue/v1/collections/cams-europe-air-quality-reanalyses",
+      "http_status": 200,
+      "request_url": "https://ads.atmosphere.copernicus.eu/api/catalogue/v1/collections/cams-europe-air-quality-reanalyses",
+      "request_error": null,
+      "catalogue_metadata": {
+        "id": "cams-europe-air-quality-reanalyses",
+        "title": "CAMS European air quality reanalyses",
+        "description": "This dataset provides annual air quality reanalyses for Europe based on both unvalidated and validated observations.\nCAMS produces annual air quality reanalyses for the European domain at significantly higher spatial resolution (0.1 degrees, approx. 10km) than is available from the global reanalyses. The production is currently based on an ensemble of eleven air quality data assimilation systems across Europe. A median ensemble is calculated from individual outputs, since ensemble products yield on average better performance than the individual model products. The spread between the eleven models can be used to provide an estimate of the analysis uncertainty. \nThe reanalysis combines model data with observations provided by the European Environment Agency (EEA) into a complete and consistent dataset using various data assimilation techniques depending upon the air-quality forecasting system used. Additional sources of observations can complement the in-situ data assimilation, like satellite data. \nAn interim reanalysis is provided each year for the year before based on the unvalidated near-real-time observation data stream that has not undergone full quality control by the data providers yet. Once the fully quality-controlled observations are available from the data provider, typically with an additional delay of about 1 year, a final validated annual reanalysis is provided. Both reanalyses are available at hourly time steps at height levels.",
+        "providers": [
+          {
+            "name": "ECMWF"
+          }
+        ],
+        "license": "CC-BY-4.0",
+        "temporal_extent": [
+          [
+            "2013-01-01T00:00:00+00:00",
+            "2024-12-31T00:00:00+00:00"
+          ]
+        ],
+        "spatial_extent_bbox": [
+          [
+            -25.0,
+            30.0,
+            45.0,
+            72.0
+          ]
+        ],
+        "updated": "2026-06-23T00:00:00Z",
+        "dataset_available": "available"
+      },
+      "form_url": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/cams-europe-air-quality-reanalyses/form_ec9a314b5d8debb20e1f203037b85a74fcfd56bdfab19893c345957b2d5491dc.json"
+    },
+    "form": {
+      "form_endpoint": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/cams-europe-air-quality-reanalyses/form_ec9a314b5d8debb20e1f203037b85a74fcfd56bdfab19893c345957b2d5491dc.json",
+      "http_status": 200,
+      "request_url": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/cams-europe-air-quality-reanalyses/form_ec9a314b5d8debb20e1f203037b85a74fcfd56bdfab19893c345957b2d5491dc.json",
+      "request_error": null,
+      "fields": [
+        "variable",
+        "model",
+        "level",
+        "type",
+        "year",
+        "month",
+        "licences"
+      ],
+      "supports_spatial_subset_parameter": false,
+      "available_variables": [
+        "ammonia",
+        "carbon_monoxide",
+        "formaldehyde",
+        "glyoxal",
+        "nitrogen_dioxide",
+        "nitrogen_monoxide",
+        "non_methane_vocs",
+        "ozone",
+        "particulate_matter_2.5um",
+        "pm2.5_ammonium",
+        "pm2.5_nitrate",
+        "residential_elementary_carbon",
+        "secondary_inorganic_aerosol",
+        "pm2.5_sulphate",
+        "total_elementary_carbon",
+        "pm2.5_total_organic_matter",
+        "particulate_matter_10um",
+        "dust",
+        "pm10_sea_salt_dry",
+        "pm10_wildfires",
+        "peroxyacyl_nitrates",
+        "sulphur_dioxide"
+      ],
+      "available_models": [
+        "ensemble",
+        "chimere",
+        "emep",
+        "lotos",
+        "match",
+        "minni",
+        "mocage",
+        "monarch",
+        "silam",
+        "euradim",
+        "dehm",
+        "gemaq"
+      ],
+      "available_levels": [
+        "0",
+        "50",
+        "100",
+        "250",
+        "500",
+        "750",
+        "1000",
+        "2000",
+        "3000",
+        "5000"
+      ],
+      "available_types": [
+        "validated_reanalysis",
+        "interim_reanalysis"
+      ],
+      "available_years": [
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "available_months": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "license_terms": [
+        {
+          "id": "cc-by",
+          "revision": 1,
+          "label": "CC-BY licence",
+          "contents_url": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/licences/cc-by/cc-byv1_2b61eb0b42e053566cb9447c1d2847a69a275c095e00fca00bad1bf5326a9432.md",
+          "attachment_url": "https://spdx.org/licenses/CC-BY-4.0",
+          "spdx_identifier": "CC-BY-4.0"
+        }
+      ]
+    },
+    "coverage_interpretation": "Official dataset description: 2013-2025. Current catalogue temporal extent ends 2024-12-31, while the download form lists 2025 among selectable years. Confirm the discrepancy before asserting full 2025 availability.",
+    "format_and_structure": "Official dataset description states monthly files containing hourly analyses in NetCDF.",
+    "spatial_subset_assessment": "The official request form contains no area/bbox selector; a London grid-cell subset therefore requires downloading selected monthly Europe files and subsetting locally.",
+    "access_status": {
+      "cdsapi_client_installed": false,
+      "ecmwf_datastores_client_installed": false,
+      "credential_environment_configured": false,
+      "home_cdsapirc_present": false,
+      "project_cdsapirc_present": false,
+      "authentication_configured": false,
+      "credentials_read": false
+    },
+    "download_attempted": false,
+    "direct_sample_comparison": {
+      "performed": false,
+      "reason": "Authentication is not configured. Per instruction, no authenticated request or download was attempted."
+    },
+    "open_meteo_comparison": {
+      "prior_report": "reports/source_availability/availability_20261109T091003_883822Z.json",
+      "prior_request": {
+        "endpoint": "https://air-quality-api.open-meteo.com/v1/air-quality",
+        "domains": "cams_europe",
+        "dates": [
+          "2023-01-01",
+          "2023-01-02"
+        ],
+        "variables": [
+          "european_aqi",
+          "pm2_5",
+          "pm10",
+          "nitrogen_dioxide",
+          "ozone",
+          "sulphur_dioxide"
+        ]
+      },
+      "response_metadata_exposed_product_identity": false,
+      "interpretation": "Open-Meteo returned requested historical timestamps and pollutant values, but did not identify exact product or model. Domain selection is not sufficient proof that the result is the same ADS CAMS reanalysis product."
+    },
+    "pollutant_variables_in_form": [
+      "nitrogen_dioxide",
+      "ozone",
+      "particulate_matter_2.5um",
+      "particulate_matter_10um",
+      "sulphur_dioxide"
+    ],
+    "aqi_available_as_native_dataset_variable": false
+  },
+  "source_decisions": [
+    {
+      "output": "AQI",
+      "recommended_historical_source": "Direct CAMS European reanalysis pollutant fields, then calculate an explicitly defined European AQI; CAMS does not offer a native AQI field in its dataset form.",
+      "data_kind": "Reanalysis-derived index, not station observation",
+      "confirmed_date_coverage": "CAMS dataset form lists 2013-2025; the current catalogue temporal extent ends 2024-12-31. This is a metadata discrepancy to resolve before selecting 2025.",
+      "unit": "AQI index (derived; not a native CAMS variable)",
+      "missing_data_concerns": "No direct CAMS download was performed. Open-Meteo sample had all six fields, but its exact product is unconfirmed.",
+      "remaining_uncertainty": "AQI formula, required pollutant averaging windows, and 2025 catalogue extent need confirmation.",
+      "recommended_training_target": "Do not train as a direct CAMS AQI field. Derive a labeled index from validated pollutant concentrations with a documented formula, or use station-derived AQI where available; retain source and derivation metadata.",
+      "required_cams_variables_available": {
+        "particulate_matter_2.5um": true,
+        "particulate_matter_10um": true,
+        "nitrogen_dioxide": true,
+        "ozone": true,
+        "sulphur_dioxide": true
+      }
+    },
+    {
+      "output": "Temperature",
+      "recommended_historical_source": "Open-Meteo Historical Weather API, ERA5",
+      "data_kind": "Reanalysis",
+      "confirmed_date_coverage": "ERA5 documented from 1940 to present; sample checks at 2023-01-01 and 2025-12-31.",
+      "unit": "°C",
+      "missing_data_concerns": "Boundary sample missing counts: [0, 0]. No missing values in the tested samples.",
+      "remaining_uncertainty": "Only boundary-day samples were checked, not every timestamp.",
+      "recommended_training_target": "Suitable consistent gridded training target for 2023-2025 after full backfill quality checks; not station truth."
+    },
+    {
+      "output": "Precipitation amount",
+      "recommended_historical_source": "Open-Meteo Historical Weather API, ERA5",
+      "data_kind": "Reanalysis",
+      "confirmed_date_coverage": "ERA5 documented from 1940 to present; sample checks at 2023-01-01 and 2025-12-31.",
+      "unit": "mm per hour (preceding-hour accumulation)",
+      "missing_data_concerns": "Boundary sample missing counts: [0, 0]. No missing values in the tested samples.",
+      "remaining_uncertainty": "Only boundary-day samples were checked; reanalysis precipitation is not a rain-gauge observation.",
+      "recommended_training_target": "Use as a consistently sourced gridded precipitation target; compare with station gauges if independent observed truth is needed."
+    },
+    {
+      "output": "Rain probability",
+      "recommended_historical_source": "ERA5 precipitation converted to a defined binary rain-occurrence label; do not use reanalysis as an existing probability value.",
+      "data_kind": "Event label derived from reanalysis amount",
+      "confirmed_date_coverage": "ERA5 precipitation coverage documented from 1940; archived forecast probability coverage is model/date-dependent and not complete for 2023.",
+      "unit": "Probability 0-100% (model output); target event binary",
+      "missing_data_concerns": "All-null combinations: Best Match default on 2023-01-01; ECMWF IFS HRES 9 km on 2023-01-01; UKMO seamless (UKMO Global/UKV) on 2023-01-01; Best Match default on 2023-06-15; ECMWF IFS HRES 9 km on 2023-06-15; UKMO seamless (UKMO Global/UKV) on 2023-06-15; UKMO seamless (UKMO Global/UKV) on 2024-06-15; UKMO seamless (UKMO Global/UKV) on 2025-06-15. Complete combinations: Best Match default on 2024-06-15; ECMWF IFS HRES 9 km on 2024-06-15; ECMWF IFS 0.25 degree on 2024-06-15; Best Match default on 2025-06-15; ECMWF IFS HRES 9 km on 2025-06-15; ECMWF IFS 0.25 degree on 2025-06-15. API unit metadata requiring care: none.",
+      "remaining_uncertainty": "Define the rain-event threshold and matching hour semantics before deriving labels. A 0.1 mm event matches the Open-Meteo documentation wording, but must be formally adopted. ERA5 labels are gridded reanalysis, not gauges.",
+      "recommended_training_target": "Recommend a probabilistic classifier trained against historical precipitation-derived rain occurrence (e.g. amount > 0.1 mm in the matching hour, after adopting that threshold). Evaluate probabilities with Brier score and calibration; use independent station labels where available."
+    },
+    {
+      "output": "Humidity",
+      "recommended_historical_source": "Open-Meteo Historical Weather API, ERA5",
+      "data_kind": "Reanalysis",
+      "confirmed_date_coverage": "ERA5 documented from 1940 to present; sample checks at 2023-01-01 and 2025-12-31.",
+      "unit": "%",
+      "missing_data_concerns": "Boundary sample missing counts: [0, 0]. No missing values in the tested samples.",
+      "remaining_uncertainty": "Only boundary-day samples were checked.",
+      "recommended_training_target": "Suitable consistent gridded humidity target after full range validation; not station truth."
+    },
+    {
+      "output": "UV Index",
+      "recommended_historical_source": "Open-Meteo Historical Forecast API archived forecasts, with an explicit supported model and per-date missingness checks.",
+      "data_kind": "Archived forecast",
+      "confirmed_date_coverage": "Historical forecast archives documented from model-specific start dates; representative dates tested in 2023, 2024, and 2025. Availability is variable/model-specific.",
+      "unit": "UV index (dimensionless index)",
+      "missing_data_concerns": "All-null combinations: ECMWF IFS HRES 9 km on 2023-01-01; ECMWF IFS HRES 9 km on 2023-06-15; ECMWF IFS HRES 9 km on 2024-06-15; ECMWF IFS 0.25 degree on 2024-06-15; ECMWF IFS HRES 9 km on 2025-06-15; ECMWF IFS 0.25 degree on 2025-06-15. Complete combinations: Best Match default on 2023-01-01; UKMO seamless (UKMO Global/UKV) on 2023-01-01; Best Match default on 2023-06-15; UKMO seamless (UKMO Global/UKV) on 2023-06-15; Best Match default on 2024-06-15; UKMO seamless (UKMO Global/UKV) on 2024-06-15; Best Match default on 2025-06-15; UKMO seamless (UKMO Global/UKV) on 2025-06-15. API unit metadata requiring care: ECMWF IFS HRES 9 km on 2023-01-01: 'undefined'; ECMWF IFS HRES 9 km on 2023-06-15: 'undefined'; ECMWF IFS HRES 9 km on 2024-06-15: 'undefined'; ECMWF IFS 0.25 degree on 2024-06-15: 'undefined'; ECMWF IFS HRES 9 km on 2025-06-15: 'undefined'; ECMWF IFS 0.25 degree on 2025-06-15: 'undefined'.",
+      "remaining_uncertainty": "Historical forecast values are not observations and model identity is not returned in response metadata.",
+      "recommended_training_target": "Use only if intentionally forecasting the archived model series, with model/date metadata. Prefer a documented historical/reanalysis or observed UV source if the target is actual UV conditions."
+    },
+    {
+      "output": "Wind speed",
+      "recommended_historical_source": "Open-Meteo Historical Weather API, ERA5",
+      "data_kind": "Reanalysis",
+      "confirmed_date_coverage": "ERA5 documented from 1940 to present; sample checks at 2023-01-01 and 2025-12-31.",
+      "unit": "km/h",
+      "missing_data_concerns": "Boundary sample missing counts: [0, 0]. No missing values in the tested samples.",
+      "remaining_uncertainty": "Only boundary-day samples were checked.",
+      "recommended_training_target": "Suitable consistent gridded wind-speed target after full range validation; not station truth."
+    },
+    {
+      "output": "Wind direction",
+      "recommended_historical_source": "Open-Meteo Historical Weather API, ERA5",
+      "data_kind": "Reanalysis",
+      "confirmed_date_coverage": "ERA5 documented from 1940 to present; sample checks at 2023-01-01 and 2025-12-31.",
+      "unit": "degrees (0-360)",
+      "missing_data_concerns": "Boundary sample missing counts: [0, 0]. No missing values in the tested samples.",
+      "remaining_uncertainty": "Only boundary-day samples were checked.",
+      "recommended_training_target": "Suitable after full range validation; evaluate with circular error. ERA5 is gridded reanalysis, not station truth."
+    }
+  ],
+  "documentation": {
+    "open_meteo_historical_weather": "https://open-meteo.com/en/docs/historical-weather-api",
+    "open_meteo_historical_forecast": "https://open-meteo.com/en/docs/historical-forecast-api",
+    "open_meteo_ecmwf": "https://open-meteo.com/en/docs/ecmwf-api",
+    "open_meteo_ukmo": "https://open-meteo.com/en/docs/ukmo-api",
+    "open_meteo_air_quality": "https://open-meteo.com/en/docs/air-quality-api",
+    "cams_dataset": "https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-reanalyses",
+    "cams_catalogue_metadata": "https://ads.atmosphere.copernicus.eu/api/catalogue/v1/collections/cams-europe-air-quality-reanalyses",
+    "cams_download_form": "https://object-store.os-api.cci2.ecmwf.int/cci2-prod-catalogue/resources/cams-europe-air-quality-reanalyses/form_ec9a314b5d8debb20e1f203037b85a74fcfd56bdfab19893c345957b2d5491dc.json",
+    "cds_api_setup": "https://cds.climate.copernicus.eu/how-to-api"
+  },
+  "output_files": {
+    "json": "C:\\Users\\HP\\AgentWeather\\reports\\source_availability\\provenance_investigation.json",
+    "markdown": "C:\\Users\\HP\\AgentWeather\\reports\\source_availability\\source_decision.md"
+  }
+}

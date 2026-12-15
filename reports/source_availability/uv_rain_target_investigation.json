@@ -1,0 +1,358 @@
+{
+  "generated_at_utc": "2026-11-09T11:42:35.8711601Z",
+  "project": {
+    "name": "AgentWeather",
+    "location": "London, United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "timezone": "UTC",
+    "period": {
+      "start": "2023-01-01",
+      "end": "2025-12-31"
+    }
+  },
+  "uv_index": {
+    "open_meteo_historical_forecast": {
+      "classification": "Archived numerical weather forecast, not an observation or reanalysis",
+      "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+      "documentation": "https://open-meteo.com/en/docs/historical-forecast-api",
+      "model_archive_documentation": "https://open-meteo.com/en/docs",
+      "documented_archive_start": "General archive described as available from 2022; exact UV-variable start date is not established.",
+      "documented_resolution": "Historical Forecast documentation lists UV Index under daily variables, not the hourly list. The API also returned hourly uv_index in these probes; this documentation/API resolution discrepancy is unresolved.",
+      "variables_probed": {
+        "hourly": "uv_index",
+        "daily": "uv_index_max",
+        "units_reported_by_api": "",
+        "interpretation": "UV Index is dimensionless; the API unit field was blank on non-null results."
+      },
+      "request_location": {
+        "latitude": 51.5072,
+        "longitude": -0.1276,
+        "timezone_requested": "UTC",
+        "returned_best_match_and_ukmo_gridpoint": {
+          "latitude": 51.51147,
+          "longitude": -0.13078308,
+          "timezone": "GMT",
+          "utc_offset_seconds": 0
+        }
+      },
+      "sampled_dates": [
+        "2023-01-15",
+        "2023-04-15",
+        "2023-07-15",
+        "2023-10-15",
+        "2024-01-15",
+        "2024-04-15",
+        "2024-07-15",
+        "2024-10-15",
+        "2025-01-15",
+        "2025-04-15",
+        "2025-07-15",
+        "2025-10-15"
+      ],
+      "model_probes": [
+        {
+          "label": "Best Match",
+          "model_parameter": "omitted (API default)",
+          "request_count": 12,
+          "http_statuses": {
+            "200": 12
+          },
+          "api_errors": 0,
+          "hourly_timestamps_per_request": 24,
+          "hourly_missing_values": 0,
+          "hourly_uv_index_sample_min": 0.0,
+          "hourly_uv_index_sample_max": 6.05,
+          "daily_values_per_request": 1,
+          "daily_uv_index_max_missing_values": 0,
+          "daily_uv_index_max_sample_min": 0.15,
+          "daily_uv_index_max_sample_max": 6.05,
+          "model_identity_in_response": false,
+          "assessment": "Sample requests returned values, but Best Match does not identify which underlying model supplied each date. Samples do not prove complete coverage for any year."
+        },
+        {
+          "label": "UKMO Seamless",
+          "model_parameter": "ukmo_seamless",
+          "request_count": 12,
+          "http_statuses": {
+            "200": 12
+          },
+          "api_errors": 0,
+          "hourly_timestamps_per_request": 24,
+          "hourly_missing_values": 0,
+          "hourly_uv_index_sample_min": 0.0,
+          "hourly_uv_index_sample_max": 6.05,
+          "daily_values_per_request": 1,
+          "daily_uv_index_max_missing_values": 0,
+          "daily_uv_index_max_sample_min": 0.15,
+          "daily_uv_index_max_sample_max": 6.05,
+          "model_identity_in_response": false,
+          "assessment": "Sample requests returned values, but the response does not expose a more specific model identity or establish complete coverage outside the samples."
+        },
+        {
+          "label": "ECMWF IFS HRES",
+          "model_parameter": "ecmwf_ifs",
+          "request_count": 12,
+          "http_statuses": {
+            "200": 12
+          },
+          "api_errors": 0,
+          "hourly_timestamps_per_request": 24,
+          "hourly_uv_index_missing_values": 288,
+          "hourly_uv_index_reported_unit": "undefined",
+          "daily_values_per_request": 1,
+          "daily_uv_index_max_missing_values": 12,
+          "daily_uv_index_max_reported_unit": "undefined",
+          "model_identity_in_response": false,
+          "assessment": "The sampled responses contained no UV values; this model selection is not supported as a UV source by these probes."
+        }
+      ],
+      "coverage_and_quality": {
+        "full_period_extract_retrieved": false,
+        "actual_first_uv_record": null,
+        "actual_last_uv_record": null,
+        "full_period_record_count": null,
+        "full_period_missingness": "Unknown; only representative individual dates were queried.",
+        "retries_or_incomplete_responses": "No retries were needed. All Best Match and UKMO sample requests returned 24 hourly timestamps and one daily value; this is not a full-period completeness check.",
+        "daily_clear_sky_probe": "A one-date daily uv_index_clear_sky_max request for UKMO returned null with unit metadata 'undefined'. It is not included as a candidate target.",
+        "limitations": [
+          "No full 2023-2025 UV extract was downloaded or audited.",
+          "The official Historical Forecast documentation describes UV Index as daily, while sampled hourly uv_index requests also returned values; intended and stable hourly support remains unconfirmed.",
+          "Responses did not identify the selected underlying model, and model archives may change over time.",
+          "Archived forecasts are forecasts, not actual observed UV and not a fixed reanalysis series."
+        ]
+      },
+      "recommendation": "Suitable only as an archived forecast reference for sampled-date comparisons, not approved as a complete historical training target. Full-period availability, stable model identity, and hourly-vs-daily target cadence remain unverified."
+    },
+    "observed_uk_sources": {
+      "official_sources": [
+        "https://uk-air.defra.gov.uk/data/uv-data",
+        "https://uk-air.defra.gov.uk/data/uv-index-graphs",
+        "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00578"
+      ],
+      "source_classification": "Observed UV radiation measurements; UV Index products are calculated/derived index outputs, not the same physical quantity as irradiance.",
+      "reading_candidate": {
+        "site": "Reading University Atmospheric Observatory",
+        "uk_air_id": "UKA00578",
+        "coordinates": {
+          "latitude": 51.441509,
+          "longitude": -0.937416
+        },
+        "distance_from_project_coordinate_km": 56.3,
+        "instrument_and_measurement": "The official site page identifies a Bentham DM150 spectroradiometer monitoring spectral UV irradiance and lists Total Ultraviolet radiation from 1993-01-01, with no end date shown.",
+        "archive_form": {
+          "measurement_types": [
+            "Single Day UV Index Data",
+            "Daily Maximum UV data"
+          ],
+          "earliest_form_date": "2005-01-01",
+          "date_range_limit": "The form instructs users to request less than one year at a time.",
+          "tested_request": "A one-day request for 2024-06-15 returned a preview/options page, not measurement values."
+        },
+        "actual_uv_index_first_and_last_records": "Unknown",
+        "temporal_resolution_and_units_of_retrievable_uv_index_values": "Not established by the preview; the underlying site measurement is spectral UV irradiance, not itself the UV Index.",
+        "missingness_and_full_period_completeness": "Unknown; no full-period values were retrieved.",
+        "retrieval_feasibility": "The official form requires requests shorter than one year, so the three-year period would require at least four manageable date chunks. This chunked retrieval was not tested because the one-day form submission stopped at a preview/options page.",
+        "recommendation": "Not suitable as a London-local target. May be considered separately as a Reading observation/reference series after actual exports, units, cadence, and completeness are validated; do not relabel it as London."
+      },
+      "london_station_search": {
+        "london_local_uv_station_confirmed": false,
+        "evidence": "The checked UK-AIR pages identify Reading and state that UKHSA operates ten broadband UV stations, but the reviewed material did not identify a London-local site or establish its historical series.",
+        "decision": "No London-local historical observed UV source is confirmed by this investigation; this is not proof that no such station exists."
+      },
+      "overall_recommendation": "Insufficient evidence for a complete London-local observed UV training target. Keep observed Reading measurements, archived forecasts, and reanalysis as distinct source classes."
+    },
+    "target_decision": {
+      "historical_training_target": "No UV source approved. A daily maximum target may be investigated separately if daily cadence is acceptable; hourly UV target remains unverified.",
+      "archived_forecast_comparison": "Best Match and UKMO Seamless returned sample values and may be used only as explicitly labelled archived-forecast references after coverage is validated. ECMWF IFS HRES samples were null.",
+      "actual_observation": "Reading UV radiation is an observed regional reference, not a London observation; no complete UV Index series or London-local observation was confirmed."
+    }
+  },
+  "rain_probability": {
+    "source": {
+      "dataset": "data/historical/weather/london_era5_hourly_2023_2025.csv",
+      "metadata": "data/historical/weather/london_era5_hourly_2023_2025.metadata.json",
+      "source": "Open-Meteo Historical Weather API, model=era5",
+      "classification": "Reanalysis-derived precipitation, not rain-gauge observation",
+      "variable": "precipitation",
+      "unit": "mm per hour",
+      "sha256": "e6c1fff9ba7c0e3eda678987513fffcb36ae60ee333d43dfab34c8876caddd3f",
+      "quality_check": {
+        "rows": 26304,
+        "first_timestamp_utc": "2023-01-01T00:00:00+00:00",
+        "last_timestamp_utc": "2025-12-31T23:00:00+00:00",
+        "hourly_timestamps_continuous": true,
+        "duplicate_timestamps": 0,
+        "missing_precipitation_values": 0,
+        "non_finite_precipitation_values": 0,
+        "negative_precipitation_values": 0,
+        "recorded_zero_hours": 21255,
+        "recorded_zero_frequency": 0.80810502,
+        "smallest_positive_value_mm": 0.1,
+        "reported_decimal_places": 1,
+        "positive_values_between_0_and_0_1_mm": 0
+      }
+    },
+    "candidate_thresholds": [
+      {
+        "definition": "precipitation > 0 mm",
+        "interpretation": "An hour is positive if ERA5 reports any positive precipitation amount.",
+        "event_hours": 5049,
+        "total_hours": 26304,
+        "event_frequency": 0.19194799,
+        "yearly_distribution": [
+          {
+            "year": 2023,
+            "hours": 8760,
+            "event_hours": 1813,
+            "frequency": 0.20696347
+          },
+          {
+            "year": 2024,
+            "hours": 8784,
+            "event_hours": 1886,
+            "frequency": 0.21470856
+          },
+          {
+            "year": 2025,
+            "hours": 8760,
+            "event_hours": 1350,
+            "frequency": 0.15410959
+          }
+        ]
+      },
+      {
+        "definition": "precipitation >= 0.1 mm",
+        "interpretation": "An hour is positive at or above the explicit 0.1 mm wet-hour threshold.",
+        "event_hours": 5049,
+        "total_hours": 26304,
+        "event_frequency": 0.19194799,
+        "yearly_distribution": [
+          {
+            "year": 2023,
+            "hours": 8760,
+            "event_hours": 1813,
+            "frequency": 0.20696347
+          },
+          {
+            "year": 2024,
+            "hours": 8784,
+            "event_hours": 1886,
+            "frequency": 0.21470856
+          },
+          {
+            "year": 2025,
+            "hours": 8760,
+            "event_hours": 1350,
+            "frequency": 0.15410959
+          }
+        ]
+      }
+    ],
+    "monthly_distribution": [
+      {"month": "2023-01", "hours": 744, "events_gt_0": 116, "frequency_gt_0": 0.15591398, "events_ge_0_1": 116, "frequency_ge_0_1": 0.15591398},
+      {"month": "2023-02", "hours": 672, "events_gt_0": 42, "frequency_gt_0": 0.0625, "events_ge_0_1": 42, "frequency_ge_0_1": 0.0625},
+      {"month": "2023-03", "hours": 744, "events_gt_0": 296, "frequency_gt_0": 0.39784946, "events_ge_0_1": 296, "frequency_ge_0_1": 0.39784946},
+      {"month": "2023-04", "hours": 720, "events_gt_0": 193, "frequency_gt_0": 0.26805556, "events_ge_0_1": 193, "frequency_ge_0_1": 0.26805556},
+      {"month": "2023-05", "hours": 744, "events_gt_0": 103, "frequency_gt_0": 0.13844086, "events_ge_0_1": 103, "frequency_ge_0_1": 0.13844086},
+      {"month": "2023-06", "hours": 720, "events_gt_0": 76, "frequency_gt_0": 0.10555556, "events_ge_0_1": 76, "frequency_ge_0_1": 0.10555556},
+      {"month": "2023-07", "hours": 744, "events_gt_0": 188, "frequency_gt_0": 0.25268817, "events_ge_0_1": 188, "frequency_ge_0_1": 0.25268817},
+      {"month": "2023-08", "hours": 744, "events_gt_0": 155, "frequency_gt_0": 0.20833333, "events_ge_0_1": 155, "frequency_ge_0_1": 0.20833333},
+      {"month": "2023-09", "hours": 720, "events_gt_0": 100, "frequency_gt_0": 0.13888889, "events_ge_0_1": 100, "frequency_ge_0_1": 0.13888889},
+      {"month": "2023-10", "hours": 744, "events_gt_0": 192, "frequency_gt_0": 0.25806452, "events_ge_0_1": 192, "frequency_ge_0_1": 0.25806452},
+      {"month": "2023-11", "hours": 720, "events_gt_0": 180, "frequency_gt_0": 0.25, "events_ge_0_1": 180, "frequency_ge_0_1": 0.25},
+      {"month": "2023-12", "hours": 744, "events_gt_0": 172, "frequency_gt_0": 0.2311828, "events_ge_0_1": 172, "frequency_ge_0_1": 0.2311828},
+      {"month": "2024-01", "hours": 744, "events_gt_0": 85, "frequency_gt_0": 0.11424731, "events_ge_0_1": 85, "frequency_ge_0_1": 0.11424731},
+      {"month": "2024-02", "hours": 696, "events_gt_0": 220, "frequency_gt_0": 0.31609195, "events_ge_0_1": 220, "frequency_ge_0_1": 0.31609195},
+      {"month": "2024-03", "hours": 744, "events_gt_0": 202, "frequency_gt_0": 0.27150538, "events_ge_0_1": 202, "frequency_ge_0_1": 0.27150538},
+      {"month": "2024-04", "hours": 720, "events_gt_0": 204, "frequency_gt_0": 0.28333333, "events_ge_0_1": 204, "frequency_ge_0_1": 0.28333333},
+      {"month": "2024-05", "hours": 744, "events_gt_0": 203, "frequency_gt_0": 0.27284946, "events_ge_0_1": 203, "frequency_ge_0_1": 0.27284946},
+      {"month": "2024-06", "hours": 720, "events_gt_0": 109, "frequency_gt_0": 0.15138889, "events_ge_0_1": 109, "frequency_ge_0_1": 0.15138889},
+      {"month": "2024-07", "hours": 744, "events_gt_0": 184, "frequency_gt_0": 0.24731183, "events_ge_0_1": 184, "frequency_ge_0_1": 0.24731183},
+      {"month": "2024-08", "hours": 744, "events_gt_0": 77, "frequency_gt_0": 0.10349462, "events_ge_0_1": 77, "frequency_ge_0_1": 0.10349462},
+      {"month": "2024-09", "hours": 720, "events_gt_0": 237, "frequency_gt_0": 0.32916667, "events_ge_0_1": 237, "frequency_ge_0_1": 0.32916667},
+      {"month": "2024-10", "hours": 744, "events_gt_0": 143, "frequency_gt_0": 0.1922043, "events_ge_0_1": 143, "frequency_ge_0_1": 0.1922043},
+      {"month": "2024-11", "hours": 720, "events_gt_0": 102, "frequency_gt_0": 0.14166667, "events_ge_0_1": 102, "frequency_ge_0_1": 0.14166667},
+      {"month": "2024-12", "hours": 744, "events_gt_0": 120, "frequency_gt_0": 0.16129032, "events_ge_0_1": 120, "frequency_ge_0_1": 0.16129032},
+      {"month": "2025-01", "hours": 744, "events_gt_0": 137, "frequency_gt_0": 0.18413978, "events_ge_0_1": 137, "frequency_ge_0_1": 0.18413978},
+      {"month": "2025-02", "hours": 672, "events_gt_0": 137, "frequency_gt_0": 0.20386905, "events_ge_0_1": 137, "frequency_ge_0_1": 0.20386905},
+      {"month": "2025-03", "hours": 744, "events_gt_0": 77, "frequency_gt_0": 0.10349462, "events_ge_0_1": 77, "frequency_ge_0_1": 0.10349462},
+      {"month": "2025-04", "hours": 720, "events_gt_0": 68, "frequency_gt_0": 0.09444444, "events_ge_0_1": 68, "frequency_ge_0_1": 0.09444444},
+      {"month": "2025-05", "hours": 744, "events_gt_0": 101, "frequency_gt_0": 0.13575269, "events_ge_0_1": 101, "frequency_ge_0_1": 0.13575269},
+      {"month": "2025-06", "hours": 720, "events_gt_0": 93, "frequency_gt_0": 0.12916667, "events_ge_0_1": 93, "frequency_ge_0_1": 0.12916667},
+      {"month": "2025-07", "hours": 744, "events_gt_0": 162, "frequency_gt_0": 0.21774194, "events_ge_0_1": 162, "frequency_ge_0_1": 0.21774194},
+      {"month": "2025-08", "hours": 744, "events_gt_0": 84, "frequency_gt_0": 0.11290323, "events_ge_0_1": 84, "frequency_ge_0_1": 0.11290323},
+      {"month": "2025-09", "hours": 720, "events_gt_0": 100, "frequency_gt_0": 0.13888889, "events_ge_0_1": 100, "frequency_ge_0_1": 0.13888889},
+      {"month": "2025-10", "hours": 744, "events_gt_0": 112, "frequency_gt_0": 0.15053763, "events_ge_0_1": 112, "frequency_ge_0_1": 0.15053763},
+      {"month": "2025-11", "hours": 720, "events_gt_0": 172, "frequency_gt_0": 0.23888889, "events_ge_0_1": 172, "frequency_ge_0_1": 0.23888889},
+      {"month": "2025-12", "hours": 744, "events_gt_0": 107, "frequency_gt_0": 0.1438172, "events_ge_0_1": 107, "frequency_ge_0_1": 0.1438172}
+    ],
+    "label_alignment": {
+      "hourly_event_at_exact_24_hour_lead": {
+        "definition": "At forecast origin t, y=1 if precipitation at t+24 hours meets the selected threshold.",
+        "valid_forecast_origins": 26280,
+        "positive_origins_for_both_thresholds": 5040,
+        "frequency": 0.19178082
+      },
+      "at_least_one_event_in_next_24_hours": {
+        "definition": "At forecast origin t, y=1 if any hourly precipitation in t+1 through t+24 inclusive meets the selected threshold.",
+        "valid_forecast_origins": 26280,
+        "positive_origins_for_both_thresholds": 16120,
+        "frequency": 0.61339422,
+        "yearly_distribution_by_forecast_origin": [
+          {
+            "year": 2023,
+            "valid_origins": 8760,
+            "positive_origins": 5630,
+            "frequency": 0.64269406
+          },
+          {
+            "year": 2024,
+            "valid_origins": 8784,
+            "positive_origins": 5755,
+            "frequency": 0.65516849
+          },
+          {
+            "year": 2025,
+            "valid_origins": 8736,
+            "positive_origins": 4735,
+            "frequency": 0.54201007
+          }
+        ]
+      },
+      "distinction": "The exact-lead label is one future hour. The 24-hour-window label is positive if any of 24 future hours is wet; it has a substantially different event frequency. The windows overlap and are separate prediction targets."
+    },
+    "threshold_effect_and_recommendation": {
+      "comparison": "The approved file reports precipitation to one decimal place; all positive amounts are at least 0.1 mm. Therefore >0 mm and >=0.1 mm yield identical hour, year, and month counts in this extract.",
+      "measurement_precision_caveat": "The reported decimal precision does not establish physical gauge precision, and ERA5 is gridded reanalysis rather than a local rain gauge. A zero is a zero in this product, not proof of no trace precipitation at a point.",
+      "provisional_recommendation": "Use >=0.1 mm as the candidate wet-hour definition for a later approval decision: it is explicit and reproducible at the source's reported 0.1 mm resolution. The current dataset gives no empirical difference from >0 mm, so the threshold is not finalized or approved here.",
+      "archived_forecast_probability": "Not used as event truth. Historical labels are derived only from the approved ERA5 precipitation variable.",
+      "approval_status": "No final rain-probability target or production labels approved by this investigation."
+    }
+  },
+  "target_decision_table": [
+    {
+      "target": "UV Index",
+      "historical_training_target": "Not approved; insufficient evidence for complete London-local coverage or a stable hourly series.",
+      "archived_forecast_reference": "Best Match and UKMO Seamless are sample-available but must remain labelled archived forecasts; ECMWF IFS HRES samples are null.",
+      "actual_observation": "Reading spectral UV irradiance is observed at a site about 56 km away; it is not a London observation and is not the same quantity as UV Index.",
+      "derived_label": "None created."
+    },
+    {
+      "target": "Rain probability",
+      "historical_training_target": "A future probability model could use an ERA5-derived binary precipitation-event label, pending explicit approval of threshold and hourly-versus-24-hour target.",
+      "archived_forecast_reference": "Archived forecast precipitation probability is not used as truth.",
+      "actual_observation": "ERA5 precipitation is reanalysis, not a rain-gauge observation.",
+      "derived_label": "Candidate >=0.1 mm per hour, provisionally recommended but not finalized or approved."
+    }
+  ],
+  "validation": {
+    "full_period_uv_downloaded": false,
+    "canonical_era5_dataset_modified": false,
+    "aurn_datasets_modified": false,
+    "production_ingestion_or_feature_code_modified": false,
+    "new_rain_label_code_added": false,
+    "offline_unit_tests_added": false,
+    "test_note": "No reusable label-generation or feature code was introduced; rain statistics are a source investigation only. The existing offline test suite is run separately."
+  }
+}

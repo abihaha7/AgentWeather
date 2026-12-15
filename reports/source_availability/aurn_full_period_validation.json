@@ -1,0 +1,358 @@
+{
+  "report_title": "London Bloomsbury AURN PM2.5 Hourly Source Validation, 2023–2025",
+  "audit_timestamp_utc": "2026-11-26T12:13:51.619937+00:00",
+  "scope": {
+    "station_name": "London Bloomsbury",
+    "station_id": "CLL2",
+    "uk_air_station_id": "UKA00211",
+    "pollutant": "PM2.5",
+    "measurement_series": "PM<sub>2.5</sub> particulate matter (Hourly measured)",
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "temporal_resolution": "Hourly",
+    "timestamp_convention": "GMT hour ending; timestamps parsed and represented in UTC, including 24:00 rollover.",
+    "official_series_start": "1998-03-26",
+    "official_series_end": null,
+    "measurement_method": "FIDAS (site metadata); file unit label includes Ref.eq"
+  },
+  "pollutants": {
+    "PM2.5": {"actual_numeric_measurements": 25511, "missing_measurements": 793},
+    "PM10": {"actual_numeric_measurements": 25511, "missing_measurements": 793},
+    "NO2": {"actual_numeric_measurements": 25560, "missing_measurements": 744},
+    "O3": {"actual_numeric_measurements": 24827, "missing_measurements": 1477},
+    "SO2": {"actual_numeric_measurements": 22436, "missing_measurements": 3868}
+  },
+  "so2_15min": {
+    "yearly_audit": {
+      "2023": {"numeric_measurements": 31414},
+      "2024": {"numeric_measurements": 28988},
+      "2025": {"numeric_measurements": 27574}
+    }
+  },
+  "retrieval": {
+    "local_files_audited": [
+      {
+        "file_name": "CLL2_2023_hourly_site.csv",
+        "path": "data\\raw\\uk_air_historical\\CLL2_2023_hourly_site.csv",
+        "source_url": "https://uk-air.defra.gov.uk/datastore/data_files/site_data/CLL2_2023.csv?v=1",
+        "http_status": null,
+        "local_file_present": true,
+        "downloaded_during_current_audit": null,
+        "byte_count": 1242150,
+        "supplied_by_uk_air_date": "14/3/2024",
+        "header_status_legend": "Status: R =Ratified P=Provisional,P*=As supplied",
+        "timestamp_convention": "All Data GMT hour ending",
+        "requested_date_range": [
+          "2023-01-01",
+          "2023-12-31"
+        ],
+        "actual_rows": 8760,
+        "expected_hourly_rows": 8760,
+        "timestamp_axis": {
+          "expected_records": 8760,
+          "actual_timestamp_rows": 8760,
+          "unique_timestamp_count": 8760,
+          "missing_timestamp_count": 0,
+          "duplicate_timestamp_count": 0,
+          "out_of_range_timestamp_count": 0,
+          "timestamps_monotonic_increasing": true,
+          "chronological_first_timestamp_utc": "2023-01-01T01:00:00+00:00",
+          "chronological_last_timestamp_utc": "2024-01-01T00:00:00+00:00",
+          "missing_timestamps_first_10_utc": [],
+          "duplicate_timestamps_utc": [],
+          "out_of_range_timestamps_utc": [],
+          "complete_unique_axis": true
+        }
+      },
+      {
+        "file_name": "CLL2_2024_hourly_site.csv",
+        "path": "data\\raw\\uk_air_historical\\CLL2_2024_hourly_site.csv",
+        "source_url": "https://uk-air.defra.gov.uk/datastore/data_files/site_data/CLL2_2024.csv?v=1",
+        "http_status": null,
+        "local_file_present": true,
+        "downloaded_during_current_audit": null,
+        "byte_count": 1208518,
+        "supplied_by_uk_air_date": "30/4/2025",
+        "header_status_legend": "Status: R =Ratified P=Provisional,P*=As supplied",
+        "timestamp_convention": "All Data GMT hour ending",
+        "requested_date_range": [
+          "2024-01-01",
+          "2024-12-31"
+        ],
+        "actual_rows": 8784,
+        "expected_hourly_rows": 8784,
+        "timestamp_axis": {
+          "expected_records": 8784,
+          "actual_timestamp_rows": 8784,
+          "unique_timestamp_count": 8784,
+          "missing_timestamp_count": 0,
+          "duplicate_timestamp_count": 0,
+          "out_of_range_timestamp_count": 0,
+          "timestamps_monotonic_increasing": true,
+          "chronological_first_timestamp_utc": "2024-01-01T01:00:00+00:00",
+          "chronological_last_timestamp_utc": "2025-01-01T00:00:00+00:00",
+          "missing_timestamps_first_10_utc": [],
+          "duplicate_timestamps_utc": [],
+          "out_of_range_timestamps_utc": [],
+          "complete_unique_axis": true
+        }
+      },
+      {
+        "file_name": "CLL2_2025_hourly_site.csv",
+        "path": "data\\raw\\uk_air_historical\\CLL2_2025_hourly_site.csv",
+        "source_url": "https://uk-air.defra.gov.uk/datastore/data_files/site_data/CLL2_2025.csv?v=1",
+        "http_status": null,
+        "local_file_present": true,
+        "downloaded_during_current_audit": null,
+        "byte_count": 1249320,
+        "supplied_by_uk_air_date": "13/3/2026",
+        "header_status_legend": "Status: R =Ratified P=Provisional,P*=As supplied",
+        "timestamp_convention": "All Data GMT hour ending",
+        "requested_date_range": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
+        "actual_rows": 8760,
+        "expected_hourly_rows": 8760,
+        "timestamp_axis": {
+          "expected_records": 8760,
+          "actual_timestamp_rows": 8760,
+          "unique_timestamp_count": 8760,
+          "missing_timestamp_count": 0,
+          "duplicate_timestamp_count": 0,
+          "out_of_range_timestamp_count": 0,
+          "timestamps_monotonic_increasing": true,
+          "chronological_first_timestamp_utc": "2025-01-01T01:00:00+00:00",
+          "chronological_last_timestamp_utc": "2026-01-01T00:00:00+00:00",
+          "missing_timestamps_first_10_utc": [],
+          "duplicate_timestamps_utc": [],
+          "out_of_range_timestamps_utc": [],
+          "complete_unique_axis": true
+        }
+      }
+    ],
+    "live_retrieval_attempted": false,
+    "http_status": null,
+    "downloaded_during_current_audit": null,
+    "provenance_note": "The validator read existing local files. It did not make HTTP requests. Original download timestamps and HTTP response records were not established by this audit."
+  },
+  "yearly_audit": {
+    "2023": {
+      "year": 2023,
+      "expected_hourly_records": 8760,
+      "actual_timestamp_rows": 8760,
+      "timestamp_axis": {
+        "expected_records": 8760,
+        "actual_timestamp_rows": 8760,
+        "unique_timestamp_count": 8760,
+        "missing_timestamp_count": 0,
+        "duplicate_timestamp_count": 0,
+        "out_of_range_timestamp_count": 0,
+        "timestamps_monotonic_increasing": true,
+        "chronological_first_timestamp_utc": "2023-01-01T01:00:00+00:00",
+        "chronological_last_timestamp_utc": "2024-01-01T00:00:00+00:00",
+        "missing_timestamps_first_10_utc": [],
+        "duplicate_timestamps_utc": [],
+        "out_of_range_timestamps_utc": [],
+        "complete_unique_axis": true
+      },
+      "actual_finite_numeric_measurements": 8508,
+      "ratified_numeric_measurements": 8508,
+      "usable_ratified_measurements": 8508,
+      "negative_ratified_measurements": 0,
+      "provisional_numeric_measurements": 0,
+      "as_supplied_numeric_measurements": 0,
+      "unflagged_numeric_measurements": 0,
+      "other_quality_flag_numeric_measurements": 0,
+      "missing_measurements": 252,
+      "invalid_non_numeric_or_non_finite_measurements": 0,
+      "negative_numeric_measurements": 0,
+      "negative_examples": [],
+      "first_usable_ratified_measurement_utc": "2023-01-01T01:00:00+00:00",
+      "last_usable_ratified_measurement_utc": "2023-12-23T02:00:00+00:00",
+      "quality_flag_counts_for_numeric_measurements": {
+        "R": 8508
+      },
+      "units_as_provided_for_numeric_measurements": {
+        "ugm-3 (Ref.eq)": 8508
+      },
+      "usable_ratified_coverage_fraction": 0.971233,
+      "usable_ratified_coverage_percent": 97.123,
+      "longest_missing_usable_ratified_data_gap": {
+        "count": 214,
+        "start_utc": "2023-12-23T03:00:00+00:00",
+        "end_utc": "2024-01-01T00:00:00+00:00",
+        "frequency": "hour"
+      },
+      "gap_analysis_available": true
+    },
+    "2024": {
+      "year": 2024,
+      "expected_hourly_records": 8784,
+      "actual_timestamp_rows": 8784,
+      "timestamp_axis": {
+        "expected_records": 8784,
+        "actual_timestamp_rows": 8784,
+        "unique_timestamp_count": 8784,
+        "missing_timestamp_count": 0,
+        "duplicate_timestamp_count": 0,
+        "out_of_range_timestamp_count": 0,
+        "timestamps_monotonic_increasing": true,
+        "chronological_first_timestamp_utc": "2024-01-01T01:00:00+00:00",
+        "chronological_last_timestamp_utc": "2025-01-01T00:00:00+00:00",
+        "missing_timestamps_first_10_utc": [],
+        "duplicate_timestamps_utc": [],
+        "out_of_range_timestamps_utc": [],
+        "complete_unique_axis": true
+      },
+      "actual_finite_numeric_measurements": 8255,
+      "ratified_numeric_measurements": 8255,
+      "usable_ratified_measurements": 8255,
+      "negative_ratified_measurements": 0,
+      "provisional_numeric_measurements": 0,
+      "as_supplied_numeric_measurements": 0,
+      "unflagged_numeric_measurements": 0,
+      "other_quality_flag_numeric_measurements": 0,
+      "missing_measurements": 529,
+      "invalid_non_numeric_or_non_finite_measurements": 0,
+      "negative_numeric_measurements": 0,
+      "negative_examples": [],
+      "first_usable_ratified_measurement_utc": "2024-01-02T15:00:00+00:00",
+      "last_usable_ratified_measurement_utc": "2025-01-01T00:00:00+00:00",
+      "quality_flag_counts_for_numeric_measurements": {
+        "R": 8255
+      },
+      "units_as_provided_for_numeric_measurements": {
+        "ugm-3 (Ref.eq)": 8255
+      },
+      "usable_ratified_coverage_fraction": 0.939777,
+      "usable_ratified_coverage_percent": 93.978,
+      "longest_missing_usable_ratified_data_gap": {
+        "count": 483,
+        "start_utc": "2024-11-12T13:00:00+00:00",
+        "end_utc": "2024-12-02T15:00:00+00:00",
+        "frequency": "hour"
+      },
+      "gap_analysis_available": true
+    },
+    "2025": {
+      "year": 2025,
+      "expected_hourly_records": 8760,
+      "actual_timestamp_rows": 8760,
+      "timestamp_axis": {
+        "expected_records": 8760,
+        "actual_timestamp_rows": 8760,
+        "unique_timestamp_count": 8760,
+        "missing_timestamp_count": 0,
+        "duplicate_timestamp_count": 0,
+        "out_of_range_timestamp_count": 0,
+        "timestamps_monotonic_increasing": true,
+        "chronological_first_timestamp_utc": "2025-01-01T01:00:00+00:00",
+        "chronological_last_timestamp_utc": "2026-01-01T00:00:00+00:00",
+        "missing_timestamps_first_10_utc": [],
+        "duplicate_timestamps_utc": [],
+        "out_of_range_timestamps_utc": [],
+        "complete_unique_axis": true
+      },
+      "actual_finite_numeric_measurements": 8748,
+      "ratified_numeric_measurements": 8748,
+      "usable_ratified_measurements": 8748,
+      "negative_ratified_measurements": 0,
+      "provisional_numeric_measurements": 0,
+      "as_supplied_numeric_measurements": 0,
+      "unflagged_numeric_measurements": 0,
+      "other_quality_flag_numeric_measurements": 0,
+      "missing_measurements": 12,
+      "invalid_non_numeric_or_non_finite_measurements": 0,
+      "negative_numeric_measurements": 0,
+      "negative_examples": [],
+      "first_usable_ratified_measurement_utc": "2025-01-01T01:00:00+00:00",
+      "last_usable_ratified_measurement_utc": "2026-01-01T00:00:00+00:00",
+      "quality_flag_counts_for_numeric_measurements": {
+        "R": 8748
+      },
+      "units_as_provided_for_numeric_measurements": {
+        "ugm-3 (Ref.eq)": 8748
+      },
+      "usable_ratified_coverage_fraction": 0.99863,
+      "usable_ratified_coverage_percent": 99.863,
+      "longest_missing_usable_ratified_data_gap": {
+        "count": 3,
+        "start_utc": "2025-02-10T13:00:00+00:00",
+        "end_utc": "2025-02-10T15:00:00+00:00",
+        "frequency": "hour"
+      },
+      "gap_analysis_available": true
+    }
+  },
+  "period_summary": {
+    "expected_hourly_records": 26304,
+    "actual_timestamp_rows": 26304,
+    "global_timestamp_axis": {
+      "expected_records": 26304,
+      "actual_timestamp_rows": 26304,
+      "unique_timestamp_count": 26304,
+      "missing_timestamp_count": 0,
+      "duplicate_timestamp_count": 0,
+      "out_of_range_timestamp_count": 0,
+      "timestamps_monotonic_increasing": true,
+      "chronological_first_timestamp_utc": "2023-01-01T01:00:00+00:00",
+      "chronological_last_timestamp_utc": "2026-01-01T00:00:00+00:00",
+      "missing_timestamps_first_10_utc": [],
+      "duplicate_timestamps_utc": [],
+      "out_of_range_timestamps_utc": [],
+      "complete_unique_axis": true
+    },
+    "actual_finite_numeric_measurements": 25511,
+    "usable_ratified_measurements": 25511,
+    "provisional_numeric_measurements": 0,
+    "as_supplied_numeric_measurements": 0,
+    "unflagged_numeric_measurements": 0,
+    "missing_measurements": 793,
+    "invalid_non_numeric_or_non_finite_measurements": 0,
+    "negative_numeric_measurements": 0,
+    "usable_ratified_coverage_fraction": 0.969852,
+    "usable_ratified_coverage_percent": 96.985
+  },
+  "quality_flag_interpretation": {
+    "R": "Ratified",
+    "P": "Provisional",
+    "P*": "As supplied",
+    "blank": "No quality flag supplied; not assumed to be ratified.",
+    "other": "Any other quality flag is reported separately and is not counted as usable ratified data.",
+    "coverage_rule": "Usable coverage counts finite, non-negative numeric PM2.5 values with quality flag R only."
+  },
+  "methodology": {
+    "timestamp_axis": "Each annual file is compared with its expected calendar-year hourly timestamp index.",
+    "missingness": "Blank values, invalid/non-finite values, unratified numeric values, and missing timestamps are reported separately.",
+    "gap_analysis": "The longest missing run is calculated using expected hourly slots without a usable non-negative ratified PM2.5 reading. Gap analysis is withheld if duplicate or out-of-range timestamps make timestamp mapping ambiguous.",
+    "no_processing": "No interpolation, imputation, clipping, unit conversion, timestamp shifting, AQI reconstruction, or dataset promotion was performed."
+  },
+  "source_caveats": [
+    "This is a station-specific audit for London Bloomsbury (CLL2), not a complete representation of all London.",
+    "UK-AIR quality flags distinguish ratified, provisional, and as-supplied data. Numeric values without an R flag are not treated as ratified.",
+    "Previously ratified observations may later be changed or deleted following further quality assurance.",
+    "PM2.5 is identified as a FIDAS measurement in station metadata. The file unit label includes Ref.eq and is preserved as supplied.",
+    "The audit does not establish the cause of missing observations or guarantee future source availability.",
+    "This audit covers hourly PM2.5 only. It does not audit other pollutants, SO2 15-minute files, DAQI, or reconstructed AQI.",
+    "No interpolation, imputation, clipping, unit conversion, timestamp shifting, or dataset promotion was performed."
+  ],
+  "source_references": {
+    "station_information": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00211",
+    "flat_file_downloads": "https://uk-air.defra.gov.uk/data/flat_files?site_id=CLL2",
+    "aurn_network_information": "https://uk-air.defra.gov.uk/networks/network-info?view=aurn",
+    "uk_air_data_selector": "https://uk-air.defra.gov.uk/data/data_selector",
+    "ratification_changes": "https://uk-air.defra.gov.uk/data/changes-to-ratified-data"
+  },
+  "decision": {
+    "status": "Suitable for controlled pilot review",
+    "explanation": "All three annual files contain usable ratified PM2.5 measurements and complete unique hourly timestamp axes. This is a source-availability finding, not approval for automatic dataset promotion or model training.",
+    "all_years_have_usable_ratified_measurements": true,
+    "all_annual_timestamp_axes_complete": true,
+    "all_annual_gap_analyses_available": true,
+    "global_timestamp_axis_complete": true
+  }
+}

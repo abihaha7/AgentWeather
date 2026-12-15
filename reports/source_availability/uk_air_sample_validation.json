@@ -1,0 +1,145 @@
+{
+  "investigation": "Step 3A.4: UK-AIR small-sample validation for London Bloomsbury",
+  "project": {
+    "city": "London",
+    "country": "United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "time_zone_internal": "UTC",
+    "time_zone_display": "Europe/London",
+    "historical_period": ["2023-01-01", "2025-12-31"]
+  },
+  "official_retrieval_method": {
+    "worked": true,
+    "route": "UK-AIR legacy Data Selector (Hourly Networks) -> Data to Screen / rendered HTML export",
+    "url": "https://uk-air.defra.gov.uk/data/data_selector",
+    "notes": [
+      "The official UK government Get Air Pollution Data service offers a current dataset flow, but the legacy Data Selector was the route that produced official one-day historical hourly tables for London Bloomsbury.",
+      "The official UK-AIR Data Selector page states that unverified (provisional) data should be treated cautiously, particularly SO2.",
+      "The Data Selector export delivered hour-ending GMT tables with 24 hourly rows per day, not a bulk CSV export in this small validation run."
+    ]
+  },
+  "station": {
+    "name": "London Bloomsbury",
+    "network": "AURN",
+    "air_quality_england_site_code": "CLL2",
+    "uk_air_identifier": "UKA00211",
+    "coordinates": {
+      "latitude": 51.52229,
+      "longitude": -0.125889
+    },
+    "environment_type": "Urban Background",
+    "source_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00211",
+    "pollutants_listed_on_official_station_page": [
+      "O3",
+      "NO",
+      "NO2",
+      "NOx as NO2",
+      "SO2",
+      "PM10 hourly",
+      "PM2.5 hourly",
+      "Modelled wind direction",
+      "Modelled wind speed",
+      "Modelled temperature"
+    ],
+    "co_end_date": "2012-07-16",
+    "co_note": "CO is not a valid 2023-2025 candidate for this station because the official station metadata lists it as ending in 2012."
+  },
+  "sample_dates": ["2023-06-15", "2024-06-15", "2025-06-15"],
+  "saved_sample_files": {
+    "2023-06-15": "data/raw/uk_air_samples/CLL2_AURN_hourly_2023-06-15.html",
+    "2024-06-15": "data/raw/uk_air_samples/CLL2_AURN_hourly_2024-06-15.html",
+    "2025-06-15": "data/raw/uk_air_samples/CLL2_AURN_hourly_2025-06-15.html"
+  },
+  "samples": [
+    {
+      "date": "2023-06-15",
+      "timestamp_convention": "GMT hour ending; 01:00:00 through 24:00:00",
+      "row_count": 24,
+      "pollutants": {
+        "O3": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "NO2": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "SO2": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "PM10": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "PM2.5": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true}
+      },
+      "observations": {
+        "noted_quality_legend": "The official page defines V as verified, P as provisional/verified, and N as not verified.",
+        "sample_status": "All requested hourly values for the sample day were represented and marked verified."
+      }
+    },
+    {
+      "date": "2024-06-15",
+      "timestamp_convention": "GMT hour ending; 01:00:00 through 24:00:00",
+      "row_count": 24,
+      "pollutants": {
+        "O3": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "NO2": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "SO2": {"units": "µg/m³", "records_returned": 23, "missing_values": 1, "quality_flags": {"V": 23, "missing": 1}, "verified_or_ratified": true},
+        "PM10": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "PM2.5": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true}
+      },
+      "observations": {
+        "noted_quality_legend": "The official page defines V as verified, P as provisional/verified, and N as not verified.",
+        "sample_status": "SO2 had one missing hourly value in the 24-hour table; the other pollutant fields were complete and verified."
+      }
+    },
+    {
+      "date": "2025-06-15",
+      "timestamp_convention": "GMT hour ending; 01:00:00 through 24:00:00",
+      "row_count": 24,
+      "pollutants": {
+        "O3": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "NO2": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "SO2": {"units": "µg/m³", "records_returned": 0, "missing_values": 24, "quality_flags": {"missing": 24}, "verified_or_ratified": false},
+        "PM10": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true},
+        "PM2.5": {"units": "µg/m³", "records_returned": 24, "missing_values": 0, "quality_flags": {"V": 24}, "verified_or_ratified": true}
+      },
+      "observations": {
+        "noted_quality_legend": "The official page defines V as verified, P as provisional/verified, and N as not verified.",
+        "sample_status": "SO2 was entirely missing in the hourly table for this day."
+      }
+    }
+  ],
+  "data_availability_tool": {
+    "official_data_availability_url": "https://uk-air.defra.gov.uk/data/data-availability",
+    "status": "The availability tool exists and describes archive accessibility and status checks, but it was not used to produce a validated CLL2-specific completeness result for 2023-2025 in this stop-after-investigation run.",
+    "yearly_file_listing": {
+      "site_id": "CLL2",
+      "source_url": "https://uk-air.defra.gov.uk/data/flat_files?site_id=CLL2",
+      "years_with_yearly_csv_listing": ["2023", "2024", "2025"],
+      "interpretation": "This confirms that year-level site files are offered for the station, but not that each pollutant-hour is complete or ratified for the full period."
+    }
+  },
+  "historical_daqi": {
+    "source": "UK-AIR DAQI regional page (Greater London)",
+    "geographic_level": "Regional, not station-level",
+    "resolution": "Daily index",
+    "values_observed": {
+      "2023-06-15": 6,
+      "2024-06-15": 3,
+      "2025-06-15": 3
+    },
+    "labels": {
+      "6": "Moderate",
+      "3": "Low"
+    },
+    "notes": [
+      "The daily index is a region-level output, not an hourly AQI target.",
+      "The downloaded DAQI CSV was stale or reused for multiple dates in the earlier retrieval pass; the page table for the requested dates is the evidence we preserve here.",
+      "The DAQI metric is not interchangeable with the European AQI or with station hourly concentration targets."
+    ]
+  },
+  "limitations": [
+    "No full 2023-2025 bulk download was performed.",
+    "The AURN sample validation is limited to three one-day HTML exports and does not prove continuous data completeness for every pollutant across the entire period.",
+    "The official site page lists pollutant measurement start dates, but not every hour or every pollutant-year is complete or ratified.",
+    "The Data Availability tool requires a specific station-oriented query; the project did not obtain a validated CLL2 completeness result during this investigation.",
+    "SO2 is particularly sensitive to provisional status and quality warnings; the 2025 sample shows the pollutant entirely missing in the table."
+  ],
+  "recommendation": {
+    "selected_target_for_historical_backfill": "Not approved for three-year backfill from this evidence alone",
+    "why": "The HTML sample exports establish that the official historical route works for selected AURN daily extracts, but they do not establish a complete, ratified full-period hourly AQI dataset or a validated full-period historical DAQI target.",
+    "next_step": "Use the official annual CLL2 site files as a source of candidate hourly station data only after explicit completeness, quality-flag, and ratification checks for all required pollutants and years. If a daily official DAQI target is required, treat it as a separate regional target and do not derive it from hourly concentration samples without the official averaging methodology."
+  }
+}
