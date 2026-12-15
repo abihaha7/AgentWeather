@@ -1,0 +1,69 @@
+{
+  "dataset_name": "london_historical_forecasting_2023_2025",
+  "dataset_version": "1.0.0",
+  "location": {
+    "location_id": "London",
+    "latitude": 51.5072,
+    "longitude": -0.1276
+  },
+  "timezone": "UTC",
+  "display_timezone": "Europe/London",
+  "row_count": 26304,
+  "timestamp_range": {
+    "first": "2023-01-01T00:00:00+00:00",
+    "last": "2025-12-31T23:00:00+00:00"
+  },
+  "sources": {
+    "era5": {
+      "path": "data\\historical\\weather\\london_era5_hourly_2023_2025.csv",
+      "classification": "reanalysis",
+      "sha256": "e6c1fff9ba7c0e3eda678987513fffcb36ae60ee333d43dfab34c8876caddd3f"
+    },
+    "cams": {
+      "root": "data\\raw\\cams_test",
+      "classification": "CAMS-derived reanalysis",
+      "grid_row": 215,
+      "grid_column": 248,
+      "coverage": "2023-01-01 through 2024-12-31",
+      "variable_names": {
+        "PM2.5": "pm2p5",
+        "PM10": "pm10",
+        "O3": "o3",
+        "SO2": "so2",
+        "NO2": "no2"
+      }
+    }
+  },
+  "aqi_method": {
+    "name": "CAMS-derived US EPA AQI estimate",
+    "not_official_measurement": true,
+    "not_daily_aqi": true,
+    "pm25": "12-hour NowCast; at least 9 finite observations",
+    "pm10": "24-hour mean; at least 18 finite observations",
+    "o3": "maximum eligible complete 8-hour mean plus documented 1-hour high pathway",
+    "so2": "1-hour below AQI 200 plus calendar UTC 24-hour block average at 201+",
+    "no2": "latest valid 1-hour concentration",
+    "authoritative_references": [
+      "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol6/pdf/CFR-2025-title40-vol6-part58.pdf",
+      "https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AP0Q.TXT"
+    ],
+    "project_adaptations": [
+      "Hourly project estimate; not a regulatory daily AQI or measured station AQI.",
+      "PM10 uses a trailing 24-hour mean with at least 18 finite values.",
+      "O3 uses the maximum eligible complete 8-hour mean and documented 1-hour high pathway.",
+      "SO2 uses 1-hour below AQI 200 and UTC calendar 24-hour block average at AQI 201+."
+    ]
+  },
+  "uv": {
+    "source_status": "unavailable_pending_approved_historical_source",
+    "uv_index": "missing",
+    "target_uv_index_t24": "missing"
+  },
+  "forecast_only": {
+    "timestamp_count": 24,
+    "first": "2025-12-31T00:00:00+00:00",
+    "last": "2025-12-31T23:00:00+00:00"
+  },
+  "dataset_sha256_csv": "92c9a98ccf09b13bd009ccceab35304466d1cdf1bf5dea4eadaf094d2ad3634d"
+}

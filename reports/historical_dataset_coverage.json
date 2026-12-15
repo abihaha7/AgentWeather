@@ -1,0 +1,502 @@
+{
+  "dataset": {
+    "dataset_name": "london_historical_forecasting_2023_2025",
+    "dataset_version": "1.0.0",
+    "location": {
+      "location_id": "London",
+      "latitude": 51.5072,
+      "longitude": -0.1276
+    },
+    "timezone": "UTC",
+    "display_timezone": "Europe/London",
+    "row_count": 26304,
+    "timestamp_range": {
+      "first": "2023-01-01T00:00:00+00:00",
+      "last": "2025-12-31T23:00:00+00:00"
+    },
+    "sources": {
+      "era5": {
+        "path": "data\\historical\\weather\\london_era5_hourly_2023_2025.csv",
+        "classification": "reanalysis",
+        "sha256": "e6c1fff9ba7c0e3eda678987513fffcb36ae60ee333d43dfab34c8876caddd3f"
+      },
+      "cams": {
+        "root": "data\\raw\\cams_test",
+        "classification": "CAMS-derived reanalysis",
+        "grid_row": 215,
+        "grid_column": 248,
+        "coverage": "2023-01-01 through 2024-12-31",
+        "variable_names": {
+          "PM2.5": "pm2p5",
+          "PM10": "pm10",
+          "O3": "o3",
+          "SO2": "so2",
+          "NO2": "no2"
+        }
+      }
+    },
+    "aqi_method": {
+      "name": "CAMS-derived US EPA AQI estimate",
+      "not_official_measurement": true,
+      "not_daily_aqi": true,
+      "pm25": "12-hour NowCast; at least 9 finite observations",
+      "pm10": "24-hour mean; at least 18 finite observations",
+      "o3": "maximum eligible complete 8-hour mean plus documented 1-hour high pathway",
+      "so2": "1-hour below AQI 200 plus calendar UTC 24-hour block average at 201+",
+      "no2": "latest valid 1-hour concentration",
+      "authoritative_references": [
+        "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol6/pdf/CFR-2025-title40-vol6-part58.pdf",
+        "https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AP0Q.TXT"
+      ],
+      "project_adaptations": [
+        "Hourly project estimate; not a regulatory daily AQI or measured station AQI.",
+        "PM10 uses a trailing 24-hour mean with at least 18 finite values.",
+        "O3 uses the maximum eligible complete 8-hour mean and documented 1-hour high pathway.",
+        "SO2 uses 1-hour below AQI 200 and UTC calendar 24-hour block average at AQI 201+."
+      ]
+    },
+    "uv": {
+      "source_status": "unavailable_pending_approved_historical_source",
+      "uv_index": "missing",
+      "target_uv_index_t24": "missing"
+    },
+    "forecast_only": {
+      "timestamp_count": 24,
+      "first": "2025-12-31T00:00:00+00:00",
+      "last": "2025-12-31T23:00:00+00:00"
+    },
+    "dataset_sha256_csv": "92c9a98ccf09b13bd009ccceab35304466d1cdf1bf5dea4eadaf094d2ad3634d"
+  },
+  "missingness": {
+    "timestamp_utc": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "cams_no2_ug_m3": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "cams_pm25_ug_m3": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "cams_pm10_ug_m3": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "cams_o3_ug_m3": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "cams_so2_ug_m3": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "timestamp_london": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "location_id": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_source_version": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "cams_source_version": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "cams_grid_row": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "cams_grid_column": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_temperature_2m_c": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_precipitation_mm": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_relative_humidity_2m_pct": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_wind_speed_10m_kmh": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_wind_direction_10m_deg": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "hour": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "day": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "day_of_week": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "month": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "weekend": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "hour_sin": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "hour_cos": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "day_of_week_sin": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "day_of_week_cos": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "month_sin": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "month_cos": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "era5_temperature_2m_c_change_1h": {
+      "missing": 1,
+      "percent": 0.0038
+    },
+    "era5_temperature_2m_c_change_24h": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "era5_precipitation_mm_change_1h": {
+      "missing": 1,
+      "percent": 0.0038
+    },
+    "era5_precipitation_mm_change_24h": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "era5_relative_humidity_2m_pct_change_1h": {
+      "missing": 1,
+      "percent": 0.0038
+    },
+    "era5_relative_humidity_2m_pct_change_24h": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "era5_wind_speed_10m_kmh_change_1h": {
+      "missing": 1,
+      "percent": 0.0038
+    },
+    "era5_wind_speed_10m_kmh_change_24h": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "era5_temperature_2m_c_rolling_mean_24h": {
+      "missing": 23,
+      "percent": 0.0874
+    },
+    "era5_temperature_2m_c_rolling_mean_168h": {
+      "missing": 167,
+      "percent": 0.6349
+    },
+    "era5_precipitation_mm_rolling_mean_24h": {
+      "missing": 23,
+      "percent": 0.0874
+    },
+    "era5_precipitation_mm_rolling_mean_168h": {
+      "missing": 167,
+      "percent": 0.6349
+    },
+    "era5_relative_humidity_2m_pct_rolling_mean_24h": {
+      "missing": 23,
+      "percent": 0.0874
+    },
+    "era5_relative_humidity_2m_pct_rolling_mean_168h": {
+      "missing": 167,
+      "percent": 0.6349
+    },
+    "era5_wind_speed_10m_kmh_rolling_mean_24h": {
+      "missing": 23,
+      "percent": 0.0874
+    },
+    "era5_wind_speed_10m_kmh_rolling_mean_168h": {
+      "missing": 167,
+      "percent": 0.6349
+    },
+    "era5_precipitation_mm_rolling_sum_24h": {
+      "missing": 23,
+      "percent": 0.0874
+    },
+    "era5_precipitation_mm_rolling_sum_168h": {
+      "missing": 167,
+      "percent": 0.6349
+    },
+    "cams_pm25_ug_m3_change_1h": {
+      "missing": 8761,
+      "percent": 33.3067
+    },
+    "cams_pm25_ug_m3_rolling_mean_24h": {
+      "missing": 8783,
+      "percent": 33.3904
+    },
+    "cams_pm10_ug_m3_change_1h": {
+      "missing": 8761,
+      "percent": 33.3067
+    },
+    "cams_pm10_ug_m3_rolling_mean_24h": {
+      "missing": 8783,
+      "percent": 33.3904
+    },
+    "cams_o3_ug_m3_change_1h": {
+      "missing": 8761,
+      "percent": 33.3067
+    },
+    "cams_o3_ug_m3_rolling_mean_24h": {
+      "missing": 8783,
+      "percent": 33.3904
+    },
+    "cams_so2_ug_m3_change_1h": {
+      "missing": 8761,
+      "percent": 33.3067
+    },
+    "cams_so2_ug_m3_rolling_mean_24h": {
+      "missing": 8783,
+      "percent": 33.3904
+    },
+    "cams_no2_ug_m3_change_1h": {
+      "missing": 8761,
+      "percent": 33.3067
+    },
+    "cams_no2_ug_m3_rolling_mean_24h": {
+      "missing": 8783,
+      "percent": 33.3904
+    },
+    "wind_direction_sin": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "wind_direction_cos": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "uv_index": {
+      "missing": 26304,
+      "percent": 100.0
+    },
+    "uv_source_status": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "target_uv_index_t24": {
+      "missing": 26304,
+      "percent": 100.0
+    },
+    "epa_pm25_subindex": {
+      "missing": 8768,
+      "percent": 33.3333
+    },
+    "epa_pm10_subindex": {
+      "missing": 8777,
+      "percent": 33.3675
+    },
+    "epa_o3_subindex": {
+      "missing": 8765,
+      "percent": 33.3219
+    },
+    "epa_so2_subindex": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "epa_no2_subindex": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "epa_aqi_estimate_valid_input_count": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "epa_aqi_available_subindices": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "epa_aqi_estimate": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "epa_aqi_estimate_driving_pollutant": {
+      "missing": 8760,
+      "percent": 33.3029
+    },
+    "epa_aqi_estimate_missing_inputs": {
+      "missing": 0,
+      "percent": 0.0
+    },
+    "target_temperature_t24_c": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "target_precipitation_t24_mm": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "target_humidity_t24_pct": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "target_wind_speed_t24_kmh": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "target_wind_direction_t24_deg": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "target_aqi_estimate_t24": {
+      "missing": 8784,
+      "percent": 33.3942
+    },
+    "target_precipitation_accumulated_t1_to_t24_mm": {
+      "missing": 24,
+      "percent": 0.0912
+    },
+    "target_rain_any_hour_t1_to_t24": {
+      "missing": 24,
+      "percent": 0.0912
+    }
+  },
+  "target_availability": {
+    "2023": {
+      "target_temperature_t24_c": 8760,
+      "target_precipitation_t24_mm": 8760,
+      "target_humidity_t24_pct": 8760,
+      "target_uv_index_t24": 0,
+      "target_wind_speed_t24_kmh": 8760,
+      "target_wind_direction_t24_deg": 8760,
+      "target_aqi_estimate_t24": 8760,
+      "target_precipitation_accumulated_t1_to_t24_mm": 8760,
+      "target_rain_any_hour_t1_to_t24": 8760
+    },
+    "2024": {
+      "target_temperature_t24_c": 8784,
+      "target_precipitation_t24_mm": 8784,
+      "target_humidity_t24_pct": 8784,
+      "target_uv_index_t24": 0,
+      "target_wind_speed_t24_kmh": 8784,
+      "target_wind_direction_t24_deg": 8784,
+      "target_aqi_estimate_t24": 8760,
+      "target_precipitation_accumulated_t1_to_t24_mm": 8784,
+      "target_rain_any_hour_t1_to_t24": 8784
+    },
+    "2025": {
+      "target_temperature_t24_c": 8736,
+      "target_precipitation_t24_mm": 8736,
+      "target_humidity_t24_pct": 8736,
+      "target_uv_index_t24": 0,
+      "target_wind_speed_t24_kmh": 8736,
+      "target_wind_direction_t24_deg": 8736,
+      "target_aqi_estimate_t24": 0,
+      "target_precipitation_accumulated_t1_to_t24_mm": 8736,
+      "target_rain_any_hour_t1_to_t24": 8736
+    }
+  },
+  "cams_availability": {
+    "2023": {
+      "cams_pm25_ug_m3": 8760,
+      "cams_pm10_ug_m3": 8760,
+      "cams_o3_ug_m3": 8760,
+      "cams_so2_ug_m3": 8760,
+      "cams_no2_ug_m3": 8760
+    },
+    "2024": {
+      "cams_pm25_ug_m3": 8784,
+      "cams_pm10_ug_m3": 8784,
+      "cams_o3_ug_m3": 8784,
+      "cams_so2_ug_m3": 8784,
+      "cams_no2_ug_m3": 8784
+    },
+    "2025": {
+      "cams_pm25_ug_m3": 0,
+      "cams_pm10_ug_m3": 0,
+      "cams_o3_ug_m3": 0,
+      "cams_so2_ug_m3": 0,
+      "cams_no2_ug_m3": 0
+    }
+  },
+  "aqi_availability": {
+    "2023": {
+      "epa_pm25_subindex": 8752,
+      "epa_pm10_subindex": 8743,
+      "epa_o3_subindex": 8755,
+      "epa_so2_subindex": 8760,
+      "epa_no2_subindex": 8760,
+      "epa_aqi_estimate": 8760
+    },
+    "2024": {
+      "epa_pm25_subindex": 8784,
+      "epa_pm10_subindex": 8784,
+      "epa_o3_subindex": 8784,
+      "epa_so2_subindex": 8784,
+      "epa_no2_subindex": 8784,
+      "epa_aqi_estimate": 8784
+    },
+    "2025": {
+      "epa_pm25_subindex": 0,
+      "epa_pm10_subindex": 0,
+      "epa_o3_subindex": 0,
+      "epa_so2_subindex": 0,
+      "epa_no2_subindex": 0,
+      "epa_aqi_estimate": 0
+    }
+  },
+  "forecast_only_rows": {
+    "count": 24,
+    "timestamps": [
+      "2025-12-31T00:00:00+00:00",
+      "2025-12-31T01:00:00+00:00",
+      "2025-12-31T02:00:00+00:00",
+      "2025-12-31T03:00:00+00:00",
+      "2025-12-31T04:00:00+00:00",
+      "2025-12-31T05:00:00+00:00",
+      "2025-12-31T06:00:00+00:00",
+      "2025-12-31T07:00:00+00:00",
+      "2025-12-31T08:00:00+00:00",
+      "2025-12-31T09:00:00+00:00",
+      "2025-12-31T10:00:00+00:00",
+      "2025-12-31T11:00:00+00:00",
+      "2025-12-31T12:00:00+00:00",
+      "2025-12-31T13:00:00+00:00",
+      "2025-12-31T14:00:00+00:00",
+      "2025-12-31T15:00:00+00:00",
+      "2025-12-31T16:00:00+00:00",
+      "2025-12-31T17:00:00+00:00",
+      "2025-12-31T18:00:00+00:00",
+      "2025-12-31T19:00:00+00:00",
+      "2025-12-31T20:00:00+00:00",
+      "2025-12-31T21:00:00+00:00",
+      "2025-12-31T22:00:00+00:00",
+      "2025-12-31T23:00:00+00:00"
+    ]
+  }
+}
