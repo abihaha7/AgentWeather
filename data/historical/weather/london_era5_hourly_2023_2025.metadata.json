@@ -1,0 +1,88 @@
+{
+  "dataset_name": "london_era5_hourly_2023_2025",
+  "dataset_version": "1.0.0",
+  "source": {
+    "name": "Open-Meteo Historical Weather API",
+    "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+    "model_selection": "era5",
+    "data_classification": "reanalysis",
+    "is_direct_station_observation": false,
+    "documentation_url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "documentation_access_date": "2026-11-10",
+    "notes": "ERA5 is a gridded reanalysis product, not a London station observation. Precipitation values represent preceding-hour accumulation."
+  },
+  "location": {
+    "city": "London",
+    "country": "United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276
+  },
+  "historical_period": {
+    "start_date": "2023-01-01",
+    "end_date": "2025-12-31",
+    "timezone": "UTC",
+    "display_timezone": "Europe/London"
+  },
+  "variables": [
+    {
+      "name": "temperature_2m",
+      "unit": "°C"
+    },
+    {
+      "name": "precipitation",
+      "unit": "mm",
+      "temporal_convention": "preceding-hour accumulation",
+      "description": "A precipitation value at timestamp t represents the accumulated precipitation during the hour preceding t, i.e., the interval (t-1h, t]. This is the standard ERA5 and Open-Meteo convention."
+    },
+    {
+      "name": "relative_humidity_2m",
+      "unit": "%"
+    },
+    {
+      "name": "wind_speed_10m",
+      "unit": "km/h"
+    },
+    {
+      "name": "wind_direction_10m",
+      "unit": "degrees"
+    }
+  ],
+  "row_count": 26304,
+  "per_year_row_counts": {
+    "2023": 8760,
+    "2024": 8784,
+    "2025": 8760
+  },
+  "validation": {
+    "source_extract": "C:\\Users\\HP\\AgentWeather\\data\\validation\\era5_full_period\\era5_full_period_hourly.csv",
+    "validation_report": "C:\\Users\\HP\\AgentWeather\\reports\\source_availability\\era5_full_period_validation.json",
+    "retrieval_time_utc": "2026-11-09T11:09:23.100692+00:00",
+    "promotion_time_utc": "2026-11-09T11:13:11.700490+00:00",
+    "checksum_sha256": "e6c1fff9ba7c0e3eda678987513fffcb36ae60ee333d43dfab34c8876caddd3f",
+    "expected_total_rows": 26304,
+    "expected_year_counts": {
+      "2023": 8760,
+      "2024": 8784,
+      "2025": 8760
+    },
+    "first_timestamp_utc": "2023-01-01T00:00:00+00:00",
+    "last_timestamp_utc": "2025-12-31T23:00:00+00:00",
+    "duplicate_timestamps": [],
+    "missing_timestamp_count": 0
+  },
+  "precipitation_temporal_semantics": {
+    "convention": "preceding-hour accumulation",
+    "interval": "(t-1h, t]",
+    "explanation": "Each row's precipitation value represents the accumulated water during the hour preceding its timestamp. For example, the precipitation value at 2023-01-01 01:00 UTC represents accumulation during (2023-01-01 00:00, 2023-01-01 01:00] UTC.",
+    "implication_for_exact_lead_target": "precipitation_amount_at_t_plus_24h represents accumulation during (t+23h, t+24h]",
+    "implication_for_24h_window_target": "accumulated_amount_next_24h (sum of P[t+1] through P[t+24]) represents total accumulation during (t, t+24h]",
+    "source_reference": "https://open-meteo.com/en/docs/historical-weather-api"
+  },
+  "limitations": [
+    "ERA5 is a reanalysis product and will not match direct in-situ station observations exactly.",
+    "This dataset provides the historical weather training source for the approved London 2023-2025 period only.",
+    "AQI, UV Index, and rain probability remain separate targets and are not approved through this weather dataset.",
+    "Precipitation temporal convention is preceding-hour accumulation per Open-Meteo ERA5 documentation."
+  ],
+  "checksum_sha256": "e6c1fff9ba7c0e3eda678987513fffcb36ae60ee333d43dfab34c8876caddd3f"
+}

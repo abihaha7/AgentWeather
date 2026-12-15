@@ -1,0 +1,215 @@
+{
+  "executed_at_utc": "2026-11-09T09:10:03.883822+00:00",
+  "location": {
+    "city": "London",
+    "country": "United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276
+  },
+  "sample_period": {
+    "start_date": "2023-01-01",
+    "end_date": "2023-01-02",
+    "timezone": "UTC"
+  },
+  "sources": [
+    {
+      "name": "ERA5 Historical Weather",
+      "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+      "request_parameters": {
+        "start_date": "2023-01-01",
+        "end_date": "2023-01-02",
+        "hourly": "temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m,wind_direction_10m",
+        "models": "era5",
+        "temperature_unit": "celsius",
+        "wind_speed_unit": "kmh",
+        "precipitation_unit": "mm",
+        "timezone": "UTC"
+      },
+      "requested_variables": [
+        "temperature_2m",
+        "precipitation",
+        "relative_humidity_2m",
+        "wind_speed_10m",
+        "wind_direction_10m"
+      ],
+      "http_status": 200,
+      "success": true,
+      "api_error": null,
+      "request_error": null,
+      "hourly_object_present": true,
+      "returned_variables": [
+        "temperature_2m",
+        "precipitation",
+        "relative_humidity_2m",
+        "wind_speed_10m",
+        "wind_direction_10m"
+      ],
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "relative_humidity_2m": "%",
+        "wind_speed_10m": "km/h",
+        "wind_direction_10m": "°"
+      },
+      "timestamp_count": 48,
+      "first_timestamp": "2023-01-01T00:00",
+      "last_timestamp": "2023-01-02T23:00",
+      "expected_first_timestamp": "2023-01-01T00:00",
+      "expected_last_timestamp": "2023-01-02T23:00",
+      "timestamps_cover_requested_dates": true,
+      "timestamps_chronological": true,
+      "timestamps_hourly": true,
+      "duplicate_timestamp_count": 0,
+      "missing_values_by_variable": {
+        "temperature_2m": 0,
+        "precipitation": 0,
+        "relative_humidity_2m": 0,
+        "wind_speed_10m": 0,
+        "wind_direction_10m": 0
+      },
+      "validation_errors": [],
+      "source_metadata": {
+        "latitude": 51.5,
+        "longitude": -0.25,
+        "generationtime_ms": 0.7430315017700195,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 16.0
+      }
+    },
+    {
+      "name": "Historical Forecast API",
+      "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+      "request_parameters": {
+        "start_date": "2023-01-01",
+        "end_date": "2023-01-02",
+        "hourly": "precipitation_probability,uv_index,temperature_2m,precipitation",
+        "temperature_unit": "celsius",
+        "precipitation_unit": "mm",
+        "timezone": "UTC"
+      },
+      "requested_variables": [
+        "precipitation_probability",
+        "uv_index",
+        "temperature_2m",
+        "precipitation"
+      ],
+      "http_status": 200,
+      "success": false,
+      "api_error": null,
+      "request_error": null,
+      "hourly_object_present": true,
+      "returned_variables": [
+        "precipitation_probability",
+        "uv_index",
+        "temperature_2m",
+        "precipitation"
+      ],
+      "units": {
+        "time": "iso8601",
+        "precipitation_probability": "%",
+        "uv_index": "",
+        "temperature_2m": "°C",
+        "precipitation": "mm"
+      },
+      "timestamp_count": 48,
+      "first_timestamp": "2023-01-01T00:00",
+      "last_timestamp": "2023-01-02T23:00",
+      "expected_first_timestamp": "2023-01-01T00:00",
+      "expected_last_timestamp": "2023-01-02T23:00",
+      "timestamps_cover_requested_dates": true,
+      "timestamps_chronological": true,
+      "timestamps_hourly": true,
+      "duplicate_timestamp_count": 0,
+      "missing_values_by_variable": {
+        "precipitation_probability": 48,
+        "uv_index": 0,
+        "temperature_2m": 0,
+        "precipitation": 0
+      },
+      "validation_errors": [
+        "Requested variable 'precipitation_probability' has no non-missing values in the sample."
+      ],
+      "source_metadata": {
+        "latitude": 51.51147,
+        "longitude": -0.13078308,
+        "generationtime_ms": 0.11050701141357422,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 16.0
+      }
+    },
+    {
+      "name": "Historical Air Quality (CAMS Europe)",
+      "endpoint": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "request_parameters": {
+        "start_date": "2023-01-01",
+        "end_date": "2023-01-02",
+        "hourly": "european_aqi,pm2_5,pm10,nitrogen_dioxide,ozone,sulphur_dioxide",
+        "domains": "cams_europe",
+        "timezone": "UTC"
+      },
+      "requested_variables": [
+        "european_aqi",
+        "pm2_5",
+        "pm10",
+        "nitrogen_dioxide",
+        "ozone",
+        "sulphur_dioxide"
+      ],
+      "http_status": 200,
+      "success": true,
+      "api_error": null,
+      "request_error": null,
+      "hourly_object_present": true,
+      "returned_variables": [
+        "european_aqi",
+        "pm2_5",
+        "pm10",
+        "nitrogen_dioxide",
+        "ozone",
+        "sulphur_dioxide"
+      ],
+      "units": {
+        "time": "iso8601",
+        "european_aqi": "EAQI",
+        "pm2_5": "μg/m³",
+        "pm10": "μg/m³",
+        "nitrogen_dioxide": "μg/m³",
+        "ozone": "μg/m³",
+        "sulphur_dioxide": "μg/m³"
+      },
+      "timestamp_count": 48,
+      "first_timestamp": "2023-01-01T00:00",
+      "last_timestamp": "2023-01-02T23:00",
+      "expected_first_timestamp": "2023-01-01T00:00",
+      "expected_last_timestamp": "2023-01-02T23:00",
+      "timestamps_cover_requested_dates": true,
+      "timestamps_chronological": true,
+      "timestamps_hourly": true,
+      "duplicate_timestamp_count": 0,
+      "missing_values_by_variable": {
+        "european_aqi": 0,
+        "pm2_5": 0,
+        "pm10": 0,
+        "nitrogen_dioxide": 0,
+        "ozone": 0,
+        "sulphur_dioxide": 0
+      },
+      "validation_errors": [],
+      "source_metadata": {
+        "latitude": 51.5,
+        "longitude": -0.10000038,
+        "generationtime_ms": 0.19931793212890625,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 16.0
+      }
+    }
+  ],
+  "report_path": "C:\\Users\\HP\\AgentWeather\\reports\\source_availability\\availability_20261109T091003_883822Z.json"
+}

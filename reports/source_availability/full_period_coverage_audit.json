@@ -1,0 +1,315 @@
+{
+  "project": {
+    "name": "AgentWeather",
+    "location": "London, United Kingdom",
+    "coordinates": {
+      "latitude": 51.5072,
+      "longitude": -0.1276
+    },
+    "historical_period": [
+      "2023-01-01",
+      "2025-12-31"
+    ],
+    "timezone_internal": "UTC",
+    "timezone_display": "Europe/London"
+  },
+  "audit_scope": {
+    "method": "Evidence-based coverage review using Steps 3A.1 through 3A.4; no full three-year download was performed.",
+    "scope_restriction": "This is a coverage investigation only and does not start a historical backfill or training pipeline."
+  },
+  "status_values": [
+    "Confirmed available",
+    "Partially confirmed",
+    "Unknown",
+    "Unavailable"
+  ],
+  "station_aurn_bloomsbury": {
+    "name": "London Bloomsbury",
+    "site_code": "CLL2",
+    "uk_air_id": "UKA00211",
+    "source_url": "https://uk-air.defra.gov.uk/networks/site-info?uka_id=UKA00211",
+    "flat_files_url": "https://uk-air.defra.gov.uk/data/flat_files?site_id=CLL2",
+    "evidence_summary": "Official station metadata lists the station and pollutants; official flat-file pages list annual CSVs for 2023, 2024, and 2025. Small-sample HTML retrieval for 2023-06-15, 2024-06-15, and 2025-06-15 confirms the route works for selected dates and shows verified values for most pollutants, but it does not prove complete 2023-2025 coverage.",
+    "pollutants": {
+      "PM2.5": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Partially confirmed",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown",
+        "coverage_by_year": {
+          "2023": "Official site files and sample export exist; small-sample values were complete and verified for 2023-06-15.",
+          "2024": "Official site files and sample export exist; small-sample values were complete and verified for 2024-06-15.",
+          "2025": "Official site files exist; small-sample values were complete and verified for 2025-06-15. Full-year completeness is unproven."
+        }
+      },
+      "PM10": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Partially confirmed",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown",
+        "coverage_by_year": {
+          "2023": "Official site files and sample export exist; small-sample values were complete and verified for 2023-06-15.",
+          "2024": "Official site files and sample export exist; small-sample values were complete and verified for 2024-06-15.",
+          "2025": "Official site files exist; small-sample values were complete and verified for 2025-06-15. Full-year completeness is unproven."
+        }
+      },
+      "NO2": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Partially confirmed",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown",
+        "coverage_by_year": {
+          "2023": "Official site files and sample export exist; values were complete and verified for 2023-06-15.",
+          "2024": "Official site files and sample export exist; values were complete and verified for 2024-06-15.",
+          "2025": "Official site files exist; values were complete and verified for 2025-06-15. Full-year completeness is unproven."
+        }
+      },
+      "O3": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Partially confirmed",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown",
+        "coverage_by_year": {
+          "2023": "Official site files and sample export exist; values were complete and verified for 2023-06-15.",
+          "2024": "Official site files and sample export exist; values were complete and verified for 2024-06-15.",
+          "2025": "Official site files exist; values were complete and verified for 2025-06-15. Full-year completeness is unproven."
+        }
+      },
+      "SO2": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Partially confirmed",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown",
+        "coverage_by_year": {
+          "2023": "Official site files and sample export exist; values were complete and verified for 2023-06-15.",
+          "2024": "Official site files and sample export exist; one missing value was observed in the sampled hour table for 2024-06-15.",
+          "2025": "Official site files exist; the sampled 2025-06-15 page returned 24 missing values and no verification flags. Full-year completeness remains unproven."
+        }
+      }
+    },
+    "overall_station_assessment": {
+      "source_availability": "Confirmed available",
+      "actual_data_completeness": "Partially confirmed",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "reason": "The official station metadata and annual flat-file listing confirm that the AURN site is served and that pollutant files exist for 2023-2025. The small samples show mostly verified hourly values, but they do not confirm full-year completeness or continuous ratification for every pollutant and every date."
+    }
+  },
+  "daily_daqi": {
+    "source_name": "Greater London DAQI",
+    "source_url": "https://uk-air.defra.gov.uk/data/DAQI-regional-data",
+    "source_availability": "Confirmed available",
+    "actual_data_completeness": "Partially confirmed",
+    "data_quality_ratification": "Unknown",
+    "approval_for_historical_backfill": "Unknown",
+    "coverage_by_year": {
+      "2023": "Official daily DAQI values were available for the same sample day; full-year daily completeness was not audited in this step.",
+      "2024": "Official daily DAQI values were available for the same sample day; full-year daily completeness was not audited in this step.",
+      "2025": "Official daily DAQI values were available for the same sample day; full-year daily completeness was not audited in this step."
+    },
+    "notes": [
+      "The DAQI metric is regional and daily, not a station-level hourly AQI target.",
+      "It is a distinct official index and must not be conflated with European AQI or hourly pollutant concentrations.",
+      "The project has evidence for sample dates only, not a full 2023-2025 daily coverage audit."
+    ]
+  },
+  "era5_weather": {
+    "source_name": "Open-Meteo Historical Weather API / ERA5",
+    "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "source_availability": "Confirmed available",
+    "actual_data_completeness": "Unknown",
+    "data_quality_ratification": "Partially confirmed",
+    "approval_for_historical_backfill": "Unknown",
+    "variables": {
+      "temperature_2m": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Unknown",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown"
+      },
+      "precipitation": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Unknown",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown"
+      },
+      "relative_humidity_2m": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Unknown",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown"
+      },
+      "wind_speed_10m": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Unknown",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown"
+      },
+      "wind_direction_10m": {
+        "source_availability": "Confirmed available",
+        "actual_data_completeness": "Unknown",
+        "data_quality_ratification": "Partially confirmed",
+        "approval_for_historical_backfill": "Unknown"
+      }
+    },
+    "notes": [
+      "The official documentation confirms ERA5 historical weather is a documented source for these variables at the project location; prior historical samples confirm the route is operational for representative dates.",
+      "The remaining uncertainty is full-period completeness and QA across 2023-2025, not basic source availability.",
+      "ERA5 is a reanalysis product rather than station observation data, so it is not rated as a ratified measurement series."
+    ]
+  },
+  "uv_index": {
+    "source_name": "UV source audit",
+    "source_availability": "Partially confirmed",
+    "actual_data_completeness": "Unknown",
+    "data_quality_ratification": "Unknown",
+    "approval_for_historical_backfill": "Unavailable",
+    "source_types": {
+      "observed_uv_measurements": {
+        "status": "Unavailable",
+        "evidence": "The Reading UV observation is a non-London station at a different location and was not confirmed as a London-local source for the project."
+      },
+      "reanalysis_uv_estimates": {
+        "status": "Unknown",
+        "evidence": "No validated London-local reanalysis source was confirmed as part of this audit."
+      },
+      "archived_weather_forecast_uv": {
+        "status": "Partially confirmed",
+        "evidence": "Some archived forecast requests returned non-null values on sample dates, but this is still forecast data and not a validated historical observation or reanalysis series."
+      }
+    },
+    "overall_assessment": "No suitable London-local historical UV target is confirmed for full-period use. Archived weather-forecast UV remains distinct from observed or reanalysis UV and should not be treated as ground truth."
+  },
+  "rain_probability": {
+    "source_name": "Precipitation-event probability target",
+    "source_availability": "Partially confirmed",
+    "actual_data_completeness": "Unknown",
+    "data_quality_ratification": "Unknown",
+    "approval_for_historical_backfill": "Unknown",
+    "candidate_event_definitions": [
+      {
+        "label": "precipitation > 0 mm",
+        "status": "Partially confirmed",
+        "notes": "Simple rain/no-rain event with very low threshold; more sensitive to trace precipitation and can inflate event counts."
+      },
+      {
+        "label": "precipitation > 0.1 mm",
+        "status": "Partially confirmed",
+        "notes": "Less sensitive to trace moisture and often a more stable rain-occurrence threshold, but it still depends on the chosen aggregation interval and any rounding in the source data."
+      }
+    ],
+    "notes": [
+      "Archived forecast precipitation probability is not treated as observed rainfall truth.",
+      "The suitable path is to define a rain-occurrence target from historical precipitation amounts, using a documented threshold and aggregation interval, and to label it explicitly as a derived event target rather than a forecast-probability value."
+    ]
+  },
+  "eight_target_summary": [
+    {
+      "target": "AQI",
+      "source_availability": "Partially confirmed",
+      "actual_data_completeness": "Partially confirmed",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "London Bloomsbury hourly AURN pollutant observations",
+        "Greater London daily DAQI as a separate regional target"
+      ],
+      "note": "No single verified full-period hourly AQI target is yet approved; DAQI is regional and daily, not hourly station-level AQI."
+    },
+    {
+      "target": "Temperature",
+      "source_availability": "Confirmed available",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "ERA5 historical weather API"
+      ],
+      "note": "Reanalysis source is available and documented, but full period completeness remains unverified."
+    },
+    {
+      "target": "Precipitation amount",
+      "source_availability": "Confirmed available",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "ERA5 historical weather API"
+      ],
+      "note": "Amount is distinct from forecasting probability and must remain labelled as precipitation amount, not rain probability."
+    },
+    {
+      "target": "Rain probability",
+      "source_availability": "Partially confirmed",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Unknown",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "Derived event target from historical precipitation amount",
+        "Not from archived forecast probability"
+      ],
+      "note": "Archived forecast probability values were missing or unusable on sample dates and cannot be used as observed ground truth."
+    },
+    {
+      "target": "Humidity",
+      "source_availability": "Confirmed available",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "ERA5 historical weather API"
+      ],
+      "note": "Historically documented and operational, but full-range completeness remains unverified."
+    },
+    {
+      "target": "UV Index",
+      "source_availability": "Partially confirmed",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Unknown",
+      "approval_for_historical_backfill": "Unavailable",
+      "source_candidates": [
+        "Reading UV observation (not London-local)",
+        "Archived forecast UV (not observed/reanalysis)",
+        "No confirmed London-local historical source"
+      ],
+      "note": "Keep forecast UV and observation UV separate. No London-specific confirmed historical series is approved."
+    },
+    {
+      "target": "Wind speed",
+      "source_availability": "Confirmed available",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "ERA5 historical weather API"
+      ],
+      "note": "Documented and operational, but full-range completeness remains unverified."
+    },
+    {
+      "target": "Wind direction",
+      "source_availability": "Confirmed available",
+      "actual_data_completeness": "Unknown",
+      "data_quality_ratification": "Partially confirmed",
+      "approval_for_historical_backfill": "Unknown",
+      "source_candidates": [
+        "ERA5 historical weather API"
+      ],
+      "note": "Documented and operational, but full-range completeness remains unverified and circular evaluation remains relevant."
+    }
+  ],
+  "controlled_backfill_recommendation": {
+    "overall_status": "No target is ready for a full controlled backfill on the current evidence.",
+    "ready_sources": [],
+    "candidate_sources_for_limited_qa": [
+      "ERA5 weather variables (temperature, precipitation amount, humidity, wind speed and direction)",
+      "AURN London Bloomsbury hourly pollutant records for selected pollutants after explicit completeness/ratification checks"
+    ],
+    "not_ready": [
+      "AQI hourly target",
+      "Regional DAQI as a full three-year target without a separate official methodology approval",
+      "UV Index historical target",
+      "Rain probability from archived forecast values"
+    ],
+    "next_step": "If a limited pilot is desired, keep it to one variable at a time and require explicit coverage checks, full-year completion checks, and ratification or quality-flag review before any backfill is approved."
+  }
+}

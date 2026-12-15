@@ -1,0 +1,224 @@
+{
+  "project": {
+    "name": "AgentWeather",
+    "location": "London, United Kingdom",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "timezone_internal": "UTC",
+    "timezone_display": "Europe/London"
+  },
+  "validation_period": {
+    "start_date": "2023-01-01",
+    "end_date": "2025-12-31",
+    "expected_rows": 26304,
+    "retrieval_mode": "yearly requests with models=era5 and a shared hourly variable list",
+    "dataset_path": "C:\\Users\\HP\\AgentWeather\\data\\validation\\era5_full_period\\era5_full_period_hourly.csv",
+    "provenance": "Open-Meteo Historical Weather API, ERA5 reanalysis, not direct station observations"
+  },
+  "api_availability": {
+    "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+    "status": "available",
+    "model": "era5",
+    "request_parameters": {
+      "latitude": 51.5072,
+      "longitude": -0.1276,
+      "models": "era5",
+      "timezone": "UTC",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm",
+      "wind_speed_unit": "kmh",
+      "variables": [
+        "temperature_2m",
+        "precipitation",
+        "relative_humidity_2m",
+        "wind_speed_10m",
+        "wind_direction_10m"
+      ],
+      "years": [
+        "2023",
+        "2024",
+        "2025"
+      ]
+    },
+    "retrieval_time_utc": "2026-11-09T11:09:23.100692+00:00"
+  },
+  "summary": {
+    "years": [
+      {
+        "year": "2023",
+        "expected_rows": 8760,
+        "actual_rows": 8760,
+        "missing_timestamp_count": 0,
+        "duplicate_timestamps": [],
+        "missing_timestamps": [],
+        "first_timestamp": "2023-01-01T00:00:00+00:00",
+        "last_timestamp": "2023-12-31T23:00:00+00:00",
+        "timestamp_continuity": true,
+        "variables": {
+          "temperature_2m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": -4.0,
+            "max": 30.9
+          },
+          "precipitation": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 0.0,
+            "max": 5.1
+          },
+          "relative_humidity_2m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 33.0,
+            "max": 100.0
+          },
+          "wind_speed_10m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 0.4,
+            "max": 42.8
+          },
+          "wind_direction_10m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 1.0,
+            "max": 360.0
+          }
+        }
+      },
+      {
+        "year": "2024",
+        "expected_rows": 8784,
+        "actual_rows": 8784,
+        "missing_timestamp_count": 0,
+        "duplicate_timestamps": [],
+        "missing_timestamps": [],
+        "first_timestamp": "2024-01-01T00:00:00+00:00",
+        "last_timestamp": "2024-12-31T23:00:00+00:00",
+        "timestamp_continuity": true,
+        "variables": {
+          "temperature_2m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": -4.7,
+            "max": 30.0
+          },
+          "precipitation": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 0.0,
+            "max": 4.2
+          },
+          "relative_humidity_2m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 37.0,
+            "max": 100.0
+          },
+          "wind_speed_10m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 0.4,
+            "max": 48.8
+          },
+          "wind_direction_10m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 1.0,
+            "max": 360.0
+          }
+        }
+      },
+      {
+        "year": "2025",
+        "expected_rows": 8760,
+        "actual_rows": 8760,
+        "missing_timestamp_count": 0,
+        "duplicate_timestamps": [],
+        "missing_timestamps": [],
+        "first_timestamp": "2025-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-12-31T23:00:00+00:00",
+        "timestamp_continuity": true,
+        "variables": {
+          "temperature_2m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": -4.0,
+            "max": 32.3
+          },
+          "precipitation": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 0.0,
+            "max": 6.9
+          },
+          "relative_humidity_2m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 30.0,
+            "max": 100.0
+          },
+          "wind_speed_10m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 0.2,
+            "max": 42.8
+          },
+          "wind_direction_10m": {
+            "missing_values": 0,
+            "non_finite_values": 0,
+            "min": 1.0,
+            "max": 360.0
+          }
+        }
+      }
+    ],
+    "expected_total_rows": 26304,
+    "actual_total_rows": 26304,
+    "total_missing_timestamps": 0,
+    "duplicate_timestamps_total": 0,
+    "expected_total_vs_actual": {
+      "expected": 26304,
+      "actual": 26304,
+      "difference": 0
+    }
+  },
+  "per_variable_summary": {
+    "temperature_2m": {
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "min": -4.7,
+      "max": 32.3
+    },
+    "precipitation": {
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "min": 0.0,
+      "max": 6.9
+    },
+    "relative_humidity_2m": {
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "min": 30.0,
+      "max": 100.0
+    },
+    "wind_speed_10m": {
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "min": 0.2,
+      "max": 48.8
+    },
+    "wind_direction_10m": {
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "min": 1.0,
+      "max": 360.0
+    }
+  },
+  "limitations": [
+    "This validation covers the full period requested but does not imply that the source is approved for production backfill.",
+    "The source is ERA5 reanalysis, not direct station observations.",
+    "The dataset is validated for temporal completeness and basic numeric integrity only; downstream forecasting decisions remain separate."
+  ]
+}
