@@ -2,6 +2,12 @@
 __pycache__/
 *.py[cod]
 *.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+*.tmp
+*.part
+python.txt
 
 # Virtual environment
 .venv/
