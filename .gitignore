@@ -7,7 +7,6 @@ __pycache__/
 htmlcov/
 *.tmp
 *.part
-python.txt
 
 # Virtual environment
 .venv/
