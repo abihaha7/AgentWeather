@@ -1,0 +1,5 @@
+# Unified AgentWeather Hopsworks training environment.
+# Includes Feature Store, Model Registry, classical/statistical models and LSTM.
+hopsworks[python]==5.2.5
+tensorflow==2.22.0
+keras==3.16.0
