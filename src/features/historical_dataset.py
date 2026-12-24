@@ -57,6 +57,22 @@ def validate_hourly_timeline(frame: pd.DataFrame) -> None:
         raise ValueError("ERA5 timeline is not the complete 2023-2025 hourly UTC timeline")
 
 
+def merge_uv_reference(frame: pd.DataFrame, path: Path) -> pd.DataFrame:
+    uv = pd.read_csv(path)
+    if set(uv.columns) != {"timestamp_utc", "uv_index"}:
+        raise ValueError("Unexpected NASA UV snapshot columns")
+    uv["timestamp_utc"] = pd.to_datetime(uv["timestamp_utc"], utc=True, errors="raise")
+    validate_hourly_timeline(uv)
+    values = pd.to_numeric(uv["uv_index"], errors="raise")
+    if ((values.notna()) & ((~np.isfinite(values)) | (values < 0))).any():
+        raise ValueError("NASA UV snapshot contains invalid UV Index values")
+    if not pd.DatetimeIndex(frame["timestamp_utc"]).equals(pd.DatetimeIndex(uv["timestamp_utc"])):
+        raise ValueError("NASA UV and historical timestamps do not match")
+    result = frame.copy()
+    result["uv_index"] = values.to_numpy()
+    return result
+
+
 def merge_cams_official_cell(
     frame: pd.DataFrame,
     cams_root: Path,
@@ -64,9 +80,6 @@ def merge_cams_official_cell(
     import tempfile
     import zipfile
     import shutil
-
-    import h5py
-    import xarray as xr
 
     result = frame.copy()
     for output_name, variable in CAMS_VARIABLES.values():
@@ -107,7 +120,7 @@ def merge_cams_official_cell(
                             extracted = Path(temp_dir) / Path(member).name
                             with zipped.open(member) as source:
                                 with extracted.open("wb") as destination:
-                                    shutil.copyfileobj(source, destination)
+                                    shutil.copyfileobj(source, destination, length=256 * 1024)
                             month_values = _extract_month(
                                 extracted,
                                 archive,
@@ -121,10 +134,9 @@ def merge_cams_official_cell(
                     )
 
                 times, values = month_values
-                for timestamp, value in zip(times, values):
-                    position = result.index[result["timestamp_utc"].eq(timestamp)]
-                    if len(position):
-                        result.loc[position[0], output_name] = value
+                positions = pd.Index(result["timestamp_utc"]).get_indexer(times)
+                matched = positions >= 0
+                result.loc[result.index[positions[matched]], output_name] = values[matched]
 
     for output_name, _ in CAMS_VARIABLES.values():
         missing_2025 = result.loc[result["timestamp_utc"].dt.year == 2025, output_name]
@@ -164,6 +176,7 @@ def _extract_month(
 
 def add_features_and_targets(frame: pd.DataFrame) -> pd.DataFrame:
     result = frame.copy()
+    uv_reference = result.pop("uv_index") if "uv_index" in result else None
 
     result["timestamp_london"] = result["timestamp_utc"].dt.tz_convert("Europe/London")
     result["location_id"] = "London"
@@ -232,11 +245,19 @@ def add_features_and_targets(frame: pd.DataFrame) -> pd.DataFrame:
     result["wind_direction_sin"] = np.sin(radians)
     result["wind_direction_cos"] = np.cos(radians)
 
-    result["uv_index"] = np.nan
-    result["uv_source_status"] = "unavailable_pending_approved_historical_source"
-    result["target_uv_index_t24"] = np.nan
+    if uv_reference is None:
+        result["uv_index"] = np.nan
+        result["uv_source_status"] = "unavailable_pending_approved_historical_source"
+    else:
+        result["uv_index"] = uv_reference
+        result["uv_source_status"] = "nasa_power_retrospective_reference_only"
+    result["target_uv_index_t24"] = result["uv_index"].shift(-24)
 
-    result = calculate_hourly_aqi(result)
+    aqi_inputs = ["timestamp_utc", *(column for column, _ in CAMS_VARIABLES.values())]
+    aqi = calculate_hourly_aqi(result[aqi_inputs])
+    for column in aqi.columns:
+        if column != "timestamp_utc":
+            result[column] = aqi[column]
 
     result["target_temperature_t24_c"] = result["era5_temperature_2m_c"].shift(-24)
     result["target_precipitation_t24_mm"] = result["era5_precipitation_mm"].shift(-24)
