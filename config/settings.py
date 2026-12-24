@@ -14,6 +14,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
+PROVENANCE_DIR = PROCESSED_DATA_DIR / "open_meteo_provenance_v1"
 BACKFILL_DATA_DIR = DATA_DIR / "backfill"
 LOG_DIR = PROJECT_ROOT / "logs"
 THRESHOLDS_FILE = PROJECT_ROOT / "config" / "thresholds.yaml"
@@ -65,11 +66,17 @@ WEATHER_VARIABLES = (
 )
 AIR_QUALITY_VARIABLES = (
     "european_aqi",
+    "us_aqi",
     "pm2_5",
     "pm10",
     "nitrogen_dioxide",
     "ozone",
     "sulphur_dioxide",
+    "carbon_monoxide",
+    "carbon_dioxide",
+    "ammonia",
+    "methane",
+    "dust",
 )
 
 SNAPSHOT_FILE = PROCESSED_DATA_DIR / f"{CITY_SLUG}_hourly_snapshots.csv"
