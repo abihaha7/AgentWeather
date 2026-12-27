@@ -1,0 +1,81 @@
+
+name: AgentWeather Hourly Live Ingestion
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentweather-hourly-live-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    name: Fetch and persist live forecasts
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "hopsworks[python]==5.2.5"
+
+      - name: Configure Hopsworks credentials
+        env:
+          HOPSWORKS_HOST: ${{ secrets.HOPSWORKS_HOST }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+        run: |
+          if [[ -z "$HOPSWORKS_HOST" || -z "$HOPSWORKS_PROJECT" || -z "$HOPSWORKS_API_KEY" ]]; then
+            echo "Required Hopsworks GitHub Secrets are missing."
+            exit 1
+          fi
+
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          config = Path.home() / ".hops.toml"
+
+          values = {
+              "host": os.environ["HOPSWORKS_HOST"],
+              "project": os.environ["HOPSWORKS_PROJECT"],
+              "api_key": os.environ["HOPSWORKS_API_KEY"],
+          }
+
+          content = "[default]\n" + "".join(
+              f"{key} = {json.dumps(value)}\n"
+              for key, value in values.items()
+          )
+
+          config.write_text(content, encoding="utf-8")
+          config.chmod(0o600)
+
+          print("Hopsworks credentials configured securely.")
+          PY
+
+      - name: Run hourly live ingestion
+        env:
+          CITY_NAME: London
+          COUNTRY: United Kingdom
+          LATITUDE: "51.5072"
+          LONGITUDE: "-0.1276"
+        run: |
+          python -m scripts.run_live_hopsworks_ingestion --write
