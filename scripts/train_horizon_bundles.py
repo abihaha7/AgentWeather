@@ -192,14 +192,9 @@ def _validate_hopsworks_frames(frames: Any) -> TrainingSources:
             raise ValueError(f"Hopsworks {name} timestamps must be unique.")
         if not original.is_monotonic_increasing:
             raise ValueError(f"Hopsworks {name} timestamps must be ordered.")
-        if not original.equals(
-            pd.date_range(
-                original[0],
-                periods=len(original),
-                freq="h",
-                tz="UTC",
-            )
-        ):
+        if len(original) > 1 and not (
+            original[1:] - original[:-1] == pd.Timedelta(hours=1)
+        ).all():
             raise ValueError(
                 f"Hopsworks {name} timestamps must be continuous hourly."
             )

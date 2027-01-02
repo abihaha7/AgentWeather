@@ -73,6 +73,18 @@ class HistoricalQATests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     inspect_era5_targets(bad)
 
+    def test_microsecond_utc_timestamps_are_valid(self) -> None:
+        frame = self.frame.copy()
+        frame["timestamp_utc"] = frame["timestamp_utc"].dt.as_unit("us")
+
+        inspect_era5_targets(frame)
+
+    def test_missing_hour_fails_continuity_validation(self) -> None:
+        frame = self.frame.drop(index=10).reset_index(drop=True)
+
+        with self.assertRaisesRegex(ValueError, "ordered and continuous hourly"):
+            inspect_era5_targets(frame)
+
     def test_invalid_source_target_and_incorrect_alignment_fail(self) -> None:
         for column, value in (
             ("era5_precipitation_mm", -1.0),

@@ -170,7 +170,11 @@ def inspect_era5_targets(frame: pd.DataFrame) -> HistoricalQA:
     times = pd.DatetimeIndex([pd.Timestamp(value).tz_convert("UTC") for value in data["timestamp_utc"]])
     if times.has_duplicates:
         raise ValueError("Historical timestamps contain duplicates")
-    if not times.equals(pd.date_range(times[0], periods=len(times), freq="h")):
+    if not times.is_monotonic_increasing:
+        raise ValueError("Historical timestamps must be ordered and continuous hourly")
+    if len(times) > 1 and not (
+        times[1:] - times[:-1] == pd.Timedelta(hours=1)
+    ).all():
         raise ValueError("Historical timestamps must be ordered and continuous hourly")
     if times[0] < _TRAIN_START or times[-1] >= _RESERVED_END:
         raise ValueError("Historical timestamps must be within 2023 through 2025")

@@ -269,6 +269,44 @@ def test_export_rejects_invalid_timestamps(
         )
 
 
+def test_external_export_accepts_microsecond_timestamps_after_pickle(
+    tmp_path,
+    sources,
+):
+    frames = _frames(sources)
+    for frame in frames.values():
+        frame["timestamp_utc"] = (
+            frame["timestamp_utc"].dt.as_unit("us")
+        )
+
+    loaded = trainer._load_hopsworks_export(
+        _write_export(tmp_path, frames)
+    )
+
+    for name in ("weather", "aqi", "uv"):
+        values = getattr(loaded, name)["timestamp_utc"]
+        timestamps = pd.DatetimeIndex(values)
+        assert str(values.dtype) == "datetime64[us, UTC]"
+        assert timestamps.is_unique
+        assert timestamps.is_monotonic_increasing
+        assert (
+            timestamps[1:] - timestamps[:-1]
+            == pd.Timedelta(hours=1)
+        ).all()
+
+
+def test_external_export_rejects_missing_hour(tmp_path, sources):
+    frames = _frames(sources)
+    frames["weather"] = frames["weather"].drop(index=100).reset_index(
+        drop=True
+    )
+
+    with pytest.raises(ValueError, match="continuous hourly"):
+        trainer._load_hopsworks_export(
+            _write_export(tmp_path, frames)
+        )
+
+
 @pytest.mark.parametrize(
     ("validator_name", "source_name"),
     [
