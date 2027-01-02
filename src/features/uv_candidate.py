@@ -7,6 +7,7 @@ from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
+from src.features.training_split_policy import FIXED_2023_2024_V1
 
 from src.features.forecast_feature_policy import prepare_forecast_features
 
@@ -14,11 +15,11 @@ from src.features.forecast_feature_policy import prepare_forecast_features
 UV_METHOD_VERSION = "nasa-power-syn1deg-hourly-uv-index-v1"
 UV_SOURCE_COLUMN = "nasa_power_uv_index"
 UV_TARGETS = tuple(f"target_uv_index_t{lead:02d}" for lead in range(1, 25))
-_PERIOD_START = pd.Timestamp("2023-01-01T00:00:00Z")
-_PERIOD_END = pd.Timestamp("2025-01-01T00:00:00Z")
-_TRAIN_END = pd.Timestamp("2023-12-31T00:00:00Z")
-_VALIDATION_START = pd.Timestamp("2024-01-01T00:00:00Z")
-_VALIDATION_END = pd.Timestamp("2024-12-31T00:00:00Z")
+_PERIOD_START = FIXED_2023_2024_V1.training_start_utc
+_PERIOD_END = FIXED_2023_2024_V1.target_end_utc
+_TRAIN_END = FIXED_2023_2024_V1.embargo_start_utc
+_VALIDATION_START = FIXED_2023_2024_V1.validation_start_utc
+_VALIDATION_END = FIXED_2023_2024_V1.target_end_utc
 _EXPECTED_MISSING = {
     pd.Timestamp("2023-12-12T13:00:00Z"),
     pd.Timestamp("2024-12-01T12:00:00Z"),

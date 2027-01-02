@@ -3,3 +3,6 @@
 hopsworks[python]==5.2.5
 tensorflow==2.22.0
 keras==3.16.0
+scikit-learn==1.7.2
+statsmodels==0.14.5
+pyarrow==26.0.1

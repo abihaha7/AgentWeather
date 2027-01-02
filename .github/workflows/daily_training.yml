@@ -1,0 +1,169 @@
+name: AgentWeather Daily Training
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentweather-daily-training
+  cancel-in-progress: false
+
+jobs:
+  prepare-sources:
+    name: Export Hopsworks training sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-hopsworks.txt
+
+      - name: Install pinned training dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-hopsworks.txt
+
+      - name: Configure Hopsworks credentials
+        env:
+          HOPSWORKS_HOST: ${{ secrets.HOPSWORKS_HOST }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          names = ("HOPSWORKS_HOST", "HOPSWORKS_PROJECT", "HOPSWORKS_API_KEY")
+          values = {name: os.environ.get(name, "") for name in names}
+          if not all(values.values()):
+              raise SystemExit("Required Hopsworks secrets are missing.")
+
+          config = Path.home() / ".hops.toml"
+          config.write_text(
+              "[default]\n"
+              + "".join(
+                  f"{key} = {json.dumps(value)}\n"
+                  for key, value in {
+                      "host": values["HOPSWORKS_HOST"],
+                      "project": values["HOPSWORKS_PROJECT"],
+                      "api_key": values["HOPSWORKS_API_KEY"],
+                  }.items()
+              ),
+              encoding="utf-8",
+          )
+          config.chmod(0o600)
+          print("Hopsworks credentials configured securely.")
+          PY
+
+      - name: Export validated Hopsworks training sources
+        run: |
+          mkdir -p prepared-sources
+          python -m scripts.export_hopsworks_training_sources \
+            prepared-sources/hopsworks_sources.pkl
+
+      - name: Create export checksum manifest
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          export = Path("prepared-sources/hopsworks_sources.pkl")
+          if not export.is_file() or export.stat().st_size == 0:
+              raise SystemExit("Hopsworks export is missing or empty.")
+
+          manifest = export.with_name(export.name + ".manifest.json")
+          manifest.write_text(
+              json.dumps(
+                  {"sha256": hashlib.sha256(export.read_bytes()).hexdigest()},
+                  sort_keys=True,
+              )
+              + "\n",
+              encoding="utf-8",
+          )
+          print(f"Created checksum manifest: {manifest}")
+          PY
+
+      - name: Upload validated training sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentweather-hopsworks-training-sources
+          path: |
+            prepared-sources/hopsworks_sources.pkl
+            prepared-sources/hopsworks_sources.pkl.manifest.json
+          if-no-files-found: error
+          retention-days: 7
+
+  train:
+    name: Train ${{ matrix.metric }}
+    needs: prepare-sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        metric:
+          - aqi
+          - temperature
+          - precipitation
+          - rain_probability
+          - humidity
+          - uv_index
+          - wind_speed
+          - wind_direction
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-hopsworks.txt
+
+      - name: Install pinned training dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-hopsworks.txt
+
+      - name: Download prepared training sources
+        uses: actions/download-artifact@v4
+        with:
+          name: agentweather-hopsworks-training-sources
+          path: prepared-sources
+
+      - name: Train and evaluate all 24 horizons
+        id: training
+        run: |
+          python -m scripts.train_horizon_bundles \
+            --metric "${{ matrix.metric }}" \
+            --source hopsworks \
+            --hopsworks-export-path "prepared-sources/hopsworks_sources.pkl" \
+            --execute \
+            --report-dir "reports/daily-training/${{ matrix.metric }}"
+
+      - name: Upload metric reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-training-${{ matrix.metric }}
+          path: reports/daily-training/${{ matrix.metric }}/
+          if-no-files-found: warn
+          retention-days: 14

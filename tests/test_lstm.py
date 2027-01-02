@@ -3,17 +3,26 @@
 
 from __future__ import annotations
 
+import sys
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from sklearn.preprocessing import StandardScaler
 
+import src.models.deep_learning.lstm as lstm_module
 from src.features.forecast_feature_policy import (
     FEATURE_POLICIES,
     prepare_forecast_features,
 )
-from src.features.training_adapter import TARGET_SPECS
+from src.features.training_adapter import (
+    MetricTrainingData,
+    SplitCounts,
+    TARGET_SPECS,
+    TrainingBatch,
+)
 from src.models.artifacts import (
     load_model_artifact,
     save_model_artifact,
@@ -28,15 +37,12 @@ class FakeKerasModel:
     """Small deterministic stand-in for a fitted Keras model."""
 
     def __init__(self, predictions: np.ndarray) -> None:
-        # Store deterministic predictions for the requested test rows.
         self.predictions = np.asarray(predictions, dtype=float)
         self.received_sequences = None
 
     def predict(self, sequences, verbose=0):
-        # Record the exact sequences passed to the model.
         self.received_sequences = np.asarray(sequences).copy()
 
-        # Return one prediction per requested sequence.
         if len(self.predictions) != len(sequences):
             raise ValueError("Fake prediction count does not match input.")
 
@@ -84,12 +90,12 @@ def make_feature_frame(
 def make_wrapper(
     metric: str,
     predictions: np.ndarray,
+    target_scaler: StandardScaler | None = None,
 ) -> LSTMForecastModel:
     """Build a serializable wrapper around a fake Keras model."""
 
     feature_names = tuple(FEATURE_POLICIES[metric])
 
-    # Fit the scaler using synthetic calendar features.
     timestamps = make_timestamps(
         "2024-01-01 00:00:00",
         72,
@@ -117,13 +123,13 @@ def make_wrapper(
                 "aqi": "target_aqi_estimate_t24",
             }[metric]
         ],
+        target_scaler=target_scaler,
     )
 
 
 def test_make_sequences_builds_consecutive_hourly_windows():
     """Every sequence must contain the requested consecutive hours."""
 
-    # Create 30 hourly rows with two distinguishable features.
     timestamps = make_timestamps(
         "2024-01-01 00:00:00",
         30,
@@ -138,7 +144,6 @@ def test_make_sequences_builds_consecutive_hourly_windows():
 
     targets = timestamps[[23, 25, 29]]
 
-    # Build one 24-hour sequence for each requested target.
     sequences = _make_sequences(
         values,
         timestamps,
@@ -148,7 +153,6 @@ def test_make_sequences_builds_consecutive_hourly_windows():
 
     assert sequences.shape == (3, 24, 2)
 
-    # Confirm each sequence ends at its requested target position.
     np.testing.assert_array_equal(
         sequences[0, :, 0],
         np.arange(0, 24),
@@ -211,13 +215,11 @@ def test_make_sequences_rejects_target_missing_from_grid():
 def test_predict_with_context_handles_missing_target_hours():
     """Missing target timestamps must not break continuous input windows."""
 
-    # Create a wrapper with two deterministic UV predictions.
     wrapper = make_wrapper(
         "uv",
         np.array([[1.5], [2.5]]),
     )
 
-    # Request two predictions separated by a missing target hour.
     requested_times = make_timestamps(
         "2024-06-01 00:00:00",
         3,
@@ -228,7 +230,6 @@ def test_predict_with_context_handles_missing_target_hours():
         requested_times,
     )
 
-    # Supply exactly 23 consecutive preceding context hours.
     context_times = pd.date_range(
         end=requested_times[0] - pd.Timedelta(hours=1),
         periods=23,
@@ -250,7 +251,6 @@ def test_predict_with_context_handles_missing_target_hours():
         [1.5, 2.5],
     )
 
-    # The model receives two complete 24-hour sequences.
     assert wrapper.keras_model.received_sequences.shape == (
         2,
         24,
@@ -276,7 +276,6 @@ def test_predict_with_context_rejects_invalid_context():
         requested_times,
     )
 
-    # This context ends two hours before the requested timestamp.
     invalid_context_times = pd.date_range(
         end=requested_times[0] - pd.Timedelta(hours=2),
         periods=23,
@@ -301,9 +300,11 @@ def test_direct_prediction_rejects_invalid_origin_timestamps(interface, problem)
     wrapper = make_wrapper("uv", np.array([[1.0]]))
     timestamps = make_timestamps("2024-06-01", 24)
     frame = make_feature_frame("uv", timestamps)
+
     if interface == "predict_with_context":
         context = frame.iloc[:-1][["timestamp_utc"]].copy()
         frame = frame.iloc[[-1]].copy()
+
     if problem == "naive":
         frame["timestamp_utc"] = frame["timestamp_utc"].dt.tz_localize(None)
     elif problem == "non_hourly":
@@ -324,6 +325,7 @@ def test_direct_prediction_rejects_invalid_context_timestamps(problem):
     timestamps = make_timestamps("2024-06-01", 24)
     frame = make_feature_frame("uv", timestamps[-1:])
     context = pd.DataFrame({"timestamp_utc": timestamps[:-1]})
+
     if problem == "naive":
         context["timestamp_utc"] = context["timestamp_utc"].dt.tz_localize(None)
     elif problem == "non_hourly":
@@ -332,6 +334,7 @@ def test_direct_prediction_rejects_invalid_context_timestamps(problem):
         context.loc[1, "timestamp_utc"] = context.loc[0, "timestamp_utc"]
     else:
         context = context.iloc[::-1].reset_index(drop=True)
+
     with pytest.raises(ValueError):
         wrapper.predict_with_context(frame, context)
 
@@ -340,10 +343,16 @@ def test_direct_prediction_accepts_valid_utc_hourly_sequence_and_context():
     wrapper = make_wrapper("uv", np.array([[1.5]]))
     timestamps = make_timestamps("2024-06-01", 24)
     frame = make_feature_frame("uv", timestamps)
-    np.testing.assert_array_equal(wrapper.predict(frame), [1.5])
+
+    np.testing.assert_array_equal(
+        wrapper.predict(frame),
+        [1.5],
+    )
+
     np.testing.assert_array_equal(
         wrapper.predict_with_context(
-            frame.iloc[[-1]], frame.iloc[:-1][["timestamp_utc"]],
+            frame.iloc[[-1]],
+            frame.iloc[:-1][["timestamp_utc"]],
         ),
         [1.5],
     )
@@ -362,7 +371,6 @@ def test_predict_rejects_non_continuous_hourly_input():
         25,
     )
 
-    # Remove one hour to create a gap in the input timeline.
     timestamps = timestamps.delete(12)
 
     frame = make_feature_frame(
@@ -392,7 +400,6 @@ def test_predict_rejects_calendar_feature_mismatch():
         timestamps,
     )
 
-    # Deliberately corrupt one approved calendar feature.
     frame.loc[0, wrapper.feature_names[0]] += 1
 
     with pytest.raises(ValueError, match="does not match its UTC timestamp"):
@@ -431,6 +438,7 @@ def test_bounded_lstm_regression_rejects_nonfinite_before_clipping(value):
         tuple(FEATURE_POLICIES["weather"]),
         TARGET_SPECS["target_humidity_t24_pct"],
     )
+
     with pytest.raises(ValueError, match="predictions must be finite"):
         wrapper._postprocess(np.asarray([[value]]))
 
@@ -493,13 +501,52 @@ def test_regression_predictions_respect_target_bounds():
     )
 
 
-def test_lstm_wrapper_round_trips_through_project_artifact_format(tmp_path):
-    """The complete wrapper must survive the standard artifact format."""
+def test_uv_target_scaler_inverse_transforms_predictions():
+    """Scaled UV predictions must be returned in original UV Index units."""
 
-    # Build a fitted-style wrapper with deterministic predictions.
+    target_scaler = StandardScaler()
+    target_scaler.fit(
+        np.array([[10.0], [20.0], [30.0]])
+    )
+
+    wrapper = make_wrapper(
+        "uv",
+        np.array([[-1.0], [1.0]]),
+        target_scaler=target_scaler,
+    )
+
+    scaled_predictions = np.array(
+        [[-1.0], [1.0]]
+    )
+
+    predictions = wrapper._postprocess(
+        scaled_predictions
+    )
+
+    expected = target_scaler.inverse_transform(
+        scaled_predictions
+    ).ravel()
+
+    np.testing.assert_allclose(
+        predictions,
+        expected,
+    )
+
+    assert np.all(predictions >= 0.0)
+
+
+def test_lstm_wrapper_round_trips_through_project_artifact_format(tmp_path):
+    """The complete wrapper and target scaler must survive artifact serialization."""
+
+    target_scaler = StandardScaler()
+    target_scaler.fit(
+        np.array([[10.0], [20.0], [30.0]])
+    )
+
     wrapper = make_wrapper(
         "uv",
         np.array([[1.0], [2.0]]),
+        target_scaler=target_scaler,
     )
 
     metadata = {
@@ -510,25 +557,210 @@ def test_lstm_wrapper_round_trips_through_project_artifact_format(tmp_path):
 
     artifact_dir = tmp_path / "lstm_artifact"
 
-    # Save using the same artifact API as the production pipeline.
     save_model_artifact(
         wrapper,
         artifact_dir,
         metadata,
     )
 
-    # Reload the model and manifest through the production loader.
     loaded, loaded_metadata = load_model_artifact(
         artifact_dir
     )
 
     assert isinstance(loaded, LSTMForecastModel)
     assert isinstance(loaded.scaler, StandardScaler)
+    assert isinstance(loaded.target_scaler, StandardScaler)
     assert isinstance(loaded.keras_model, FakeKerasModel)
     assert loaded_metadata == metadata
 
-    # Verify prediction equivalence after serialization.
+    np.testing.assert_allclose(
+        loaded.target_scaler.mean_,
+        wrapper.target_scaler.mean_,
+    )
+
+    np.testing.assert_allclose(
+        loaded.target_scaler.scale_,
+        wrapper.target_scaler.scale_,
+    )
+
+    test_scaled_predictions = np.array(
+        [[-1.0], [1.0]]
+    )
+
+    np.testing.assert_allclose(
+        loaded._postprocess(test_scaled_predictions),
+        wrapper._postprocess(test_scaled_predictions),
+    )
+
     np.testing.assert_allclose(
         loaded.keras_model.predictions,
         wrapper.keras_model.predictions,
     )
+
+
+def test_uv_target_scaler_fits_only_eligible_training_labels(monkeypatch):
+    """Target scaling must exclude early-stopping and validation labels."""
+
+    fit_inputs = []
+
+    class TrackingStandardScaler(StandardScaler):
+        """Record every dataset supplied to StandardScaler.fit()."""
+
+        def fit(self, X, y=None, sample_weight=None):
+            fit_inputs.append(np.asarray(X).copy())
+
+            return super().fit(
+                X,
+                y=y,
+                sample_weight=sample_weight,
+            )
+
+    class SyntheticEstimator:
+        """Minimal estimator for exercising the actual training function."""
+
+        def fit(self, X, y, **kwargs):
+            return SimpleNamespace(
+                history={"loss": [0.0]}
+            )
+
+        def predict(self, sequences, verbose=0):
+            return np.zeros(
+                (len(sequences), 1),
+                dtype=float,
+            )
+
+    keras = SimpleNamespace(
+        utils=SimpleNamespace(
+            set_random_seed=lambda seed: None,
+        ),
+        callbacks=SimpleNamespace(
+            EarlyStopping=lambda **kwargs: None,
+        ),
+    )
+
+    monkeypatch.setitem(
+        sys.modules,
+        "tensorflow",
+        SimpleNamespace(keras=keras),
+    )
+
+    monkeypatch.setattr(
+        lstm_module,
+        "StandardScaler",
+        TrackingStandardScaler,
+    )
+
+    monkeypatch.setattr(
+        lstm_module,
+        "_build_model",
+        lambda *_args, **_kwargs: SyntheticEstimator(),
+    )
+
+    # The first 80 training labels are used for model fitting.
+    # The final 20 training labels are reserved for early stopping.
+    train_timestamps = make_timestamps(
+        "2023-01-01",
+        100,
+    )
+
+    validation_timestamps = make_timestamps(
+        "2024-01-01",
+        48,
+    )
+
+    train_y = np.concatenate(
+        [
+            np.linspace(0.0, 5.0, 80),
+            np.linspace(50.0, 60.0, 20),
+        ]
+    )
+
+    validation_y = np.linspace(
+        100.0,
+        110.0,
+        len(validation_timestamps),
+    )
+
+    train_features = make_feature_frame(
+        "uv",
+        train_timestamps,
+    ).drop(columns=["timestamp_utc"])
+
+    validation_features = make_feature_frame(
+        "uv",
+        validation_timestamps,
+    ).drop(columns=["timestamp_utc"])
+
+    train_batch = TrainingBatch(
+        timestamp_utc=pd.Series(train_timestamps),
+        X=train_features,
+        y=pd.Series(train_y),
+    )
+
+    validation_batch = TrainingBatch(
+        timestamp_utc=pd.Series(validation_timestamps),
+        X=validation_features,
+        y=pd.Series(validation_y),
+    )
+
+    counts = SplitCounts(
+        source_observations=148,
+        eligible_t24_targets=148,
+        training_rows=100,
+        validation_rows=48,
+        embargo_rows=0,
+        training_missing_targets=0,
+        validation_missing_targets=0,
+        targets_entering_2025=0,
+    )
+
+    data = MetricTrainingData(
+        name="target_uv_index_t24",
+        spec=TARGET_SPECS["target_uv_index_t24"],
+        train=train_batch,
+        validation=validation_batch,
+        counts=counts,
+    )
+
+    lstm_module.train_lstm_model(
+        data,
+        sequence_length=24,
+        epochs=1,
+        batch_size=16,
+        isolate_early_stopping=True,
+        scale_target=True,
+    )
+
+    # 80% of 100 training timestamps gives 80 fitting timestamps.
+    # The first 23 fitting timestamps provide sequence history.
+    # Therefore, eligible fitting labels are positions 23 through 79.
+    expected_fit_labels = train_y[23:80]
+
+    # The feature scaler is fitted on 11 columns.
+    # The target scaler is fitted on exactly one column.
+    target_scaler_inputs = [
+        values
+        for values in fit_inputs
+        if values.ndim == 2 and values.shape[1] == 1
+    ]
+
+    assert len(target_scaler_inputs) == 1
+
+    actual_fit_labels = target_scaler_inputs[0].ravel()
+
+    np.testing.assert_array_equal(
+        actual_fit_labels,
+        expected_fit_labels,
+    )
+
+    # Explicitly verify that early-stopping and validation labels
+    # were not included in the target scaler's fitting data.
+    assert not np.isin(
+        actual_fit_labels,
+        train_y[80:],
+    ).any()
+
+    assert not np.isin(
+        actual_fit_labels,
+        validation_y,
+    ).any()

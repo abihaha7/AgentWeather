@@ -1983,3 +1983,162 @@ def test_candidate_mapping_order_is_canonical_only_when_serialized(
     ).read_bytes()
     assert report_a.candidate_families == tuple(candidates)
     assert report_b.candidate_families == tuple(reversed_candidates)
+@pytest.mark.parametrize(
+    "metric,expected_baseline",
+    [
+        ("rain_probability", "rain_event_persistence_v1"),
+        ("temperature", "legacy_v1"),
+    ],
+)
+def test_horizon_selection_uses_metric_specific_baseline(
+    monkeypatch, metric, expected_baseline,
+):
+    spec = next(
+        item
+        for item in HORIZON_TARGET_SPECS.values()
+        if item.metric == metric and item.lead == 1
+    )
+    data = _synthetic_data(spec)
+
+    candidate = HorizonCandidateResult(
+        "ridge",
+        DummyModel(),
+        np.zeros(4),
+        True,
+    )
+    candidates = {"ridge": candidate}
+
+    monkeypatch.setattr(
+        horizon_training,
+        "_candidate_predictions",
+        lambda data, candidates: {"ridge": np.zeros(4)},
+    )
+
+    observed_baselines = []
+
+    def fake_evaluate(data, sources, predictions, **kwargs):
+        observed_baselines.append(kwargs["baseline_version"])
+        return SimpleNamespace(
+            promoted=True,
+            best_candidate="ridge",
+        )
+
+    monkeypatch.setattr(
+        horizon_training,
+        "evaluate_model_candidates",
+        fake_evaluate,
+    )
+
+    research, operational, selected = (
+        horizon_training.evaluate_horizon_candidates(
+            data,
+            TrainingSources(
+                weather=pd.DataFrame(),
+                aqi=pd.DataFrame(),
+                uv=pd.DataFrame(),
+            ),
+            candidates,
+        )
+    )
+
+    assert research is not None
+    assert operational is not None
+    assert selected == "ridge"
+    assert observed_baselines == [
+        expected_baseline,
+        expected_baseline,
+    ]
+@pytest.mark.parametrize("lead", HORIZONS)
+def test_temperature_sarimax_uses_winning_horizon_configuration(lead):
+    spec = next(
+        item
+        for item in HORIZON_TARGET_SPECS.values()
+        if item.metric == "temperature" and item.lead == lead
+    )
+    data = _synthetic_data(spec)
+    sources = _synthetic_sources()
+    captured = {}
+
+    def fake_classical(data, family, **kwargs):
+        return SimpleNamespace(
+            model=DummyModel(),
+            validation_predictions=np.zeros(len(data.validation.y)),
+        )
+
+    def fake_sarimax(data, **kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace(
+            model=DummyModel(),
+            validation_predictions=np.zeros(len(data.validation.y)),
+        )
+
+    candidates, failures = train_horizon_candidates(
+        data,
+        sources,
+        include_lstm=False,
+        progress=lambda _: None,
+        classical_trainer=fake_classical,
+        sarimax_trainer=fake_sarimax,
+    )
+
+    assert "sarimax" in candidates
+    assert "sarimax" not in failures
+
+    assert captured["order"] == (1, 0, 1)
+    assert captured["trend"] == "c"
+
+    if 5 <= lead <= 10:
+        expected_seasonal_order = (1, 0, 0, 24)
+        expected_maxiter = 50
+    elif 11 <= lead <= 23:
+        expected_seasonal_order = (1, 0, 1, 24)
+        expected_maxiter = 50
+    else:
+        expected_seasonal_order = (0, 0, 0, 0)
+        expected_maxiter = 100
+
+    assert captured["seasonal_order"] == expected_seasonal_order
+    assert captured["maxiter"] == expected_maxiter
+    assert captured["fit_start_utc"] == pd.Timestamp(
+        "2023-01-01T00:00:00Z"
+    )
+    assert captured["fit_end_utc"] == pd.Timestamp(
+        "2023-12-30T23:00:00Z"
+    )
+
+    assert candidates["sarimax"].operationally_eligible is False
+
+
+def test_cli_plan_records_fixed_split_policy(capsys, monkeypatch):
+    monkeypatch.setattr(
+        cli,
+        "load_training_sources",
+        lambda: (_ for _ in ()).throw(
+            AssertionError("dry plan must not load sources")
+        ),
+    )
+    args = argparse.Namespace(
+        metric=["temperature"],
+        lead=None,
+        source="hopsworks",
+        hopsworks_export_path=None,
+        execute=False,
+        save_bundles=False,
+        bundle_version=1,
+        artifact_root=Path("unused"),
+        lstm_epochs=1,
+        lstm_batch_size=1,
+        sarimax_maxiter=1,
+        skip_lstm=False,
+        skip_sarimax=False,
+        report_dir=None,
+    )
+
+    assert cli.run(args) == 0
+    output = capsys.readouterr().out
+    plan, _ = json.JSONDecoder().raw_decode(output)
+
+    assert plan["split_policy"]["name"] == "fixed_2023_2024_v1"
+    assert plan["split_policy"]["training_end_utc"] == (
+        "2023-12-30T23:00:00+00:00"
+    )

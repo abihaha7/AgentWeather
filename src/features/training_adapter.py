@@ -34,6 +34,7 @@ from src.features.multihorizon_targets import (
     validate_hourly_utc_timeline,
 )
 from src.features.uv_candidate import inspect_uv_targets
+from src.features.training_split_policy import FIXED_2023_2024_V1
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,7 +51,7 @@ UV_DATASET = (
     / "london_nasa_power_uv_2023_2024_v1.csv"
 )
 
-_TARGET_END = pd.Timestamp("2025-01-01T00:00:00Z")
+_TARGET_END = FIXED_2023_2024_V1.target_end_utc
 
 
 @dataclass(frozen=True)
@@ -367,19 +368,19 @@ def build_horizon_split_masks(
         times + pd.Timedelta(hours=horizon)
     ) < _TARGET_END
     training_period = (
-        (times >= pd.Timestamp("2023-01-01T00:00:00Z"))
-        & (times < pd.Timestamp("2023-12-31T00:00:00Z"))
+        (times >= FIXED_2023_2024_V1.training_start_utc)
+        & (times <= FIXED_2023_2024_V1.training_end_utc)
     )
     validation_period = (
-        (times >= pd.Timestamp("2024-01-01T00:00:00Z"))
-        & (times < pd.Timestamp("2024-12-31T00:00:00Z"))
+        (times >= FIXED_2023_2024_V1.validation_start_utc)
+        & (times <= FIXED_2023_2024_V1.validation_end_utc)
     )
     training_embargo = (
-        (times >= pd.Timestamp("2023-12-31T00:00:00Z"))
-        & (times < pd.Timestamp("2024-01-01T00:00:00Z"))
+        (times >= FIXED_2023_2024_V1.embargo_start_utc)
+        & (times <= FIXED_2023_2024_V1.embargo_end_utc)
     )
     historical = (
-        (times >= pd.Timestamp("2023-01-01T00:00:00Z"))
+        (times >= FIXED_2023_2024_V1.training_start_utc)
         & (times < _TARGET_END)
     )
 
@@ -478,7 +479,7 @@ def assemble_training_data(
     counts = SplitCounts(
         source_observations=int(
             (
-                (times >= pd.Timestamp("2023-01-01T00:00:00Z"))
+                (times >= FIXED_2023_2024_V1.training_start_utc)
                 & (times < _TARGET_END)
             ).sum()
         ),
@@ -557,7 +558,7 @@ def assemble_horizon_training_data(
     counts = SplitCounts(
         source_observations=int(
             (
-                (times >= pd.Timestamp("2023-01-01T00:00:00Z"))
+                (times >= FIXED_2023_2024_V1.training_start_utc)
                 & (times < _TARGET_END)
             ).sum()
         ),

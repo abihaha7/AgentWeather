@@ -388,6 +388,17 @@ def test_controlled_random_forest_job_override_preserves_legacy_default():
     assert controlled.n_jobs == 1
 
 
+def test_hist_gradient_boosting_is_supported_for_classification():
+    """HistGradientBoosting must expose probabilities for rain classification."""
+
+    model = _build_estimator(
+        "hist_gradient_boosting",
+        "classification",
+    )
+
+    assert hasattr(model, "predict_proba")
+
+
 def _humidity_bundle(model, metrics, model_family="ridge"):
     spec = METRIC_SPECS["humidity"]
     members = {

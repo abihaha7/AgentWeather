@@ -1,3 +1,4 @@
+
 """Immutable multi-horizon metric bundles for AgentWeather forecasts."""
 
 from __future__ import annotations
@@ -45,6 +46,7 @@ from src.models.classical.trainer import (
 )
 from src.models.deep_learning.lstm import LSTMForecastModel
 from src.models.inspection_provenance import mark_inspection_models, require_operational_model
+from src.utils.solar import clamp_uv_predictions_for_dark_intervals
 
 
 BUNDLE_ARTIFACT_KIND = "forecast_bundle_v1"
@@ -631,6 +633,21 @@ class ForecastBundle:
             predictions.append(float(values[0]))
 
         values = np.asarray(predictions, dtype=float)
+
+        # Apply the same physically grounded UV dark-interval rule used
+        # during candidate evaluation, using each horizon's target time.
+        if metric_spec.feature_policy == "uv":
+            target_timestamps = pd.DatetimeIndex(
+                [
+                    origin + pd.Timedelta(hours=horizon)
+                    for horizon in HORIZONS
+                ]
+            )
+            values = clamp_uv_predictions_for_dark_intervals(
+                values,
+                target_timestamps,
+            )
+
         if metric_spec.task == "classification" and (
             (values < 0.0) | (values > 1.0)
         ).any():

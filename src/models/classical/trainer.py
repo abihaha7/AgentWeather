@@ -18,6 +18,7 @@ from src.evaluation.metrics import (
 from src.features.forecast_feature_policy import GuardedForecastModel
 from src.features.training_adapter import MetricTrainingData
 from src.models.classical.models import (
+    create_hist_gradient_boosting_classifier,
     create_logistic_classifier,
     create_random_forest_classifier,
     create_random_forest_regressor,
@@ -42,12 +43,16 @@ class BoundedRegressionModel(GuardedForecastModel):
 
     def predict(self, frame: pd.DataFrame) -> np.ndarray:
         predictions = np.asarray(super().predict(frame), dtype=float)
+
         if not np.isfinite(predictions).all():
             raise ValueError("Bounded regression predictions must be finite")
+
         if self.minimum is not None:
             predictions = np.maximum(predictions, self.minimum)
+
         if self.maximum is not None:
             predictions = np.minimum(predictions, self.maximum)
+
         return predictions
 
 
@@ -107,6 +112,7 @@ def _build_estimator(
         factories = {
             "logistic_regression": create_logistic_classifier,
             "random_forest": create_random_forest_classifier,
+            "hist_gradient_boosting": create_hist_gradient_boosting_classifier,
         }
     elif task == "regression":
         factories = {
@@ -126,6 +132,7 @@ def _build_estimator(
         and random_forest_n_jobs is not None
     ):
         return factories[model_name](n_jobs=random_forest_n_jobs)
+
     return factories[model_name]()
 
 
@@ -257,6 +264,7 @@ def train_classical_model(
     )
 
     guarded_model: GuardedForecastModel
+
     if spec.task == "regression" and (
         spec.minimum is not None or spec.maximum is not None
     ):
@@ -273,6 +281,7 @@ def train_classical_model(
             spec.feature_policy,
             list(data.train.X.columns),
         )
+
     guarded_model.fit(train_frame, data.train.y)
 
     if spec.task == "classification":

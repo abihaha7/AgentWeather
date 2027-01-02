@@ -11,6 +11,7 @@ import pandas as pd
 from src.features.calendar_pipeline import prepare_calendar_pipeline
 from src.features.forecast_feature_policy import prepare_forecast_features
 from src.features.aqi_candidate import AQI_TARGETS, POLLUTANTS, pollutant_quality, validate_aqi_timeline
+from src.features.training_split_policy import FIXED_2023_2024_V1
 
 
 _EXACT_TARGETS = {
@@ -23,11 +24,11 @@ _EXACT_TARGETS = {
 _ACCUMULATED = "target_precipitation_accumulated_t1_to_t24_mm"
 _ANY_WET = "target_rain_any_hour_t1_to_t24"
 _TARGETS = (*_EXACT_TARGETS, _ACCUMULATED, _ANY_WET)
-_TRAIN_START = pd.Timestamp("2023-01-01T00:00:00Z")
-_VALIDATION_START = pd.Timestamp("2024-01-01T00:00:00Z")
-_RESERVED_START = pd.Timestamp("2025-01-01T00:00:00Z")
-_RESERVED_END = pd.Timestamp("2026-01-01T00:00:00Z")
-_EMBARGO = pd.Timedelta(hours=24)
+_TRAIN_START = FIXED_2023_2024_V1.training_start_utc
+_VALIDATION_START = FIXED_2023_2024_V1.validation_start_utc
+_RESERVED_START = FIXED_2023_2024_V1.target_end_utc
+_RESERVED_END = FIXED_2023_2024_V1.reserved_end_utc
+_EMBARGO = pd.Timedelta(hours=FIXED_2023_2024_V1.embargo_hours)
 
 
 class TargetCoverage(NamedTuple):

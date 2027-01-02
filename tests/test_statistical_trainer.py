@@ -11,6 +11,11 @@ import pandas as pd
 import pytest
 
 import src.models.statistical.trainer as trainer
+from src.features.multihorizon_contract import HORIZONS
+from src.features.training_adapter import (
+    assemble_horizon_training_data,
+    load_training_sources,
+)
 from tests.test_classical_trainer import _make_data
 
 
@@ -183,7 +188,7 @@ def test_ordinary_regression_trains_and_applies_target_bounds(monkeypatch):
 
     # Create a small chronological synthetic regression dataset.
     data = _make_data(
-        "target_temperature_t24_c",
+        "target_humidity_t24_pct",
         np.linspace(5.0, 15.0, 120),
         np.linspace(6.0, 14.0, 5),
         minimum=0.0,
@@ -218,6 +223,257 @@ def test_ordinary_regression_trains_and_applies_target_bounds(monkeypatch):
     )
 
     assert set(result.metrics) == {"rmse", "mae", "r2"}
+    assert result.model.training_history.index[-1] == (
+        pd.Timestamp(data.train.timestamp_utc.max())
+        + pd.Timedelta(hours=24)
+    )
+
+
+def test_non_temperature_sarimax_restores_t_plus_24_training_history(
+    monkeypatch,
+):
+    data = _make_data(
+        "target_humidity_t24_pct",
+        np.linspace(5.0, 15.0, 120),
+        np.linspace(6.0, 14.0, 5),
+    )
+    sources = _make_sources(data)
+    captured = []
+
+    def capture_fit(values, **kwargs):
+        captured.append(np.asarray(values, dtype=float))
+        return SimpleNamespace(params=np.asarray([1.0]))
+
+    monkeypatch.setattr(trainer, "_fit_sarimax", capture_fit)
+    monkeypatch.setattr(
+        trainer,
+        "_rolling_origin_predictions",
+        lambda *args, **kwargs: np.zeros(len(data.validation.y)),
+    )
+
+    result = trainer.train_sarimax_model(data, sources=sources)
+
+    expected_end = (
+        pd.Timestamp(data.train.timestamp_utc.max())
+        + pd.Timedelta(hours=24)
+    )
+    assert result.model.training_history.index[-1] == expected_end
+    assert len(captured) == 1
+    assert len(captured[0]) == len(result.model.training_history)
+
+
+def test_temperature_horizons_fit_exactly_through_december_30(monkeypatch):
+    sources = load_training_sources()
+    captured_histories = []
+
+    def capture_fit(values, **kwargs):
+        captured_histories.append(np.asarray(values, dtype=float))
+        return SimpleNamespace(params=np.asarray([1.0]))
+
+    monkeypatch.setattr(trainer, "_fit_sarimax", capture_fit)
+    monkeypatch.setattr(
+        trainer,
+        "_rolling_origin_predictions",
+        lambda *args, **kwargs: np.zeros(8760),
+    )
+
+    for horizon in HORIZONS:
+        data = assemble_horizon_training_data(
+            sources,
+            f"target_temperature_t{horizon:02d}_c",
+        )
+        before = len(captured_histories)
+        result = trainer.train_sarimax_model(data, sources=sources)
+        assert len(captured_histories) == before + 1
+        history = result.model.training_history
+        assert len(history) == 8736
+        assert history.index[0] == pd.Timestamp("2023-01-01T00:00:00Z")
+        assert history.index[-1] == pd.Timestamp(
+            "2023-12-30T23:00:00Z"
+        )
+        assert history.index.is_unique
+        assert history.index.is_monotonic_increasing
+        assert (
+            history.index[1:] - history.index[:-1]
+            == pd.Timedelta(hours=1)
+        ).all()
+        assert not (history.index.date == pd.Timestamp(
+            "2023-12-31"
+        ).date()).any()
+        assert len(captured_histories[-1]) == 8736
+
+
+def test_sarimax_rejects_temperature_fit_endpoint_after_december_30(
+    monkeypatch,
+):
+    sources = load_training_sources()
+    data = assemble_horizon_training_data(
+        sources,
+        "target_temperature_t24_c",
+    )
+    fit = Mock()
+    monkeypatch.setattr(trainer, "_fit_sarimax", fit)
+
+    with pytest.raises(ValueError, match="cannot extend|must end"):
+        trainer.train_sarimax_model(
+            data,
+            sources=sources,
+            fit_end_utc=pd.Timestamp("2023-12-31T23:00:00Z"),
+        )
+    fit.assert_not_called()
+
+
+def _valid_temperature_history():
+    index = pd.date_range(
+        "2023-01-01T00:00:00Z",
+        "2023-12-30T23:00:00Z",
+        freq="h",
+        tz="UTC",
+        name="timestamp_utc",
+    )
+    return pd.Series(
+        np.arange(len(index), dtype=float),
+        index=index,
+        name="era5_temperature_2m_c",
+    )
+
+
+def test_temperature_training_history_accepts_exact_window():
+    history = _valid_temperature_history()
+
+    validated = trainer.validate_temperature_training_history(history)
+
+    assert validated is not history
+    assert validated.index.equals(history.index)
+    assert validated.to_numpy() is not history.to_numpy()
+    assert len(validated) == 8736
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        (
+            lambda history: history.iloc[1:],
+            "start",
+        ),
+        (
+            lambda history: history.iloc[:-1],
+            "8736 rows|end",
+        ),
+        (
+            lambda history: history.drop(history.index[500]),
+            "continuous hourly|8736 rows",
+        ),
+        (
+            lambda history: history.set_axis(
+                history.index.to_list()[:500]
+                + [history.index[499]]
+                + history.index.to_list()[501:]
+            ),
+            "unique",
+        ),
+        (
+            lambda history: history.iloc[::-1],
+            "ordered",
+        ),
+        (
+            lambda history: pd.concat([
+                pd.Series(
+                    [-1.0],
+                    index=[pd.Timestamp("2022-12-31T23:00:00Z")],
+                ),
+                history,
+            ]),
+            "8736 rows|start",
+        ),
+        (
+            lambda history: pd.concat([
+                history,
+                pd.Series(
+                    [999.0],
+                    index=[pd.Timestamp("2023-12-31T00:00:00Z")],
+                ),
+            ]),
+            "8736 rows|end",
+        ),
+    ],
+    ids=[
+        "missing-first",
+        "missing-last",
+        "missing-interior",
+        "duplicate",
+        "unordered",
+        "extra-before-start",
+        "extra-after-end",
+    ],
+)
+def test_temperature_training_history_rejects_malformed_window(
+    mutation,
+    message,
+):
+    with pytest.raises((TypeError, ValueError), match=message):
+        trainer.validate_temperature_training_history(
+            mutation(_valid_temperature_history())
+        )
+
+
+def test_temperature_split_rejects_noncanonical_origin_count(monkeypatch):
+    sources = load_training_sources()
+    data = assemble_horizon_training_data(
+        sources,
+        "target_temperature_t24_c",
+    )
+    malformed = data._replace(
+        train=data.train._replace(
+            timestamp_utc=data.train.timestamp_utc.iloc[1:].reset_index(
+                drop=True
+            ),
+            target_timestamp_utc=(
+                data.train.target_timestamp_utc.iloc[1:].reset_index(drop=True)
+            ),
+            X=data.train.X.iloc[1:].reset_index(drop=True),
+            y=data.train.y.iloc[1:].reset_index(drop=True),
+        )
+    )
+    fit = Mock()
+    monkeypatch.setattr(trainer, "_fit_sarimax", fit)
+
+    with pytest.raises(ValueError, match="every hourly origin"):
+        trainer.train_sarimax_model(malformed, sources=sources)
+
+    fit.assert_not_called()
+
+
+@pytest.mark.parametrize("missing_position", [0, 500, -1])
+def test_temperature_source_rejects_missing_hour_before_fit(
+    monkeypatch,
+    missing_position,
+):
+    sources = load_training_sources()
+    training_mask = (
+        sources.weather["timestamp_utc"]
+        >= trainer.TEMPERATURE_FIT_START_UTC
+    ) & (
+        sources.weather["timestamp_utc"]
+        <= trainer.TEMPERATURE_FIT_END_UTC
+    )
+    training_indices = sources.weather.index[training_mask].to_list()
+    missing_index = training_indices[missing_position]
+    malformed_weather = sources.weather.drop(index=missing_index).reset_index(
+        drop=True
+    )
+    malformed_sources = sources._replace(weather=malformed_weather)
+    data = assemble_horizon_training_data(
+        sources,
+        "target_temperature_t24_c",
+    )
+    fit = Mock()
+    monkeypatch.setattr(trainer, "_fit_sarimax", fit)
+
+    with pytest.raises(ValueError, match="missing or malformed"):
+        trainer.train_sarimax_model(data, sources=malformed_sources)
+
+    fit.assert_not_called()
 
 
 def test_circular_direction_trains_two_components(monkeypatch):

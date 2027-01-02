@@ -8,9 +8,13 @@ from pathlib import Path
 from typing import Any, Callable, Literal, Mapping, Sequence
 
 import numpy as np
+import pandas as pd
+from src.features.training_split_policy import FIXED_2023_2024_V1
 
 from src.evaluation.selection import (
     CandidatePredictions,
+    LEGACY_BASELINE,
+    RAIN_PERSISTENCE_BASELINE,
     SelectionResult,
     evaluate_model_candidates,
 )
@@ -50,6 +54,7 @@ from src.models.statistical.trainer import (
     train_sarimax_model,
 )
 from src.models.inspection_provenance import contains_inspection_model
+from src.utils.solar import clamp_uv_predictions_for_dark_intervals
 
 
 @dataclass(frozen=True)
@@ -69,7 +74,10 @@ class HorizonLeadFailure:
     """Exception evidence for an unsuccessful lead."""
 
     stage: Literal[
-        "adapter", "candidate_orchestration", "selection", "reporting",
+        "adapter",
+        "candidate_orchestration",
+        "selection",
+        "reporting",
         "bundle_validation",
     ]
     exception_type: str
@@ -80,7 +88,12 @@ class HorizonLeadFailure:
 class HorizonLifecycleFailure:
     """Failure while assembling or persisting a bundle."""
 
-    stage: Literal["bundle_validation", "serialization", "persistence", "reload_validation"]
+    stage: Literal[
+        "bundle_validation",
+        "serialization",
+        "persistence",
+        "reload_validation",
+    ]
     exception_type: str
     message: str
     cleanup_exception_type: str | None = None
@@ -118,22 +131,39 @@ class HorizonLeadReport:
     training_boundaries: Mapping[str, str] | None = None
     serving_requirements: tuple[str, ...] = ()
     lead_failure: HorizonLeadFailure | None = None
-    candidate_operational_eligibility: Mapping[str, bool] = field(default_factory=dict)
-    promotion_status: Literal["pending", "validated", "promoted", "not_promoted"] = "not_promoted"
-    serialization_status: Literal["not_attempted", "succeeded", "failed", "unknown"] = "not_attempted"
-    bundle_failure: HorizonLifecycleFailure | None = None
-    baseline_context: Literal["retrospective", "operational"] | None = field(
-        init=False, default=None,
+    candidate_operational_eligibility: Mapping[str, bool] = field(
+        default_factory=dict
     )
+    promotion_status: Literal[
+        "pending",
+        "validated",
+        "promoted",
+        "not_promoted",
+    ] = "not_promoted"
+    serialization_status: Literal[
+        "not_attempted",
+        "succeeded",
+        "failed",
+        "unknown",
+    ] = "not_attempted"
+    bundle_failure: HorizonLifecycleFailure | None = None
+    baseline_context: Literal[
+        "retrospective",
+        "operational",
+    ] | None = field(init=False, default=None)
     baseline_version: str | None = field(init=False, default=None)
 
     def __post_init__(self) -> None:
         if self.operational_selection is not None:
             object.__setattr__(
-                self, "baseline_context", self.operational_selection.baseline_context,
+                self,
+                "baseline_context",
+                self.operational_selection.baseline_context,
             )
             object.__setattr__(
-                self, "baseline_version", self.operational_selection.baseline_version,
+                self,
+                "baseline_version",
+                self.operational_selection.baseline_version,
             )
 
 
@@ -146,19 +176,35 @@ class MetricTrainingReport:
     bundle: ForecastBundle | None
     complete: bool
     saved_artifact: Path | None = None
-    bundle_status: Literal["incomplete", "validated", "promoted"] = "incomplete"
-    serialization_status: Literal["not_attempted", "succeeded", "failed", "unknown"] = "not_attempted"
+    bundle_status: Literal[
+        "incomplete",
+        "validated",
+        "promoted",
+    ] = "incomplete"
+    serialization_status: Literal[
+        "not_attempted",
+        "succeeded",
+        "failed",
+        "unknown",
+    ] = "not_attempted"
     bundle_failure: HorizonLifecycleFailure | None = None
     callback_failures: tuple[HorizonCallbackFailure, ...] = ()
 
 
 def _progress(message: str) -> None:
     """Emit a flushed stage marker for native-crash localization."""
-    print(f"[AgentWeather stage] {message}", flush=True)
+
+    print(
+        f"[AgentWeather stage] {message}",
+        flush=True,
+    )
 
 
-def prepare_horizon_sources(sources: TrainingSources) -> TrainingSources:
+def prepare_horizon_sources(
+    sources: TrainingSources,
+) -> TrainingSources:
     """Generate weather lead targets once and preserve AQI/UV sources."""
+
     return sources._replace(
         weather=build_weather_horizon_targets(sources.weather)
     )
@@ -166,24 +212,37 @@ def prepare_horizon_sources(sources: TrainingSources) -> TrainingSources:
 
 def dataset_hashes() -> dict[str, str]:
     """Return immutable hashes for the three Phase 1/2 training sources."""
+
     paths = {
         "weather": CANONICAL_DATASET,
         "aqi": AQI_DATASET,
         "uv": UV_DATASET,
     }
+
     hashes = {}
+
     for name, path in paths.items():
         digest = hashlib.sha256()
+
         with path.open("rb") as source:
-            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            for chunk in iter(
+                lambda: source.read(1024 * 1024),
+                b"",
+            ):
                 digest.update(chunk)
+
         hashes[name] = digest.hexdigest()
+
     return hashes
 
 
 def _classical_families(task: str) -> tuple[str, ...]:
     return (
-        ("logistic_regression", "random_forest")
+        (
+            "logistic_regression",
+            "random_forest",
+            "hist_gradient_boosting",
+        )
         if task == "classification"
         else ("ridge", "random_forest")
     )
@@ -196,13 +255,18 @@ def _candidate_predictions(
     return {
         name: CandidatePredictions(
             timestamp_utc=data.validation.timestamp_utc,
-            values=np.asarray(candidate.predictions, dtype=float),
+            values=np.asarray(
+                candidate.predictions,
+                dtype=float,
+            ),
         )
         for name, candidate in candidates.items()
     }
 
 
-def _lstm_boundaries(result: LSTMTrainingResult) -> dict[str, str]:
+def _lstm_boundaries(
+    result: LSTMTrainingResult,
+) -> dict[str, str]:
     names = (
         "fit_start_utc",
         "fit_end_utc",
@@ -211,6 +275,7 @@ def _lstm_boundaries(result: LSTMTrainingResult) -> dict[str, str]:
         "validation_start_utc",
         "validation_end_utc",
     )
+
     return {
         name: value
         for name in names
@@ -232,35 +297,56 @@ def train_horizon_candidates(
     classical_trainer: Callable[..., Any] = train_classical_model,
     lstm_trainer: Callable[..., Any] = train_lstm_model,
     sarimax_trainer: Callable[..., Any] = train_sarimax_model,
-) -> tuple[dict[str, HorizonCandidateResult], dict[str, str]]:
+) -> tuple[
+    dict[str, HorizonCandidateResult],
+    dict[str, str],
+]:
     """Train every configured family for one exact horizon."""
+
     candidates: dict[str, HorizonCandidateResult] = {}
     failures: dict[str, str] = {}
 
     for family in _classical_families(data.spec.task):
-        progress(f"{data.name} candidate_start family={family}")
+        progress(
+            f"{data.name} candidate_start family={family}"
+        )
+
         try:
             result = classical_trainer(
                 data,
                 family,
                 random_forest_n_jobs=random_forest_n_jobs,
             )
+
             candidates[family] = HorizonCandidateResult(
                 family,
                 result.model,
-                np.asarray(result.validation_predictions, dtype=float),
+                np.asarray(
+                    result.validation_predictions,
+                    dtype=float,
+                ),
                 True,
             )
+
             progress(
                 f"{data.name} candidate_evaluation_complete family={family}"
             )
+
         except Exception as exc:
-            failures[family] = f"{type(exc).__name__}: {exc}"
+            failures[family] = (
+                f"{type(exc).__name__}: {exc}"
+            )
+
         finally:
-            progress(f"{data.name} candidate_cleanup_complete family={family}")
+            progress(
+                f"{data.name} candidate_cleanup_complete family={family}"
+            )
 
     if include_lstm:
-        progress(f"{data.name} candidate_start family=lstm")
+        progress(
+            f"{data.name} candidate_start family=lstm"
+        )
+
         try:
             result = lstm_trainer(
                 data,
@@ -268,50 +354,127 @@ def train_horizon_candidates(
                 batch_size=lstm_batch_size,
                 verbose=0,
                 isolate_early_stopping=True,
+                scale_target=(
+                    data.spec.feature_policy == "uv"
+                ),
                 progress=lambda stage: progress(
                     f"{data.name} family=lstm stage={stage}"
                 ),
             )
+
             candidates["lstm"] = HorizonCandidateResult(
                 "lstm",
                 result.model,
-                np.asarray(result.validation_predictions, dtype=float),
+                np.asarray(
+                    result.validation_predictions,
+                    dtype=float,
+                ),
                 True,
                 training_boundaries=_lstm_boundaries(result),
             )
+
             progress(
                 f"{data.name} candidate_evaluation_complete family=lstm"
             )
+
         except Exception as exc:
-            failures["lstm"] = f"{type(exc).__name__}: {exc}"
+            failures["lstm"] = (
+                f"{type(exc).__name__}: {exc}"
+            )
+
         finally:
-            progress(f"{data.name} candidate_cleanup_complete family=lstm")
+            progress(
+                f"{data.name} candidate_cleanup_complete family=lstm"
+            )
 
     if include_sarimax and data.spec.task == "regression":
-        progress(f"{data.name} candidate_start family=sarimax")
+        progress(
+            f"{data.name} candidate_start family=sarimax"
+        )
+
         try:
+            # Default configuration for non-temperature metrics.
+            order = (1, 0, 1)
+            seasonal_order = (0, 0, 0, 0)
+            maxiter = sarimax_maxiter
+
+            # Previously evaluated winning configurations for temperature.
+            if data.spec.metric == "temperature":
+                lead = int(data.spec.lead)
+
+                if 5 <= lead <= 10:
+                    seasonal_order = (1, 0, 0, 24)
+                    maxiter = 50
+
+                elif 11 <= lead <= 23:
+                    seasonal_order = (1, 0, 1, 24)
+                    maxiter = 50
+
             result = sarimax_trainer(
                 data,
                 sources=sources,
-                maxiter=sarimax_maxiter,
+                order=order,
+                seasonal_order=seasonal_order,
+                trend="c",
+                maxiter=maxiter,
+                fit_start_utc=(
+                    FIXED_2023_2024_V1.training_start_utc
+                    if data.spec.metric == "temperature"
+                    else None
+                ),
+                fit_end_utc=(
+                    FIXED_2023_2024_V1.training_end_utc
+                    if data.spec.metric == "temperature"
+                    else None
+                ),
             )
+
             candidates["sarimax"] = HorizonCandidateResult(
                 "sarimax",
                 result.model,
-                np.asarray(result.validation_predictions, dtype=float),
+                np.asarray(
+                    result.validation_predictions,
+                    dtype=float,
+                ),
                 False,
                 (
                     f"requires approved historical {data.spec.source_column} "
                     "state through each forecast origin",
                 ),
             )
+
             progress(
                 f"{data.name} candidate_evaluation_complete family=sarimax"
             )
+
         except Exception as exc:
-            failures["sarimax"] = f"{type(exc).__name__}: {exc}"
+            failures["sarimax"] = (
+                f"{type(exc).__name__}: {exc}"
+            )
+
         finally:
-            progress(f"{data.name} candidate_cleanup_complete family=sarimax")
+            progress(
+                f"{data.name} candidate_cleanup_complete family=sarimax"
+            )
+
+    # UV post-processing must use the actual target timestamps.
+    # Apply it before evaluation so research selection, operational
+    # selection, reports, and saved bundle members use identical values.
+    if data.spec.feature_policy == "uv":
+        target_timestamps = data.validation.target_timestamp_utc
+
+        for family, candidate in candidates.items():
+            corrected_predictions = (
+                clamp_uv_predictions_for_dark_intervals(
+                    candidate.predictions,
+                    target_timestamps,
+                )
+            )
+
+            candidates[family] = replace(
+                candidate,
+                predictions=corrected_predictions,
+            )
 
     return candidates, failures
 
@@ -320,32 +483,64 @@ def evaluate_horizon_candidates(
     data: HorizonMetricTrainingData,
     sources: TrainingSources,
     candidates: Mapping[str, HorizonCandidateResult],
-) -> tuple[SelectionResult | None, SelectionResult | None, str | None]:
+) -> tuple[
+    SelectionResult | None,
+    SelectionResult | None,
+    str | None,
+]:
     """Select research and model-eligible winners on retrospective rows."""
+
     if not candidates:
         return None, None, None
 
-    predictions = _candidate_predictions(data, candidates)
-    research = evaluate_model_candidates(data, sources, predictions)
+    baseline_version = (
+        RAIN_PERSISTENCE_BASELINE
+        if data.spec.metric == "rain_probability"
+        else LEGACY_BASELINE
+    )
+
+    predictions = _candidate_predictions(
+        data,
+        candidates,
+    )
+
+    research = evaluate_model_candidates(
+        data,
+        sources,
+        predictions,
+        baseline_version=baseline_version,
+    )
+
     operational = {
         name: prediction
         for name, prediction in predictions.items()
         if candidates[name].operationally_eligible
-        and not contains_inspection_model(candidates[name].model)
+        and not contains_inspection_model(
+            candidates[name].model
+        )
     }
+
     if not operational:
         return research, None, None
+
     operational_selection = evaluate_model_candidates(
         data,
         sources,
         operational,
+        baseline_version=baseline_version,
     )
+
     selected = (
         operational_selection.best_candidate
         if operational_selection.promoted
         else None
     )
-    return research, operational_selection, selected
+
+    return (
+        research,
+        operational_selection,
+        selected,
+    )
 
 
 def _bundle_from_reports(
@@ -354,9 +549,14 @@ def _bundle_from_reports(
     *,
     bundle_version: int,
 ) -> ForecastBundle | None:
-    by_horizon = {report.horizon: report for report in reports}
+    by_horizon = {
+        report.horizon: report
+        for report in reports
+    }
+
     if set(by_horizon) != set(HORIZONS):
         return None
+
     if any(
         report.lead_failure is not None
         or report.model is None
@@ -368,11 +568,17 @@ def _bundle_from_reports(
         return None
 
     members: dict[int, BundleMember] = {}
+
     for report in reports:
-        members[report.horizon] = _member_from_report(report)
+        members[report.horizon] = _member_from_report(
+            report
+        )
 
     metric_spec = METRIC_SPECS[metric]
-    feature_names = tuple(FEATURE_POLICIES[metric_spec.feature_policy])
+    feature_names = tuple(
+        FEATURE_POLICIES[metric_spec.feature_policy]
+    )
+
     metadata = {
         "artifact_kind": BUNDLE_ARTIFACT_KIND,
         "bundle_format_version": BUNDLE_FORMAT_VERSION,
@@ -386,6 +592,7 @@ def _bundle_from_reports(
         "members": {},
         "dataset_sha256": dataset_hashes(),
     }
+
     return ForecastBundle(
         metric=metric,
         members=members,
@@ -394,8 +601,13 @@ def _bundle_from_reports(
     )
 
 
-def _member_from_report(report: HorizonLeadReport) -> BundleMember:
-    spec = metric_target_specs(report.metric)[report.horizon - 1]
+def _member_from_report(
+    report: HorizonLeadReport,
+) -> BundleMember:
+    spec = metric_target_specs(
+        report.metric
+    )[report.horizon - 1]
+
     return BundleMember(
         horizon=report.horizon,
         target_column=report.target_column,
@@ -411,8 +623,13 @@ def _member_from_report(report: HorizonLeadReport) -> BundleMember:
         baseline_context=report.baseline_context,
         baseline_version=report.baseline_version,
         promoted=False,
-        baseline_won=bool(report.operational_selection and report.operational_selection.promoted),
-        operationally_eligible=report.selected_family is not None,
+        baseline_won=bool(
+            report.operational_selection
+            and report.operational_selection.promoted
+        ),
+        operationally_eligible=(
+            report.selected_family is not None
+        ),
         serving_requirements=report.serving_requirements,
         training_boundaries=report.training_boundaries,
     )
@@ -433,52 +650,93 @@ def train_metric_horizon_bundle(
     progress: Callable[[str], None] = _progress,
     candidate_trainer: Callable[..., Any] = train_horizon_candidates,
     artifact_root: Path | None = None,
-    lead_report_callback: Callable[[HorizonLeadReport], None] | None = None,
+    lead_report_callback: Callable[
+        [HorizonLeadReport],
+        None,
+    ] | None = None,
 ) -> MetricTrainingReport:
     """Train controlled leads and return selection/bundle evidence."""
+
     if metric not in METRIC_SPECS:
-        raise ValueError(f"Unknown forecast metric: {metric!r}")
+        raise ValueError(
+            f"Unknown forecast metric: {metric!r}"
+        )
+
     selected_horizons = tuple(horizons)
+
     if (
         not selected_horizons
         or len(set(selected_horizons)) != len(selected_horizons)
-        or any(horizon not in HORIZONS for horizon in selected_horizons)
+        or any(
+            horizon not in HORIZONS
+            for horizon in selected_horizons
+        )
     ):
-        raise ValueError("Horizons must be unique values from 1 through 24")
+        raise ValueError(
+            "Horizons must be unique values from 1 through 24"
+        )
 
     loaded_sources = prepare_horizon_sources(
-        load_training_sources() if sources is None else sources
+        load_training_sources()
+        if sources is None
+        else sources
     )
-    specs = {spec.lead: spec for spec in metric_target_specs(metric)}
+
+    specs = {
+        spec.lead: spec
+        for spec in metric_target_specs(metric)
+    }
+
     reports: list[HorizonLeadReport] = []
     callback_failures: list[HorizonCallbackFailure] = []
-    full_run = set(selected_horizons) == set(HORIZONS)
+
+    full_run = (
+        set(selected_horizons) == set(HORIZONS)
+    )
 
     def deliver(report: HorizonLeadReport) -> None:
         if lead_report_callback is None:
             return
+
         try:
             lead_report_callback(report)
+
         except Exception as exc:
-            callback_failures.append(HorizonCallbackFailure(
-                report.horizon, report.promotion_status, type(exc).__name__, str(exc),
-            ))
+            callback_failures.append(
+                HorizonCallbackFailure(
+                    report.horizon,
+                    report.promotion_status,
+                    type(exc).__name__,
+                    str(exc),
+                )
+            )
 
     for horizon in selected_horizons:
         spec = specs[horizon]
-        progress(f"metric_start metric={metric} lead={horizon}")
+
+        progress(
+            f"metric_start metric={metric} lead={horizon}"
+        )
+
         candidate_families: tuple[str, ...] = ()
         candidate_eligibility: dict[str, bool] = {}
         failures: Mapping[str, str] = {}
+
         stage: Literal[
-            "adapter", "candidate_orchestration", "selection", "reporting"
+            "adapter",
+            "candidate_orchestration",
+            "selection",
+            "reporting",
         ] = "adapter"
+
         try:
             data = assemble_horizon_training_data(
                 loaded_sources,
                 spec.target_column,
             )
+
             stage = "candidate_orchestration"
+
             candidates, failures = candidate_trainer(
                 data,
                 loaded_sources,
@@ -490,65 +748,100 @@ def train_metric_horizon_bundle(
                 random_forest_n_jobs=random_forest_n_jobs,
                 progress=progress,
             )
+
             candidate_families = tuple(candidates)
+
             for name, candidate in candidates.items():
                 candidate_eligibility[name] = False
+
                 if not candidate.operationally_eligible:
                     continue
+
                 try:
-                    validate_bundle_member(metric, BundleMember(
-                        horizon=horizon,
-                        target_column=spec.target_column,
-                        model_family=name,
-                        model=candidate.model,
-                        task=spec.task,
-                        feature_policy=spec.feature_policy,
-                        circular=spec.circular,
-                        minimum=spec.minimum,
-                        maximum=spec.maximum,
-                        validation_metrics={},
-                        baseline_metrics={},
-                        promoted=False,
-                        baseline_won=True,
-                        operationally_eligible=True,
-                        serving_requirements=candidate.serving_requirements,
-                    ))
+                    validate_bundle_member(
+                        metric,
+                        BundleMember(
+                            horizon=horizon,
+                            target_column=spec.target_column,
+                            model_family=name,
+                            model=candidate.model,
+                            task=spec.task,
+                            feature_policy=spec.feature_policy,
+                            circular=spec.circular,
+                            minimum=spec.minimum,
+                            maximum=spec.maximum,
+                            validation_metrics={},
+                            baseline_metrics={},
+                            promoted=False,
+                            baseline_won=True,
+                            operationally_eligible=True,
+                            serving_requirements=(
+                                candidate.serving_requirements
+                            ),
+                        ),
+                    )
+
                 except (TypeError, ValueError):
                     continue
+
                 candidate_eligibility[name] = True
+
             stage = "selection"
-            research, operational, selected_family = evaluate_horizon_candidates(
-                data,
-                loaded_sources,
-                candidates,
+
+            research, operational, selected_family = (
+                evaluate_horizon_candidates(
+                    data,
+                    loaded_sources,
+                    candidates,
+                )
             )
+
             stage = "reporting"
+
             selected = (
                 candidates[selected_family]
                 if selected_family is not None
                 else None
             )
+
             selected_boundaries = {
-                "training_start_utc": data.train.timestamp_utc.iloc[0].isoformat(),
-                "training_end_utc": data.train.timestamp_utc.iloc[-1].isoformat(),
+                "training_start_utc": (
+                    data.train.timestamp_utc.iloc[0].isoformat()
+                ),
+                "training_end_utc": (
+                    data.train.timestamp_utc.iloc[-1].isoformat()
+                ),
                 "validation_start_utc": (
                     data.validation.timestamp_utc.iloc[0].isoformat()
                 ),
-                "validation_end_utc": data.validation.timestamp_utc.iloc[-1].isoformat(),
+                "validation_end_utc": (
+                    data.validation.timestamp_utc.iloc[-1].isoformat()
+                ),
             }
+
             if (
                 selected is not None
                 and selected.training_boundaries is not None
             ):
-                selected_boundaries.update(selected.training_boundaries)
+                selected_boundaries.update(
+                    selected.training_boundaries
+                )
+
             validation_metrics = (
                 operational.candidate_metrics[selected_family]
-                if operational is not None and selected_family is not None
+                if (
+                    operational is not None
+                    and selected_family is not None
+                )
                 else {}
             )
+
             baseline_metrics = (
-                operational.baseline_metrics if operational is not None else {}
+                operational.baseline_metrics
+                if operational is not None
+                else {}
             )
+
             lead_report = HorizonLeadReport(
                 metric=metric,
                 horizon=horizon,
@@ -559,34 +852,59 @@ def train_metric_horizon_bundle(
                 operational_selection=operational,
                 selected_family=selected_family,
                 promoted=False,
-                operationally_eligible=any(candidate_eligibility.values()),
-                model=selected.model if selected is not None else None,
+                operationally_eligible=any(
+                    candidate_eligibility.values()
+                ),
+                model=(
+                    selected.model
+                    if selected is not None
+                    else None
+                ),
                 validation_predictions=(
-                    selected.predictions if selected is not None else None
+                    selected.predictions
+                    if selected is not None
+                    else None
                 ),
                 validation_metrics=validation_metrics,
                 baseline_metrics=baseline_metrics,
                 training_boundaries=selected_boundaries,
                 serving_requirements=(
-                    selected.serving_requirements if selected is not None else ()
+                    selected.serving_requirements
+                    if selected is not None
+                    else ()
                 ),
-                candidate_operational_eligibility=candidate_eligibility,
-                promotion_status="pending" if full_run else "not_promoted",
+                candidate_operational_eligibility=(
+                    candidate_eligibility
+                ),
+                promotion_status=(
+                    "pending"
+                    if full_run
+                    else "not_promoted"
+                ),
             )
+
             if selected is not None:
                 try:
-                    validate_bundle_member(metric, _member_from_report(lead_report))
+                    validate_bundle_member(
+                        metric,
+                        _member_from_report(lead_report),
+                    )
+
                 except (TypeError, ValueError) as exc:
                     lead_report = replace(
                         lead_report,
                         operationally_eligible=False,
                         candidate_operational_eligibility={
-                            **candidate_eligibility, selected_family: False,
+                            **candidate_eligibility,
+                            selected_family: False,
                         },
                         lead_failure=HorizonLeadFailure(
-                            "bundle_validation", type(exc).__name__, str(exc),
+                            "bundle_validation",
+                            type(exc).__name__,
+                            str(exc),
                         ),
                     )
+
         except Exception as exc:
             lead_report = HorizonLeadReport(
                 metric=metric,
@@ -599,96 +917,194 @@ def train_metric_horizon_bundle(
                 selected_family=None,
                 promoted=False,
                 operationally_eligible=False,
-                candidate_operational_eligibility=candidate_eligibility,
+                candidate_operational_eligibility=(
+                    candidate_eligibility
+                ),
                 lead_failure=HorizonLeadFailure(
                     stage=stage,
                     exception_type=type(exc).__name__,
                     message=str(exc),
                 ),
-                promotion_status="pending" if full_run else "not_promoted",
+                promotion_status=(
+                    "pending"
+                    if full_run
+                    else "not_promoted"
+                ),
             )
+
         deliver(lead_report)
+
         if lead_report.lead_failure is not None:
             progress(
                 f"metric_lead_failed metric={metric} lead={horizon} "
                 f"stage={lead_report.lead_failure.stage} "
                 f"exception_type={lead_report.lead_failure.exception_type}"
             )
+
         else:
             progress(
-                f"metric_lead_evaluation_complete metric={metric} lead={horizon}"
+                f"metric_lead_evaluation_complete metric={metric} "
+                f"lead={horizon}"
             )
+
         reports.append(lead_report)
-        progress(f"metric_lead_complete metric={metric} lead={horizon}")
+
+        progress(
+            f"metric_lead_complete metric={metric} lead={horizon}"
+        )
 
     bundle_failure = None
+
     try:
         bundle = _bundle_from_reports(
-            metric, reports, bundle_version=bundle_version,
+            metric,
+            reports,
+            bundle_version=bundle_version,
         )
+
     except Exception as exc:
         bundle = None
+
         bundle_failure = HorizonLifecycleFailure(
-            "bundle_validation", type(exc).__name__, str(exc),
+            "bundle_validation",
+            type(exc).__name__,
+            str(exc),
         )
+
     saved = None
     promoted = False
-    serialization_status: Literal["not_attempted", "succeeded", "failed", "unknown"] = "not_attempted"
+
+    serialization_status: Literal[
+        "not_attempted",
+        "succeeded",
+        "failed",
+        "unknown",
+    ] = "not_attempted"
+
     if bundle is not None and artifact_root is not None:
-        destination = Path(artifact_root) / metric / f"v{bundle_version}"
+        destination = (
+            Path(artifact_root)
+            / metric
+            / f"v{bundle_version}"
+        )
+
         try:
             promoted_bundle = replace(
                 bundle,
                 members={
-                    horizon: replace(member, promoted=True)
+                    horizon: replace(
+                        member,
+                        promoted=True,
+                    )
                     for horizon, member in bundle.members.items()
                 },
             )
-            saved = save_bundle_artifact(promoted_bundle, destination)
+
+            saved = save_bundle_artifact(
+                promoted_bundle,
+                destination,
+            )
+
             bundle = promoted_bundle
             serialization_status = "succeeded"
             promoted = True
+
         except BundleVerificationError as exc:
             saved = exc.artifact_path
             serialization_status = "succeeded"
+
             cause = exc.__cause__ or exc
-            cleanup = getattr(cause, "cleanup_error", None)
-            bundle_failure = HorizonLifecycleFailure(
-                "reload_validation", type(cause).__name__, str(cause),
-                type(cleanup).__name__ if cleanup is not None else None,
-                str(cleanup) if cleanup is not None else None,
+            cleanup = getattr(
+                cause,
+                "cleanup_error",
+                None,
             )
+
+            bundle_failure = HorizonLifecycleFailure(
+                "reload_validation",
+                type(cause).__name__,
+                str(cause),
+                (
+                    type(cleanup).__name__
+                    if cleanup is not None
+                    else None
+                ),
+                (
+                    str(cleanup)
+                    if cleanup is not None
+                    else None
+                ),
+            )
+
         except ArtifactSerializationError as exc:
             serialization_status = "failed"
+
             cause = exc.__cause__ or exc
-            cleanup = getattr(exc, "cleanup_error", None)
-            bundle_failure = HorizonLifecycleFailure(
-                "serialization", type(cause).__name__, str(cause),
-                type(cleanup).__name__ if cleanup is not None else None,
-                str(cleanup) if cleanup is not None else None,
+            cleanup = getattr(
+                exc,
+                "cleanup_error",
+                None,
             )
+
+            bundle_failure = HorizonLifecycleFailure(
+                "serialization",
+                type(cause).__name__,
+                str(cause),
+                (
+                    type(cleanup).__name__
+                    if cleanup is not None
+                    else None
+                ),
+                (
+                    str(cleanup)
+                    if cleanup is not None
+                    else None
+                ),
+            )
+
         except Exception as exc:
             serialization_status = "unknown"
-            cleanup = getattr(exc, "cleanup_error", None)
+
+            cleanup = getattr(
+                exc,
+                "cleanup_error",
+                None,
+            )
+
             bundle_failure = HorizonLifecycleFailure(
-                "persistence", type(exc).__name__, str(exc),
-                type(cleanup).__name__ if cleanup is not None else None,
-                str(cleanup) if cleanup is not None else None,
+                "persistence",
+                type(exc).__name__,
+                str(exc),
+                (
+                    type(cleanup).__name__
+                    if cleanup is not None
+                    else None
+                ),
+                (
+                    str(cleanup)
+                    if cleanup is not None
+                    else None
+                ),
             )
 
     bundle_status = (
-        "promoted" if promoted
-        else "validated" if bundle is not None
+        "promoted"
+        if promoted
+        else "validated"
+        if bundle is not None
         else "incomplete"
     )
+
     if full_run:
         reports = [
             replace(
                 report,
                 promoted=promoted,
                 promotion_status=(
-                    "promoted" if promoted
-                    else "validated" if bundle is not None
+                    "promoted"
+                    if promoted
+                    else "validated"
+                    if bundle is not None
                     else "not_promoted"
                 ),
                 serialization_status=serialization_status,
@@ -696,6 +1112,7 @@ def train_metric_horizon_bundle(
             )
             for report in reports
         ]
+
         for report in reports:
             deliver(report)
 

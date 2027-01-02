@@ -3,7 +3,11 @@
 
 from __future__ import annotations
 
-from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+from sklearn.ensemble import (
+    HistGradientBoostingClassifier,
+    RandomForestClassifier,
+    RandomForestRegressor,
+)
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -95,4 +99,39 @@ def create_random_forest_classifier(
         max_features=max_features,
         random_state=random_state,
         n_jobs=n_jobs,
+    )
+
+
+def create_hist_gradient_boosting_classifier(
+    max_iter: int = 200,
+    learning_rate: float = 0.1,
+    max_leaf_nodes: int = 15,
+    min_samples_leaf: int = 20,
+    l2_regularization: float = 1.0,
+    random_state: int = 42,
+) -> HistGradientBoostingClassifier:
+    """Create a reproducible gradient-boosting probability classifier."""
+
+    if max_iter < 1:
+        raise ValueError("max_iter must be at least 1.")
+
+    if not 0.0 < learning_rate <= 1.0:
+        raise ValueError("learning_rate must be in (0, 1].")
+
+    if max_leaf_nodes < 2:
+        raise ValueError("max_leaf_nodes must be at least 2.")
+
+    if min_samples_leaf < 1:
+        raise ValueError("min_samples_leaf must be at least 1.")
+
+    if l2_regularization < 0:
+        raise ValueError("l2_regularization must be non-negative.")
+
+    return HistGradientBoostingClassifier(
+        max_iter=max_iter,
+        learning_rate=learning_rate,
+        max_leaf_nodes=max_leaf_nodes,
+        min_samples_leaf=min_samples_leaf,
+        l2_regularization=l2_regularization,
+        random_state=random_state,
     )

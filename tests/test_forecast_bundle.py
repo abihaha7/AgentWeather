@@ -1135,3 +1135,17 @@ def test_manifest_replace_and_temporary_cleanup_failures_preserve_original_error
 
     with pytest.raises(ValueError, match="Pending bundle"):
         load_bundle_artifact(destination)
+def test_uv_bundle_clamps_dark_intervals_but_preserves_daylight_predictions():
+    bundle = make_bundle("uv")
+    origin = pd.Timestamp("2024-06-20T23:00:00Z")
+
+    values = bundle.predict(origin)
+
+    # Horizon 1 targets 2024-06-21 00:00 UTC: fully dark interval.
+    assert values[0] == 0.0
+
+    # Horizon 12 targets 2024-06-21 11:00 UTC: daylight prediction.
+    assert values[11] > 0.0
+
+    # Horizon 24 targets 2024-06-21 23:00 UTC: fully dark interval.
+    assert values[23] == 0.0

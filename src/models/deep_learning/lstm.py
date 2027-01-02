@@ -59,18 +59,27 @@ def _utc_timestamps(values: Any, name: str) -> pd.DatetimeIndex:
     """Validate and normalize a sequence of UTC hourly timestamps."""
 
     normalized = []
+
     for value in values:
         try:
             timestamp = pd.Timestamp(value)
         except (TypeError, ValueError, OverflowError) as exc:
-            raise ValueError(f"{name} contains an invalid timestamp.") from exc
+            raise ValueError(
+                f"{name} contains an invalid timestamp."
+            ) from exc
+
         if pd.isna(timestamp) or timestamp.tzinfo is None:
             raise ValueError(
                 f"{name} timestamps must be non-missing and timezone-aware."
             )
+
         timestamp = timestamp.tz_convert("UTC")
+
         if timestamp != timestamp.floor("h"):
-            raise ValueError(f"{name} timestamps must align to UTC hours.")
+            raise ValueError(
+                f"{name} timestamps must align to UTC hours."
+            )
+
         normalized.append(timestamp)
 
     timestamps = pd.DatetimeIndex(normalized, tz="UTC")
@@ -93,10 +102,17 @@ def _continuous_grid(
 ) -> pd.DatetimeIndex:
     """Build a continuous UTC hourly grid between two timestamps."""
 
-    grid = pd.date_range(start=start, end=end, freq="h", tz="UTC")
+    grid = pd.date_range(
+        start=start,
+        end=end,
+        freq="h",
+        tz="UTC",
+    )
 
     if grid.empty:
-        raise ValueError("Cannot construct an empty hourly feature grid.")
+        raise ValueError(
+            "Cannot construct an empty hourly feature grid."
+        )
 
     return grid
 
@@ -151,9 +167,14 @@ def _make_sequences(
         )
 
     if not sequences:
-        raise ValueError("No valid LSTM sequences could be constructed.")
+        raise ValueError(
+            "No valid LSTM sequences could be constructed."
+        )
 
-    result = np.asarray(sequences, dtype=np.float32)
+    result = np.asarray(
+        sequences,
+        dtype=np.float32,
+    )
 
     expected_shape = (
         len(target_timestamps),
@@ -187,17 +208,28 @@ def _target_values(
     ).to_numpy(dtype=float)
 
     if len(timestamps) != len(values):
-        raise ValueError("Target timestamps and values have different lengths.")
+        raise ValueError(
+            "Target timestamps and values have different lengths."
+        )
 
-    lookup = pd.Series(values, index=timestamps)
+    lookup = pd.Series(
+        values,
+        index=timestamps,
+    )
 
     if not target_timestamps.isin(lookup.index).all():
-        raise ValueError("A requested target is missing from its target batch.")
+        raise ValueError(
+            "A requested target is missing from its target batch."
+        )
 
-    aligned = lookup.reindex(target_timestamps).to_numpy(dtype=float)
+    aligned = lookup.reindex(
+        target_timestamps
+    ).to_numpy(dtype=float)
 
     if not np.isfinite(aligned).all():
-        raise ValueError("LSTM training and validation targets must be finite.")
+        raise ValueError(
+            "LSTM training and validation targets must be finite."
+        )
 
     return aligned
 
@@ -207,20 +239,33 @@ def _internal_lstm_split(
     sequence_length: int,
 ) -> tuple[pd.DatetimeIndex, pd.DatetimeIndex]:
     """Create a chronological 80/20 split from the 2023 training period."""
+
     if timestamps.empty:
-        raise ValueError("Internal LSTM split requires training timestamps.")
+        raise ValueError(
+            "Internal LSTM split requires training timestamps."
+        )
+
     if timestamps[0].year != 2023 or timestamps[-1].year != 2023:
         raise ValueError(
             "Internal LSTM early stopping requires 2023 training timestamps."
         )
+
     split_position = int(len(timestamps) * 0.8)
     minimum_fit = sequence_length
-    if split_position < minimum_fit or len(timestamps) - split_position < 1:
+
+    if (
+        split_position < minimum_fit
+        or len(timestamps) - split_position < 1
+    ):
         raise ValueError(
             "Training period is too short for chronological LSTM "
             "early stopping."
         )
-    return timestamps[:split_position], timestamps[split_position:]
+
+    return (
+        timestamps[:split_position],
+        timestamps[split_position:],
+    )
 
 
 def _build_model(
@@ -233,7 +278,11 @@ def _build_model(
 
     from tensorflow import keras
 
-    output_activation = "sigmoid" if task == "classification" else "linear"
+    output_activation = (
+        "sigmoid"
+        if task == "classification"
+        else "linear"
+    )
 
     model = keras.Sequential(
         [
@@ -242,7 +291,10 @@ def _build_model(
             ),
             keras.layers.LSTM(LSTM_UNITS),
             keras.layers.Dropout(DROPOUT_RATE),
-            keras.layers.Dense(DENSE_UNITS, activation="relu"),
+            keras.layers.Dense(
+                DENSE_UNITS,
+                activation="relu",
+            ),
             keras.layers.Dense(
                 output_units,
                 activation=output_activation,
@@ -278,9 +330,11 @@ class LSTMForecastModel:
         spec: Any,
         *,
         sequence_length: int = SEQUENCE_LENGTH,
+        target_scaler: StandardScaler | None = None,
     ) -> None:
         self.keras_model = keras_model
         self.scaler = scaler
+        self.target_scaler = target_scaler
         self.metric = metric
         self.feature_names = validate_feature_names(
             metric,
@@ -289,16 +343,26 @@ class LSTMForecastModel:
         self.spec = spec
         self.sequence_length = sequence_length
 
-    def _checked_frame(self, frame: pd.DataFrame) -> pd.DataFrame:
+    def _checked_frame(
+        self,
+        frame: pd.DataFrame,
+    ) -> pd.DataFrame:
         """Verify that supplied calendar values match their timestamps."""
 
         if not isinstance(frame, pd.DataFrame):
-            raise TypeError("LSTM input must be a pandas DataFrame.")
+            raise TypeError(
+                "LSTM input must be a pandas DataFrame."
+            )
 
         if not frame.columns.is_unique:
-            raise ValueError("LSTM input contains duplicate columns.")
+            raise ValueError(
+                "LSTM input contains duplicate columns."
+            )
 
-        expected = {"timestamp_utc", *self.feature_names}
+        expected = {
+            "timestamp_utc",
+            *self.feature_names,
+        }
 
         if set(frame.columns) != expected:
             raise ValueError(
@@ -338,11 +402,17 @@ class LSTMForecastModel:
 
         return derived
 
-    def _postprocess(self, raw_predictions: np.ndarray) -> np.ndarray:
+    def _postprocess(
+        self,
+        raw_predictions: np.ndarray,
+    ) -> np.ndarray:
         """Apply the target-specific output transformation."""
 
         if self.spec.circular:
-            if raw_predictions.ndim != 2 or raw_predictions.shape[1] != 2:
+            if (
+                raw_predictions.ndim != 2
+                or raw_predictions.shape[1] != 2
+            ):
                 raise ValueError(
                     "Circular LSTM output must contain sine and cosine."
                 )
@@ -351,7 +421,9 @@ class LSTMForecastModel:
             cosine = raw_predictions[:, 1]
 
             return np.mod(
-                np.rad2deg(np.arctan2(sine, cosine)),
+                np.rad2deg(
+                    np.arctan2(sine, cosine)
+                ),
                 360.0,
             )
 
@@ -361,12 +433,31 @@ class LSTMForecastModel:
         ).reshape(-1)
 
         if self.spec.task == "classification":
-            return np.clip(predictions, 0.0, 1.0)
+            return np.clip(
+                predictions,
+                0.0,
+                1.0,
+            )
+
+        # Older saved artifacts may not contain this attribute.
+        target_scaler = getattr(
+            self,
+            "target_scaler",
+            None,
+        )
+
+        if target_scaler is not None:
+            predictions = target_scaler.inverse_transform(
+                predictions.reshape(-1, 1)
+            ).reshape(-1)
 
         if (
-            self.spec.minimum is not None or self.spec.maximum is not None
+            self.spec.minimum is not None
+            or self.spec.maximum is not None
         ) and not np.isfinite(predictions).all():
-            raise ValueError("Bounded regression predictions must be finite")
+            raise ValueError(
+                "Bounded regression predictions must be finite."
+            )
 
         if self.spec.minimum is not None:
             predictions = np.maximum(
@@ -458,7 +549,10 @@ class LSTMForecastModel:
         )
 
         predictions = self._postprocess(
-            np.asarray(raw, dtype=float)
+            np.asarray(
+                raw,
+                dtype=float,
+            )
         )
 
         if len(predictions) != len(checked):
@@ -468,7 +562,10 @@ class LSTMForecastModel:
 
         return predictions
 
-    def predict(self, frame: pd.DataFrame) -> np.ndarray:
+    def predict(
+        self,
+        frame: pd.DataFrame,
+    ) -> np.ndarray:
         """Predict rows from a frame that includes its preceding context.
 
         The first 23 rows provide history. Predictions are returned for
@@ -517,7 +614,10 @@ class LSTMForecastModel:
         )
 
         return self._postprocess(
-            np.asarray(raw, dtype=float)
+            np.asarray(
+                raw,
+                dtype=float,
+            )
         )
 
 
@@ -529,19 +629,25 @@ def train_lstm_model(
     batch_size: int = BATCH_SIZE,
     verbose: int = 0,
     isolate_early_stopping: bool = False,
+    scale_target: bool = False,
     progress: Callable[[str], None] | None = None,
 ) -> LSTMTrainingResult:
     """Train one LSTM and evaluate every eligible validation timestamp."""
 
     from tensorflow import keras
+
     if progress is not None:
         progress("tensorflow_import_complete")
 
     if sequence_length < 2:
-        raise ValueError("Sequence length must be at least two.")
+        raise ValueError(
+            "Sequence length must be at least two."
+        )
 
     if epochs < 1 or batch_size < 1:
-        raise ValueError("Epochs and batch size must be positive.")
+        raise ValueError(
+            "Epochs and batch size must be positive."
+        )
 
     spec = data.spec
     feature_names = tuple(data.train.X.columns)
@@ -557,7 +663,17 @@ def train_lstm_model(
     )
 
     if spec.circular and spec.task != "regression":
-        raise ValueError("Circular direction targets must use regression.")
+        raise ValueError(
+            "Circular direction targets must use regression."
+        )
+
+    if scale_target and (
+        spec.task != "regression" or spec.circular
+    ):
+        raise ValueError(
+            "Target scaling is supported only for non-circular "
+            "regression targets."
+        )
 
     train_times = _utc_timestamps(
         data.train.timestamp_utc,
@@ -583,7 +699,7 @@ def train_lstm_model(
         fit_times = train_times
         early_stopping_times = None
 
-    # The scaler and fitted parameters use only the fitting partition.
+    # The feature scaler and fitted parameters use only the fitting partition.
     train_grid = _continuous_grid(
         train_times[0],
         fit_times[-1],
@@ -595,8 +711,9 @@ def train_lstm_model(
         feature_names,
     )
 
-    # Fit the scaler on training-period features only.
+    # Fit the feature scaler on training-period features only.
     scaler = StandardScaler()
+
     scaled_train = scaler.fit_transform(
         train_features.to_numpy(dtype=float)
     ).astype(np.float32)
@@ -633,49 +750,81 @@ def train_lstm_model(
         sequence_length,
     )
 
+    # Prepare the chronological early-stopping partition.
     if early_stopping_times is not None:
         early_grid = _continuous_grid(
             train_times[0],
             early_stopping_times[-1],
         )
+
         early_features = _calendar_features(
             early_grid,
             spec.feature_policy,
             feature_names,
         )
+
         scaled_early = scaler.transform(
             early_features.to_numpy(dtype=float)
         ).astype(np.float32)
+
         X_early = _make_sequences(
             scaled_early,
             early_grid,
             early_stopping_times,
             sequence_length,
         )
+
         early_y = fit_target_lookup.reindex(
             early_stopping_times
         ).to_numpy(dtype=float)
+
     else:
         X_early = None
         early_y = None
 
+    # Fit target scaling on eligible fitting labels only.
+    # Early-stopping and validation labels never fit this scaler.
+    target_scaler = None
+
+    if scale_target:
+        target_scaler = StandardScaler()
+        target_scaler.fit(
+            eligible_train_y.reshape(-1, 1)
+        )
+
+    # Prepare training labels.
     if spec.circular:
         angles = np.deg2rad(
             np.mod(eligible_train_y, 360.0)
         )
 
         y_train = np.column_stack(
-            [np.sin(angles), np.cos(angles)]
+            [
+                np.sin(angles),
+                np.cos(angles),
+            ]
         ).astype(np.float32)
+
         output_units = 2
+
     else:
-        y_train = eligible_train_y.astype(np.float32)
+        y_train_values = eligible_train_y
+
+        if target_scaler is not None:
+            y_train_values = target_scaler.transform(
+                eligible_train_y.reshape(-1, 1)
+            ).reshape(-1)
+
+        y_train = y_train_values.astype(np.float32)
         output_units = 1
 
     if spec.task == "classification":
         unique_classes = np.unique(y_train)
 
-        if not np.isin(unique_classes, [0.0, 1.0]).all():
+        if not np.isin(
+            unique_classes,
+            [0.0, 1.0],
+        ).all():
             raise ValueError(
                 "Rain-event targets must contain only binary labels."
             )
@@ -685,20 +834,34 @@ def train_lstm_model(
                 "LSTM classification training requires both event classes."
             )
 
+    # Prepare early-stopping labels using the already-fitted target scaler.
     if X_early is not None and early_y is not None:
         if spec.circular:
             early_angles = np.deg2rad(
                 np.mod(early_y, 360.0)
             )
+
             early_fit_y = np.column_stack(
-                [np.sin(early_angles), np.cos(early_angles)]
+                [
+                    np.sin(early_angles),
+                    np.cos(early_angles),
+                ]
             ).astype(np.float32)
+
         else:
-            early_fit_y = early_y.astype(np.float32)
+            early_fit_values = early_y
+
+            if target_scaler is not None:
+                early_fit_values = target_scaler.transform(
+                    early_y.reshape(-1, 1)
+                ).reshape(-1)
+
+            early_fit_y = early_fit_values.astype(np.float32)
+
     else:
         early_fit_y = None
 
-    # Validation construction below is deliberately independent from fitting.
+    # Validation construction is independent from fitting.
     validation_context_times = pd.date_range(
         end=validation_times[0] - pd.Timedelta(hours=1),
         periods=sequence_length - 1,
@@ -719,7 +882,7 @@ def train_lstm_model(
         feature_names,
     )
 
-    # Reuse the training scaler; validation data never fit the scaler.
+    # Reuse the training feature scaler.
     scaled_validation = scaler.transform(
         validation_features.to_numpy(dtype=float)
     ).astype(np.float32)
@@ -736,6 +899,8 @@ def train_lstm_model(
         validation_times,
     )
 
+    # Keras receives validation labels in the same target space as training.
+    # The scaler is already fitted and is never refitted on validation labels.
     if spec.circular:
         validation_angles = np.deg2rad(
             np.mod(y_validation, 360.0)
@@ -749,7 +914,14 @@ def train_lstm_model(
         ).astype(np.float32)
 
     else:
-        y_validation_fit = y_validation.astype(np.float32)
+        validation_fit_values = y_validation
+
+        if target_scaler is not None:
+            validation_fit_values = target_scaler.transform(
+                y_validation.reshape(-1, 1)
+            ).reshape(-1)
+
+        y_validation_fit = validation_fit_values.astype(np.float32)
 
     # Set deterministic seeds before constructing the neural network.
     keras.utils.set_random_seed(RANDOM_SEED)
@@ -760,6 +932,7 @@ def train_lstm_model(
         len(feature_names),
         output_units,
     )
+
     if progress is not None:
         progress("lstm_model_construction_complete")
 
@@ -773,6 +946,7 @@ def train_lstm_model(
 
     if progress is not None:
         progress("lstm_fitting_start")
+
     history = keras_model.fit(
         X_train,
         y_train,
@@ -787,6 +961,7 @@ def train_lstm_model(
         callbacks=[early_stopping],
         verbose=verbose,
     )
+
     if progress is not None:
         progress("lstm_fitting_complete")
 
@@ -797,10 +972,12 @@ def train_lstm_model(
         feature_names,
         spec,
         sequence_length=sequence_length,
+        target_scaler=target_scaler,
     )
 
     # Reconstruct validation inputs and preserve their actual timestamps.
     validation_frame = data.validation.X.copy()
+
     validation_frame.insert(
         0,
         "timestamp_utc",
@@ -813,25 +990,30 @@ def train_lstm_model(
 
     if progress is not None:
         progress("lstm_prediction_start")
+
     predictions = model.predict_with_context(
         validation_frame,
         context_frame,
     )
+
     if progress is not None:
         progress("lstm_prediction_complete")
 
-    # Evaluate only timestamps with actual observed target labels.
+    # Predictions have already been inverse-transformed by the wrapper.
+    # Evaluate against the original, unscaled target values.
     if spec.circular:
         metrics = circular_direction_metrics(
             y_validation,
             predictions,
         )
+
     elif spec.task == "classification":
         metrics = probability_metrics(
             y_validation,
             predictions,
             threshold=0.5,
         )
+
     else:
         metrics = regression_metrics(
             y_validation,
